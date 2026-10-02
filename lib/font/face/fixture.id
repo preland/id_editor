@@ -1,0 +1,18 @@
+// The first of two real fonts the editor's cases read from test_assets/: DejaVu
+// Sans, with a 32-bit loca and a format 12 cmap. A case that needs a font and not
+// a particular one composes this, so one fixture is enough.
+tt_fixture() {
+  int[] xs = ed_read("test_assets/DejaVuSans.ttf");
+  int ok = tt_load(xs);
+} return void;
+():() then tt_upem:(2048)
+():() then tt_line:(2384)
+
+// The second: Liberation Sans, with a format 4 cmap and different vertical
+// metrics, for the cases that need two different answers out of one setup.
+tt_fixture2() {
+  int[] xs = ed_read("test_assets/LiberationSans-Regular.ttf");
+  int ok = tt_load(xs);
+} return void;
+():() then tt_upem:(2048)
+():() then tt_line:(2355)

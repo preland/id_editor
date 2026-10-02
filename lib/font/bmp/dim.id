@@ -1,0 +1,20 @@
+// What a renderer asks the rasteriser after ras_scale: the bitmap's width and
+// height in pixels, and its left bearing -- the bitmap's left edge in pixels from
+// the pen, negative for a glyph that leans back over what precedes it.
+ras_w() {
+  int v = (import ed_tw)[0];
+} return int v;
+given ras_fixture ():(2)
+given ras_space_fixture ():(0)
+
+ras_h() {
+  int v = (import ed_th)[0];
+} return int v;
+given ras_fixture ():(10)
+given ras_space_fixture ():(0)
+
+ras_bx() {
+  int v = (import ed_tx)[0];
+} return int v;
+given ras_fixture ():(1)
+given ras_space_fixture ():(0)

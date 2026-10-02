@@ -4,7 +4,7 @@
 //
 // There is no break, so a fault inside an attribute has to end the loop by
 // returning a position at the end of the input, where charat answers -1 and
-// xml_isname says no. The second report xml_endtag then makes is discarded,
+// xr_isname says no. The second report xml_endtag then makes is discarded,
 // because xml_fail keeps only the first.
 xml_attrs(int i) {
   int j = xml_ws(i);

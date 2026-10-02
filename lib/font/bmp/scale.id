@@ -1,0 +1,39 @@
+// A glyph's bitmap, as the editor draws it: ras_scale renders glyph g at px pixels
+// per em with idstd's ttf_render, keeps the answer in exports, and says whether
+// there is a bitmap -- 1 when there is, 0 for a space or a glyph the face could
+// not draw. ras_w, ras_h, ras_bx, ras_by and ras_cov then read it.
+//
+// The bitmap is PER-GLYPH STATE. ras_scale replaces all of it, so a caller may
+// only hold ras_cov's answers, never two glyphs at once.
+ras_scale(int g, int px) {
+  int[] bm = ttf_render((import ed_tb), (import ed_tf), g, px);
+  ras_keep(bm);
+  int ok = bm[0] == 0 && bm[1] > 0 && bm[2] > 0;
+} return int ok;
+given tt_fixture (79, 12):(1)
+given tt_fixture (3, 12):(0)
+given tt_fixture (99999, 12):(0)
+
+// The render's size and place, one export each, and its coverage bytes.
+ras_keep(int[] bm) {
+  export int[] ed_tw = [bm[1]];
+  export int[] ed_th = [bm[2]];
+  export int[] ed_tx = [bm[3]];
+} chain (int[] bm) {
+  export int[] ed_ty = [bm[4]];
+  export int[] ed_tc = lst_slice(bm, 5, len(bm) - 5);
+} return void;
+([0, 2, 1, 1, 1, 9, 8]):() then ras_w:(2)
+([0, 2, 1, 1, 1, 9, 8]):() then ras_h:(1)
+
+// Coverage of one pixel, 0 for untouched and 255 for wholly inside. x runs 0 to
+// ras_w() - 1 left to right and y runs 0 to ras_h() - 1 downwards from the top of
+// the bitmap. Calling this after ras_scale returned 0 is a trap, deliberately: an
+// empty bitmap has no pixel to be wrong about.
+ras_cov(int x, int y) {
+  int v = (import ed_tc)[y * (import ed_tw)[0] + x];
+} return int v;
+given ras_fixture (0, 0):(28)
+given ras_fixture (1, 0):(6)
+given ras_fixture (0, 5):(224)
+given ras_fixture (1, 9):(52)

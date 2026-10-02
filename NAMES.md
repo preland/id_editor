@@ -39,22 +39,19 @@ program-wide in `id`, so this is the only namespace there is.
 | `zip_` | `lib/zip/` | the archive: central directory, entry extraction |
 | `xml_` | `lib/doc/` | the XML pull parser |
 | `odt_` | `lib/doc/` | paragraphs, spans, styles |
-| `tt_` | `lib/font/` | TrueType parsing |
-| `ras_` | `lib/font/` | glyph rasterisation |
+| `tt_` | `lib/font/` | the editor's one font: load, glyph, advance, metrics (an adapter over idstd's `ttf_`) |
+| `ras_` | `lib/font/` | the bitmap of the glyph last scaled (idstd's `ttf_render`) |
 | `ed_` | `app/` | layout, drawing, the program |
 
 ## Reading bytes
 
-Every module reads big- or little-endian integers out of an `int[]`. Those
+Every module reads little-endian integers out of an `int[]`. Those
 helpers are shared rather than written per module, and they live in
 `lib/zip/byte/` because the inflater needed them first:
 
 ```
 rd_le16(int[] xs, int at) -> int    little endian, as ZIP and DEFLATE write
 rd_le32(int[] xs, int at) -> word
-rd_be16(int[] xs, int at) -> int    big endian, as TrueType writes
-rd_be32(int[] xs, int at) -> word
-rd_i16(int[] xs, int at)  -> int    big endian, signed: a TrueType coordinate
 ```
 
 A single byte is `xs[at]`. There is no `rd_u8`, because writing one is a

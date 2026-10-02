@@ -1,0 +1,25 @@
+// How many rows of the bitmap stand above the baseline: the top row is drawn at
+// the baseline minus this, so a glyph that descends has it smaller than ras_h().
+ras_by() {
+  int v = (import ed_ty)[0];
+} return int v;
+given ras_fixture ():(10)
+given ras_space_fixture ():(0)
+
+// Glyph 79 -- the letter l, a plain rectangle whose coverage at 12 pixels is
+// whole-number arithmetic -- rendered, for the cases above to read. 28 and 6 are
+// its top row, 224 and 52 every row below it.
+ras_fixture() {
+  tt_fixture();
+  int ok = ras_scale(79, 12);
+} return void;
+():() then ras_w:(2)
+():() then ras_by:(10)
+
+// A space: nothing to draw.
+ras_space_fixture() {
+  tt_fixture();
+  int ok = ras_scale(3, 12);
+} return void;
+():() then ras_w:(0)
+():() then ras_h:(0)

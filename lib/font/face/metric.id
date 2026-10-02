@@ -1,0 +1,18 @@
+// The em square, in font units: what every scaling divides by.
+tt_upem() {
+  int v = ttf_info((import ed_tf), 1);
+} return int v;
+given tt_fixture ():(2048)
+given tt_fixture2 ():(2048)
+
+// The distance from one baseline to the next in font units, from the font's own
+// vertical metrics: the ascender above, the descender below and the gap the
+// designer asked for between.
+tt_line() {
+  int up = ttf_info((import ed_tf), 2);
+  int d = ttf_info((import ed_tf), 3);
+  int v = up - d + ttf_info((import ed_tf), 4);
+} return int v;
+given tt_fixture ():(2384)
+given tt_fixture2 ():(2355)
+

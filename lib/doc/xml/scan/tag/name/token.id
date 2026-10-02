@@ -9,22 +9,6 @@ xml_ntok(int i) {
 given xml_doc_fixture (1):(2)
 given xml_doc_fixture (2):(2)
 
-// Whether a byte can be inside an element or attribute name.
-//
-// This is deliberately permissive: anything that is not whitespace, a
-// delimiter or end of input. XML's real Name production is a set of Unicode
-// categories, and enforcing it would reject nothing an ODT contains while
-// costing a table this module has no use for. The colon is a name byte, which
-// is what keeps `text:p` one name -- see xml_name for why the prefix is kept.
-xml_isname(int c) {
-  int ok = 1;
-  if(c <= 32 || c == 47 || c == 62 || c == 61 || c == 60 || c == 34 || c == 39) {
-    ok = 0;
-  }
-} return int ok;
-(65):(1)
-(32):(0)
-
 // After the attributes: '/>' is an empty element, '>' a start element, and
 // anything else is a tag that never closed.
 xml_endtag(int j) {

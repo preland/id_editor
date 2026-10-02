@@ -3,9 +3,8 @@
 // `id` can list a directory now (idstd's fs_list), but a font is still found
 // by probing a fixed list of places rather than by searching one: a stray
 // file dropped next to the real fonts should not get picked up by accident.
-// That is the same bargain the test harness makes in
-// idc/tests/editor_ras.sh, and the reason the list -- conf.id's
-// ed_font_dirs -- is short.
+// That is the same bargain idstd's .tests/font makes, and the reason the list --
+// conf.id's ed_font_dirs -- is short.
 
 ed_font_try_prefixes(string name) {
   string p = "";

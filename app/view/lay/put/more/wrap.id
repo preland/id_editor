@@ -26,7 +26,7 @@ given lay_fixture (0):() then lay_pen_state:([0, 0])
 // metrics rather than a guess: ascender above, descender below, and the gap
 // the designer asked for between.
 lay_lead(int n) {
-  int ret_i = (tt_ascent() - tt_descent() + tt_gap()) * n / tt_upem();
+  int ret_i = tt_line() * n / tt_upem();
 } return int ret_i;
 given lay_doc_fixture (12):(13)
 given lay_doc_fixture (24):(27)
