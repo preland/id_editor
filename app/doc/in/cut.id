@@ -31,10 +31,12 @@ given xml_buf_fixture ([], (import xml_buf), 0): ("")
 ed_read_fixture() {
   ed_out_fixture();
   export string ed_read_path = fs_mktemp("ed_read_fixture_", 0);
-  int h = fs_open(ed_read_path, "w");
+  fs_drop_exit(ed_read_path);
 } chain () {
+  int h = fs_open(ed_read_path, "w");
   int[] bytes = [97, 98, 99];
   int w = fs_write(h, bytes, 3);
+} chain () {
   int c = fs_close(h);
 } return void;
 ():() then ed_fd:(0) then ed_read_fixture_size:(3)

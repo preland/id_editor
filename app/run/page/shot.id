@@ -17,6 +17,7 @@ ed_render_argv_fixture() {
   export string[] ed_render_lib_argv = ["editor", "doc.odt", "test_assets/LiberationSans-Regular.ttf", "--ppm", ed_render_ppm_path];
 } chain () {
   export string[] ed_save_ppm_argv = ["editor", "doc.odt", "--ppm", ed_render_ppm_path];
+  fs_drop_exit(ed_render_ppm_path);
 } return void;
 ():() then ed_render_ppm_clean:(0)
 ():() then ed_render_ppm_clean:(0) then ed_render_ppm_clean:(-1)

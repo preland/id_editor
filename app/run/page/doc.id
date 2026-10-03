@@ -16,6 +16,8 @@ ed_doc_zip_fixture() {
   export string[] ed_deja_argv = ["editor", ed_doc_zip_path, "test_assets/DejaVuSans.ttf", "--ppm", ed_ppm_path];
 } chain () {
   export string[] ed_lib_argv = ["editor", ed_doc_zip_path, "test_assets/LiberationSans-Regular.ttf", "--ppm", ed_ppm_path];
+  fs_drop_exit(ed_doc_zip_path);
+  fs_drop_exit(ed_ppm_path);
 } return void;
 ():() then ed_doc_zip_size:(122) then ed_ppm_clean:(0)
 ():() then ed_doc_zip_size:(122) then ed_doc_zip_size:(-1) then ed_ppm_clean:(0)
