@@ -7,7 +7,7 @@
 
 ed_show() {
   int i = 0;
-  while(i < odt_paras()) {
+  while(i < len((import odt_plo))) {
     ed_para(i);
     i = i + 1;
   }

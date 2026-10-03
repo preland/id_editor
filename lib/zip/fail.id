@@ -27,4 +27,4 @@ zip_size_rm(string zsr_path) {
   int zsr_c = fs_remove(zsr_path);
 } return int ret_i;
 given zip_io_fixture ((import zip_io_path)):(22)
-given zip_io_fixture ((import zip_io_path)):(22) then zip_h_v:(0)
+given zip_io_fixture ((import zip_io_path)):(22) then (import zip_h):(0)

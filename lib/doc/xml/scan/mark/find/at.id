@@ -18,5 +18,5 @@ xml_nested_fixture() {
   int xml_mark_v = xml_mark(0);
   int xml_push_v = xml_push(xml_mark_v);
 } return void;
-():() then xml_len:(7)
-():() then xml_at:(-1)
+():() then (import xml_st)[6]:(7)
+():() then (import xml_st)[5]:(-1)

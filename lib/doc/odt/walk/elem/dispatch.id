@@ -3,9 +3,9 @@
 // Paragraphs and headings both hold runs; a style opens a row in the style
 // table. Everything else falls through to odt_elem2.
 odt_elem(int k) {
-  if(xml_name() == "text:p" || xml_name() == "text:h") {
+  if((import xml_strs)[0] == "text:p" ||(import xml_strs)[0] == "text:h") {
     odt_para(k);
-  } else if(xml_name() == "style:style") {
+  } else if((import xml_strs)[0] == "style:style") {
     odt_style();
   } else {
     odt_elem2();
@@ -22,13 +22,13 @@ given odt_init_fixture (2):() then calls odt_style:[0]
 // its own event and lands in whatever run is open. A footnote's body would end
 // up inline; that is the honest consequence of not modelling footnotes.
 odt_elem2() {
-  if(xml_name() == "style:text-properties") {
+  if((import xml_strs)[0] == "style:text-properties") {
     odt_props();
-  } else if(xml_name() == "text:s") {
+  } else if((import xml_strs)[0] == "text:s") {
     int odt_count_v = odt_count();
     string str_repeat_v = str_repeat(" ", odt_count_v);
     odt_add(str_repeat_v);
-  } else if(xml_name() == "text:tab") {
+  } else if((import xml_strs)[0] == "text:tab") {
     string chr_v = chr(9);
     odt_add(chr_v);
   }

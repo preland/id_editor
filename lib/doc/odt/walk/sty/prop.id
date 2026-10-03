@@ -15,8 +15,8 @@ odt_style2() {
   push((import odt_nums), 0);
   push((import odt_flags), 0);
 } return void;
-given odt_init_fixture ():() then odt_fonts_len:(3)
-given odt_init ():() then odt_fonts_len:(1)
+given odt_init_fixture ():() then len((import odt_fonts)):(3)
+given odt_init ():() then len((import odt_fonts)):(1)
 
 // style:text-properties fills in the row that style:style most recently
 // opened. The guard is for a text-properties element outside any style, which

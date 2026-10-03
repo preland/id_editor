@@ -29,5 +29,5 @@ given xml_doc_fixture (0):(-1)
 xml_end_tag_fixture() {
   xml_open("</a>");
 } return void;
-():() then xml_len:(4)
-():() then xml_at:(-1)
+():() then (import xml_st)[6]:(4)
+():() then (import xml_st)[5]:(-1)

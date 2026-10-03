@@ -1,13 +1,5 @@
 // Where a fault was, and the attributes of the current element.
 
-// The byte offset the first error was noticed at, or -1 if there was none.
-// A message with no position is not a report, it is a complaint.
-xml_at() {
-  int ret_i = (import xml_st)[5];
-} return int ret_i;
-given xml_doc_fixture ():(-1)
-given xml_empty_fixture ():(-1)
-
 // The value of an attribute by name, or "" when the element does not have it.
 // An absent attribute and an empty one are not distinguished, because no ODT
 // attribute this reads means anything by being present and empty.

@@ -7,7 +7,7 @@ lay_doc_fixture() {
   odt_init_fixture();
 } return void;
 ():() then tt_upem:(2048)
-():() then odt_runs:(0)
+():() then len((import odt_txts)):(0)
 
 // The same real font, with the real one-paragraph document odt_doc_fixture
 // parses, so lay_doc's own case can witness a paragraph actually laid out.
@@ -16,7 +16,7 @@ lay_full_fixture() {
   odt_doc_fixture();
 } return void;
 ():() then tt_upem:(2048)
-():() then odt_runs:(1)
+():() then len((import odt_txts)):(1)
 
 // lay_full_fixture plus the layout tables lay_doc normally declares itself
 // -- for every function below lay_doc that assumes lay_g/lay_x/.../lay_pen
@@ -27,4 +27,4 @@ lay_row_fixture() {
   odt_doc_fixture();
 } return void;
 ():() then tt_upem:(2048)
-():() then odt_runs:(1)
+():() then len((import odt_txts)):(1)

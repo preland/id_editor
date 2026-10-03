@@ -22,11 +22,11 @@ given xml_doc_fixture (1, 9, 62):(2)
 // recorded: everything after one is a guess about a document we have already
 // lost track of.
 xml_fail(string msg, int i) {
-  if(xml_err() == "") {
+  if((import xml_strs)[1] == "") {
     sset((import xml_strs), 1, msg);
     lset((import xml_st), 5, i);
   }
-  int xml_len_v = xml_len();
+  int xml_len_v = (import xml_st)[6];
   lset((import xml_st), 0, xml_len_v);
 } return int 5;
 given xml_empty_fixture ("error", 0):(5)

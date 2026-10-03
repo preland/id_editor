@@ -2,21 +2,21 @@
 setup_page() {
   ed_page(10, 20);
 } return void;
-():() then ed_w:(10)
-():() then ed_h:(20)
+():() then (import ed_dim)[0]:(10)
+():() then (import ed_dim)[1]:(20)
 
 // Fixture: initializes for empty page tests.
 setup_empty() {
   ed_page(0, 0);
 } return void;
-():() then ed_w:(0)
-():() then ed_h:(0)
+():() then (import ed_dim)[0]:(0)
+():() then (import ed_dim)[1]:(0)
 
 // The pixel at a resolved position, and its bold echo if the run asks for
 // one. Split out of ed_place so that function's own actions stay under the
 // limit.
 ed_place_out(int i, int at, int y, int v) {
-  int ras_by_v = ras_by();
+  int ras_by_v = (import ed_ty)[0];
   ed_over(at, (import lay_y)[i] - ras_by_v + y, v);
   ed_bold(i, at, y, v);
 } return void;

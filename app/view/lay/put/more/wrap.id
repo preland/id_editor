@@ -12,15 +12,15 @@ lay_wrap(int w, int n) {
     lay_break(lay_lead_v);
   }
 } return void;
-given lay_row_fixture (1, 0):() then lay_pen_state:([0, 0])
+given lay_row_fixture (1, 0):() then lay_pen_text:("pen 2:0,0")
 given lay_row_fixture (1, 0):() then calls lay_break:[0]
 
 lay_break(int n) {
   lset((import lay_pen), 0, 0);
   lset((import lay_pen), 1, (import lay_pen)[1] + n);
 } return void;
-given lay_fixture (5):() then lay_pen_state:([0, 5])
-given lay_fixture (0):() then lay_pen_state:([0, 0])
+given lay_fixture (5):() then (import lay_pen):([0, 5])
+given lay_fixture (0):() then (import lay_pen):([0, 0])
 
 // The distance from one baseline to the next, from the font's own vertical
 // metrics rather than a guess: ascender above, descender below, and the gap

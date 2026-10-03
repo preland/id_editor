@@ -21,8 +21,8 @@ zip_init2() {
   export int[] zip_usz = [];
   export int[] zip_off = [];
 } return void;
-():() then zip_csz_len:(0)
-given zip_init2_dirty ():() then zip_csz_len:(0)
+():() then len((import zip_csz)):(0)
+given zip_init2_dirty ():() then len((import zip_csz)):(0)
 
 // The entries are variable length, so the walk carries where it is as well as
 // how many it has seen: buf is [offset, count].

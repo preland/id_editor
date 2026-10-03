@@ -10,8 +10,8 @@
 // never ends.
 
 ed_win() {
-  int ed_w_v = ed_w();
-  int ed_h_v = ed_h();
+  int ed_w_v = (import ed_dim)[0];
+  int ed_h_v = (import ed_dim)[1];
   ed_win_out(ed_w_v, ed_h_v);
 } return void;
 given win_bound_fixture ():() then calls ed_win_out:(0, 99)

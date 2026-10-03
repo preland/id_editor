@@ -10,7 +10,7 @@ ed_load(string path) {
   int i = zip_find(xs, "content.xml");
   ed_entry(xs, i);
 } return void;
-given zip_io_fixture ((import zip_io_path)):() then prints:("editor: no content.xml in the archive -- is this an .odt?\n") then zip_io_size:(22)
+given zip_io_fixture ((import zip_io_path)):() then prints:("editor: no content.xml in the archive -- is this an .odt?\n") then zip_io_size:("zip_io_size 22")
 ("/tmp/ed_load_totally_missing_9f3k.bin"):() then traps:("id: pop from empty list")
 
 ed_entry(int[] xs, int i) {

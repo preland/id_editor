@@ -27,7 +27,7 @@ given setup_xml_attr (5):(15)
 // The '=' between a name and its value. `i` is the start of the attribute and
 // is where the diagnostic points, because that is the thing a reader can find.
 xml_aval(int j, int i) {
-  int hi = xml_len();
+  int hi = (import xml_st)[6];
   if(xml_ch(j) == 61) {
     int xml_ws_v = xml_ws(j + 1);
     hi = xml_aval2(xml_ws_v, i);

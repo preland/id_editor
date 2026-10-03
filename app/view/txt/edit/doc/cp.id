@@ -40,3 +40,13 @@ ed_boff(string s, int k) {
 ("aéb", 1):(1)
 ("aéb", 2):(3)
 ("aéb", 3):(4)
+
+// Test check: the caret's whole list -- how many slots, then each. ed_type and
+// ed_erase read the caret to know where they act, so a check of that slot alone
+// would repeat their own read.
+ed_cur_text() {
+  string ed_cur_t = lst_text((import ed_cur), ",");
+  string ed_cur_s = "caret " + len((import ed_cur)) + ":" + ed_cur_t;
+} return string ed_cur_s;
+given ed_step_fixture2 ():("caret 1:1")
+given ed_step_fixture2 given lset((import ed_cur), 0, 4) ():("caret 1:4")

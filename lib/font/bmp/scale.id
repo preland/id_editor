@@ -15,6 +15,11 @@ given tt_fixture (3, 12):(0)
 given tt_fixture (99999, 12):(0)
 
 // The render's size and place, one export each, and its coverage bytes.
+// ed_ty: How many rows of the bitmap stand above the baseline: the top row is drawn at
+// the baseline minus this, so a glyph that descends has it smaller than ras_h().
+// ed_tw: What a renderer asks the rasteriser after ras_scale: the bitmap's width and
+// height in pixels, and its left bearing -- the bitmap's left edge in pixels from
+// the pen, negative for a glyph that leans back over what precedes it.
 ras_keep(int[] bm) {
   export int[] ed_tw = [bm[1]];
   export int[] ed_th = [bm[2]];
@@ -23,11 +28,11 @@ ras_keep(int[] bm) {
   export int[] ed_ty = [bm[4]];
   export int[] ed_tc = lst_slice(bm, 5, len(bm) - 5);
 } return void;
-([0, 2, 1, 1, 1, 9, 8]):() then ras_w:(2)
-([0, 2, 1, 1, 1, 9, 8]):() then ras_h:(1)
+([0, 2, 1, 1, 1, 9, 8]):() then (import ed_tw)[0]:(2)
+([0, 2, 1, 1, 1, 9, 8]):() then (import ed_th)[0]:(1)
 
 // Coverage of one pixel, 0 for untouched and 255 for wholly inside. x runs 0 to
-// ras_w() - 1 left to right and y runs 0 to ras_h() - 1 downwards from the top of
+// (import ed_tw)[0] - 1 left to right and y runs 0 to (import ed_th)[0] - 1 downwards from the top of
 // the bitmap. Calling this after ras_scale returned 0 is a trap, deliberately: an
 // empty bitmap has no pixel to be wrong about.
 ras_cov(int x, int y) {

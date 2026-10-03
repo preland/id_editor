@@ -19,5 +19,5 @@ setup_with_layout() {
   ed_page(10, 20);
   lay_init();
 } return void;
-():() then ed_w:(10)
-():() then lay_g_state:([])
+():() then (import ed_dim)[0]:(10)
+():() then (import lay_g):([])

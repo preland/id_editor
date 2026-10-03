@@ -24,7 +24,7 @@ given ed_step_fixture (257):() then calls ed_step:(1)
 // clamp against a string; the caret runs over the whole document, which is a
 // count rather than a string, so it needs its own bound.
 ed_step(int m) {
-  int k = ed_car();
+  int k = (import ed_cur)[0];
   int n = ed_total();
   ed_step2(k + m, n);
 } return void;

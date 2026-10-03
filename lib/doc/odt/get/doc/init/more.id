@@ -19,10 +19,12 @@ odt_init4() {
 // odt_st holds one flag: whether a paragraph is open, which is what decides
 // that the indentation between two of them is not content. odt_stk is the
 // style stack, and odt_clear declares the pending-pieces list.
+// odt_st: odt_st read back whole, for cases elsewhere that need to see what
+// odt_init5 leaves it holding rather than just a caller's return value.
 odt_init5() {
   export string[] odt_stk = [];
   export int[] odt_st = [0];
   odt_clear();
 } return void;
-():() then odt_st_state:([0])
+():() then (import odt_st):([0])
 ():() then calls odt_clear:()

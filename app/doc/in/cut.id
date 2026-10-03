@@ -39,5 +39,5 @@ ed_read_fixture() {
 } chain () {
   int c = fs_close(h);
 } return void;
-():() then ed_fd:(0) then ed_read_fixture_size:(3)
-():() then ed_line_len:(30) then ed_read_fixture_size:(3)
+():() then (import ed_out)[0]:(0) then ed_read_fixture_size:(3)
+():() then len((import ed_line)):(30) then ed_read_fixture_size:(3)

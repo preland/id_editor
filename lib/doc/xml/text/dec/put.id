@@ -5,8 +5,8 @@ xml_put(int[] row, word a, int c) {
   xml_emit(row, a, c);
   lset(row, 0, row[0] + 1);
 } return void;
-given xml_buf_fixture ([0, 0], (import xml_buf), 67):([1, 1]) then xml_buf_first:(67)
-given xml_buf_fixture ([1, 1], (import xml_buf), 68):([2, 2]) then xml_buf_first:(65)
+given xml_buf_fixture ([0, 0], (import xml_buf), 67):([1, 1]) then xml_buf_first:("xml_buf_first 67")
+given xml_buf_fixture ([1, 1], (import xml_buf), 68):([2, 2]) then xml_buf_first:("xml_buf_first 65")
 
 // One byte out. The read cursor is untouched, because a character reference
 // produces up to four bytes from one run of input and the two cursors move
@@ -15,8 +15,8 @@ xml_emit(int[] row, word a, int c) {
   poke8(a + row[1], c);
   lset(row, 1, row[1] + 1);
 } return void;
-given xml_buf_fixture ([0, 0], (import xml_buf), 67):([0, 1]) then xml_buf_first:(67)
-given xml_buf_fixture ([0, 1], (import xml_buf), 68):([0, 2]) then xml_buf_first:(65)
+given xml_buf_fixture ([0, 0], (import xml_buf), 67):([0, 1]) then xml_buf_first:("xml_buf_first 67")
+given xml_buf_fixture ([0, 1], (import xml_buf), 68):([0, 2]) then xml_buf_first:("xml_buf_first 65")
 
 // Abandon the decode: report, and drive the read cursor past any possible end
 // so the loop finishes. There is no break, and the alternative -- passing the
@@ -24,7 +24,7 @@ given xml_buf_fixture ([0, 1], (import xml_buf), 68):([0, 2]) then xml_buf_first
 // content the document does not contain.
 xml_stop(int[] row, string msg) {
   xml_fail(msg, row[0]);
-  int xml_len_v = xml_len();
+  int xml_len_v = (import xml_st)[6];
   lset(row, 0, xml_len_v);
 } return void;
 given xml_empty_fixture ([0, 0], "bad"):([0, 0])

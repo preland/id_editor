@@ -12,7 +12,7 @@ given odt_init_fixture ():() then calls odt_end:[0]
 given odt_init_fixture ():() then calls odt_pop:[1]
 
 odt_close() {
-  if(xml_name() == "text:p" || xml_name() == "text:h") {
+  if((import xml_strs)[0] == "text:p" ||(import xml_strs)[0] == "text:h") {
     odt_end();
   }
 } return void;

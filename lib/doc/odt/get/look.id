@@ -20,9 +20,3 @@ odt_italic(string key) {
 given odt_init_fixture (""):(0)
 given odt_init_fixture ("italic"):(0)
 
-// How many paragraphs the document has, empty ones included.
-odt_paras() {
-  int ret_i = len((import odt_plo));
-} return int ret_i;
-given odt_init ():(0)
-given odt_init_fixture ():(0)

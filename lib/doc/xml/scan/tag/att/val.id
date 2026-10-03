@@ -3,7 +3,7 @@
 // Both quote characters are legal in XML and each ends only on its own kind,
 // so which one opened the value is carried into the scan.
 xml_aval2(int j, int i) {
-  int hi = xml_len();
+  int hi = (import xml_st)[6];
   if(xml_ch(j) == 34 || xml_ch(j) == 39) {
     int xml_ch_v = xml_ch(j);
     hi = xml_aval3(j + 1, xml_ch_v, i);
@@ -25,7 +25,7 @@ given xml_empty_fixture (0, 34, 0):(0)
 // Running off the end of the input inside a value is a document that stops
 // mid-tag, and there is nothing sensible to do with what came before it.
 xml_aput(int j, int hi, int i) {
-  int m = xml_len();
+  int m = (import xml_st)[6];
   if(xml_ch(hi) < 0) {
     xml_fail("unterminated attribute value", i);
   } else {

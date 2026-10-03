@@ -2,9 +2,33 @@
 // already spends its three actions filling the buffer one character at a
 // time -- has somewhere to hand the result.
 ed_bytes_out(int[] buf) {
-  int ed_fd_v = ed_fd();
+  int ed_fd_v = (import ed_out)[0];
   int len_v = len(buf);
   fs_write(ed_fd_v, buf, len_v);
 } return void;
-given ed_out_fixture ([72, 105]):() then calls ed_fd:[1]
-given ed_out_fixture ([]):() then calls ed_fd:[1]
+given ed_file_fixture ([72, 105]):() then ed_file_size:(2)
+given ed_file_fixture ([]):() then ed_file_size:(0)
+
+// ed_out_fixture with a real file behind ed_out[0]: a temp file opened for
+// writing (fs_mktemp, so each run's is unique) whose descriptor ed_fd_set puts
+// where the writers look. ed_file_size closes and removes it, so a case that
+// writes through it leaves nothing in /tmp.
+ed_file_fixture() {
+  ed_out_fixture();
+  export string ed_file_path = fs_mktemp("ed_file_fixture_", 0);
+  fs_drop_exit(ed_file_path);
+} chain () {
+  int ed_file_h = fs_open(ed_file_path, "w");
+  ed_fd_set(ed_file_h);
+} return void;
+():() then ed_file_size:(0)
+():() then prints:("")
+
+// How many bytes reached the file ed_file_fixture opened: it is closed first,
+// so every write has landed, then measured and removed.
+ed_file_size() {
+  int ed_file_c = fs_close((import ed_out)[0]);
+  int ed_file_n = zip_size_rm((import ed_file_path));
+} return int ed_file_n;
+given ed_file_fixture ():(0)
+given ed_file_fixture given ed_bytes_out([1, 2, 3]) ():(3)

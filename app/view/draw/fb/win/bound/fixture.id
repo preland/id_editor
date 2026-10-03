@@ -6,5 +6,5 @@
 win_bound_fixture() {
   ed_page(0, 99);
 } return void;
-():() then ed_w:(0)
-():() then ed_h:(99)
+():() then (import ed_dim)[0]:(0)
+():() then (import ed_dim)[1]:(99)

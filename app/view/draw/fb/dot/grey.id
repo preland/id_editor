@@ -13,8 +13,8 @@ ed_grey(int v) {
 // pixel apart.
 ed_at(int x, int y) {
   int v = 16777215;
-  if(x >= 0 && x < ed_w() && y >= 0 && y < ed_h()) {
-    v = (import ed_fb)[y * ed_w() + x];
+  if(x >= 0 && x < (import ed_dim)[0] && y >= 0 && y < (import ed_dim)[1]) {
+    v = (import ed_fb)[y * (import ed_dim)[0] + x];
   }
 } return int v;
 given setup_page (9, 19):(16777215)

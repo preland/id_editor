@@ -14,19 +14,14 @@ zip_io_fixture() {
   export int zip_h = fs_open(zip_io_path, "r");
   fs_drop_exit(zip_io_path);
 } return void;
-():() then zip_io_size:(22)
-():() then zip_h_v:(0) then zip_io_size:(22)
+():() then zip_io_size:("zip_io_size 22")
+():() then (import zip_h):(0) then zip_io_size:("zip_io_size 22")
 
 // The file's size, read once and then removed -- every case that reaches
 // this leaves nothing in /tmp behind it.
 zip_io_size() {
-  int ret_i = zip_size_rm((import zip_io_path));
-} return int ret_i;
-given zip_io_fixture ():(22)
-given zip_io_fixture ():(22) then zip_h_v:(0)
+  string ret_i_t = "zip_io_size " + (zip_size_rm((import zip_io_path)));
+} return string ret_i_t;
+given zip_io_fixture ():("zip_io_size 22")
+given zip_io_fixture ():("zip_io_size 22") then (import zip_h):(0)
 
-zip_h_v() {
-  int ret_i = (import zip_h);
-} return int ret_i;
-given zip_io_fixture ():(0) then zip_io_size:(22)
-given zip_io_fixture ():(0) then zip_io_size:(22) then zip_io_size:(-1)

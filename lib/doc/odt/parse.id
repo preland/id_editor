@@ -41,7 +41,7 @@ given odt_init_fixture ():() then calls xml_next:[1]
 
 // One event. Kind 5 is a fault, which needs nothing done here: the parser has
 // already recorded it and driven the input to its end, so the loop stops on
-// its own and odt_err() reports it.
+// its own and (import xml_strs)[1] reports it.
 odt_ev(int k) {
   if(k == 1 || k == 3) {
     odt_open(k);

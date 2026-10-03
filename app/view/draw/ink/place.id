@@ -5,7 +5,7 @@
 // has. A document naming DejaVu Serif Bold and a program given DejaVu Sans
 // gets an honest approximation rather than the wrong weight silently.
 ed_place(int i, int x, int y, int v) {
-  int at = (import lay_x)[i] / 64 + ras_bx() + x + ed_lean(i, y);
+  int at = (import lay_x)[i] / 64 + (import ed_tx)[0] + x + ed_lean(i, y);
   ed_place_out(i, at, y, v);
 } return void;
 given ed_ink_fixture given setup_page (0, 0, 0, 100):() then calls ed_place_out:[1]
@@ -13,7 +13,7 @@ given ed_ink_fixture given setup_page (1, 2, 3, 50):() then calls ed_place_out:[
 
 ed_bold(int i, int at, int y, int v) {
   if(((import lay_st)[i] & 1) == 1) {
-    int ras_by_v = ras_by();
+    int ras_by_v = (import ed_ty)[0];
     ed_over(at + 1, (import lay_y)[i] - ras_by_v + y, v);
   }
 } return void;
@@ -26,7 +26,7 @@ given lay_st_even_fixture (0, 5, 3, 100):() then calls ed_over:[0]
 ed_lean(int i, int y) {
   int n = 0;
   if(((import lay_st)[i] & 2) == 2) {
-    n = (ras_by() - y) / 5;
+    n = ((import ed_ty)[0] - y) / 5;
   }
 } return int n;
 given lay_real_fixture (0, 5):(0)

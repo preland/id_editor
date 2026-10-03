@@ -7,7 +7,7 @@
 // The bytes [i, i + n) as a string. One copy, in the runtime, with no per-byte
 // loop in `id` at all: this is the only way a run of text is ever built here.
 xml_cut(int i, int n) {
-  word xml_base_v = xml_base();
+  word xml_base_v = (import xml_mem)[0];
   string ret_s = str_of_mem(xml_base_v + i, n);
 } return string ret_s;
 given xml_doc_fixture (0, 3):("<a>")

@@ -3,7 +3,7 @@
 // top-left of the bitmap is left of the pen by one and above the baseline by
 // the other.
 ed_rows(int i, int y) {
-  while(y < ras_h()) {
+  while(y < (import ed_th)[0]) {
     ed_row(i, y, 0);
     y = y + 1;
   }
@@ -12,7 +12,7 @@ given ed_ink_fixture given setup_page (0, 0):() then calls ed_row:[10]
 given ed_ink_fixture given setup_page (0, 5):() then calls ed_row:[5]
 
 ed_row(int i, int y, int x) {
-  while(x < ras_w()) {
+  while(x < (import ed_tw)[0]) {
     ed_dot(i, x, y);
     x = x + 1;
   }

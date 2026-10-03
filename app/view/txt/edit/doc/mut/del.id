@@ -3,12 +3,12 @@
 // does and what makes holding delete down work.
 
 ed_erase() {
-  int k = ed_car();
+  int k = (import ed_cur)[0];
   int r = ed_run_of(k);
   ed_erase1(k, r);
 } return void;
 given ed_step_fixture2 ():() then calls ed_set:(0, "h")
-given ed_step_fixture2 ():() then ed_car:(1)
+given ed_step_fixture2 ():() then ed_cur_text:("caret 1:1")
 
 ed_erase1(int k, int r) {
   int at = ed_off_of(r, k);

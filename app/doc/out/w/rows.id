@@ -1,12 +1,18 @@
+// ed_out: The handle, in a cell, because ed_puts already spends its three actions on
+// the buffer and cannot also carry it.
+// ed_line: The row buffer's length. ed_grow_row's whole job is getting this number
+// right, and nothing else here can see it by indexing instead: an index
+// read traps on the empty list ed_out_init leaves behind before anything
+// has grown it.
 ed_out_init() {
   export int[] ed_out = [0];
   export int[] ed_line = [];
 } return int 0;
-():(0) then ed_fd:(0)
-():(0) then ed_line_len:(0)
+():(0) then (import ed_out)[0]:(0)
+():(0) then len((import ed_line)):(0)
 
 ed_body(int fd, int y) {
-  while(y < ed_h()) {
+  while(y < (import ed_dim)[1]) {
     ed_prow(y);
     y = y + 1;
   }

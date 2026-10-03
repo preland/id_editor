@@ -4,12 +4,12 @@
 // needs the position the caret had.
 
 ed_type(int c) {
-  int k = ed_car();
+  int k = (import ed_cur)[0];
   ed_type1(c, k);
   ed_seek(k + 1);
 } return void;
 given ed_step_fixture2 (99):() then calls ed_set:(0, "hci")
-given ed_step_fixture2 (99):() then ed_car:(2)
+given ed_step_fixture2 (99):() then ed_cur_text:("caret 1:2")
 
 ed_type1(int c, int k) {
   int r = ed_run_of(k);

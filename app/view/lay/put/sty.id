@@ -1,7 +1,7 @@
 // What a run is drawn in. A run index rather than a style key, because every
 // caller has the first and would otherwise fetch the second three times.
 lay_pt(int r) {
-  string odt_run_style_v = odt_run_style(r);
+  string odt_run_style_v = (import odt_stys)[r];
   int ret_i = ed_pt(odt_run_style_v);
 } return int ret_i;
 given lay_row_fixture (0):(12)
@@ -20,7 +20,7 @@ given lay_full_fixture (0):(12)
 // Bold is bit 0 and italic bit 1, which is how the model stores them and how
 // the renderer wants them: one number to carry rather than two.
 lay_flag(int r) {
-  string odt_run_style_v = odt_run_style(r);
+  string odt_run_style_v = (import odt_stys)[r];
   int n = odt_bold(odt_run_style_v);
   int ret_i = n + odt_italic(odt_run_style_v) * 2;
 } return int ret_i;

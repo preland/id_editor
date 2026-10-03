@@ -26,7 +26,7 @@ odt_begin() {
   push((import odt_plo), len_v);
   odt_begin2();
 } return void;
-given odt_init_fixture ():() then odt_paras:(1)
+given odt_init_fixture ():() then len((import odt_plo)):(1)
 given odt_init_fixture ():() then calls odt_begin2:[1]
 
 // The guard is for an end tag with no start: a document may be malformed in
@@ -39,5 +39,5 @@ odt_end() {
   }
   lset((import odt_st), 0, 0);
 } return void;
-given odt_init_fixture ():() then odt_st_state:([0])
+given odt_init_fixture ():() then (import odt_st):([0])
 given odt_init_fixture ():() then calls lset:[1]

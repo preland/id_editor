@@ -22,8 +22,8 @@ odt_add(string s) {
     push((import odt_parts), s);
   }
 } return void;
-given odt_init_fixture ("x"):() then odt_parts_state:([])
-given odt_parts_fixture ("y"):() then odt_parts_state:(["x", "y"])
+given odt_init_fixture ("x"):() then (import odt_parts):([])
+given odt_parts_fixture ("y"):() then (import odt_parts):(["x", "y"])
 
 // A start or an empty element. The style stack moves first, because whether a
 // run ends here is the same question as whether the style in force changes.

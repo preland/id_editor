@@ -12,7 +12,7 @@ given lay_doc_fixture (100):() then calls lay_paras:(100, 0) then calls lay_run:
 given lay_full_fixture (100):() then calls lay_paras:(100, 0) then calls lay_run:(100, 0)
 
 lay_paras(int w, int i) {
-  while(i < odt_paras()) {
+  while(i < len((import odt_plo))) {
     lay_para(w, i);
     i = i + 1;
   }

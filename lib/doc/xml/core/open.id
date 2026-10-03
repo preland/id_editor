@@ -24,30 +24,48 @@
 
 // Begin a scan. Calling this again restarts on a new document, which is what
 // odt_parse does, so nothing here may accumulate across calls.
+// xml_st: The byte offset the first error was noticed at, or -1 if there was none.
+// A message with no position is not a report, it is a complaint.
+// xml_strs: The first malformed-input message, or "" if the document is well formed so
+// far. Only the first is kept: everything after a fault is a guess.
+// xml_st: The kind of the current event: 0 end of input, 1 start, 2 end, 3 empty,
+// 4 text, 5 error.
+// xml_st: The length of the input, measured once at xml_open and kept. len(s) is a
+// strlen every time it is evaluated and is not memoised, so a scanner that
+// asks for it per attribute is scanning the whole document per attribute.
+// xml_strs: The element name of a start, end or empty element, namespace prefix and all.
+//
+// `text:p` is the name; the prefix is not resolved to the URI its declaration
+// binds it to. ODT fixes its own prefixes in the file it ships -- office:,
+// style:, text:, fo: -- so resolution would buy nothing here, and doing it
+// properly means tracking a scoped binding per element, which is a bigger
+// feature than a document model needs.
 xml_open(string s) {
   export string[] xml_strs = ["", ""];
   export int[] xml_st = [0, 0, 0, 0, 0, -1, len(s)];
   xml_begin(s);
 } return void;
-(""):() then xml_len:(0)
-("hello"):() then xml_len:(5)
+(""):() then (import xml_st)[6]:(0)
+("hello"):() then (import xml_st)[6]:(5)
 
 // A fresh attribute list per element. `pop` in a loop is the only way to empty
 // a list in `id`, and re-running the export is both shorter and O(1); it is
 // also why xml_ats is declared here rather than in xml_open.
+// xml_ats: Check if xml_ats length (for testing xml_clear)
 xml_clear() {
   export string[] xml_ats = [];
 } return void;
-given xml_clear_setup ():() then xml_ats_len:(0)
-given odt_init_fixture ():() then xml_ats_len:(0)
+given xml_clear_setup ():() then len((import xml_ats)):(0)
+given odt_init_fixture ():() then len((import xml_ats)):(0)
 
 // The input goes into the flat store, and the element stack and the attribute
 // list start empty. Split from xml_open because a block performs three actions
 // and two exports plus a call is already three.
+// xml_mem: The address of the input in the flat store.
 xml_begin(string s) {
   export word[] xml_mem = [mem_of_str(s)];
   export string[] xml_els = [];
   xml_clear();
 } return void;
-given xml_empty_fixture (""):() then xml_len:(0)
-given xml_empty_fixture ("test"):() then xml_len:(0)
+given xml_empty_fixture (""):() then (import xml_st)[6]:(0)
+given xml_empty_fixture ("test"):() then (import xml_st)[6]:(0)

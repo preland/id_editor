@@ -1,6 +1,6 @@
 
 ed_run(int r) {
-  string key = odt_run_style(r);
+  string key = (import odt_stys)[r];
   string ed_face_v = ed_face(key);
   ed_run_out(key, r, ed_face_v);
 } return void;

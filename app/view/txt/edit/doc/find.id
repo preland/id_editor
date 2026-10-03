@@ -17,7 +17,7 @@ given ed_step_fixture2 (0):(2)
 // appends to the last run rather than indexing past it.
 ed_run_of(int k) {
   int r = 0;
-  while(r < odt_runs() - 1 && k >= ed_rcp(r)) {
+  while(r < len((import odt_txts)) - 1 && k >= ed_rcp(r)) {
     k = k - ed_rcp(r);
     r = r + 1;
   }

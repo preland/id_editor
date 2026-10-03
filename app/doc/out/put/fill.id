@@ -1,18 +1,18 @@
 
 ed_grow_row() {
-  int n = ed_w() * 3;
+  int n = (import ed_dim)[0] * 3;
   int i = len((import ed_line));
   while(i < n) {
     push((import ed_line), 0);
     i = i + 1;
   }
 } return void;
-given ed_out_fixture ():() then ed_line_len:(30)
-given ed_out_fixture ():() then ed_fd:(0)
+given ed_out_fixture ():() then len((import ed_line)):(30)
+given ed_out_fixture ():() then (import ed_out)[0]:(0)
 
 ed_fill(int y, int x) {
-  while(x < ed_w()) {
-    int ed_w_v = ed_w();
+  while(x < (import ed_dim)[0]) {
+    int ed_w_v = (import ed_dim)[0];
     ed_rgb(x, y, (import ed_fb)[y * ed_w_v + x]);
     x = x + 1;
   }

@@ -11,7 +11,7 @@
 // keystroke rather than once per frame.
 
 ed_present3(int w, int h, int pw, int ph) {
-  if(w == pw && h == ph && ed_dirty() == 0) {
+  if(w == pw && h == ph && (import ed_dty)[0] == 0) {
     gfx_present((import ed_fb));
   } else {
     ed_rerender(w, h);

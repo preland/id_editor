@@ -22,8 +22,8 @@ odt_emit() {
   push((import odt_txts), str_join_v);
   odt_emit2();
 } return void;
-given odt_init_fixture ():() then odt_runs:(1)
-given odt_parts_fixture ():() then odt_runs:(1)
+given odt_init_fixture ():() then len((import odt_txts)):(1)
+given odt_parts_fixture ():() then len((import odt_txts)):(1)
 
 // The style the run was written in is recorded before the piece list that
 // held it is cleared.
