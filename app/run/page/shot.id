@@ -2,8 +2,7 @@
 // fs_mktemp since a real run writes an image there. Read once and then
 // removed, so a case that reaches this leaves nothing in /tmp.
 ed_ppm_clean() {
-  string ed_ppm_path_v = (import ed_ppm_path);
-  int c = fs_remove(ed_ppm_path_v);
+  int c = fs_remove((import ed_ppm_path));
 } return int c;
 given ed_doc_zip_fixture ():(0) then ed_doc_zip_size:(122)
 given ed_doc_zip_fixture ():(0) then ed_ppm_clean:(-1) then ed_doc_zip_size:(122)
@@ -25,8 +24,7 @@ ed_render_argv_fixture() {
 // Read once and then removed, so a render.id case that reaches this leaves
 // nothing in /tmp.
 ed_render_ppm_clean() {
-  string ed_render_ppm_path_v = (import ed_render_ppm_path);
-  int c = fs_remove(ed_render_ppm_path_v);
+  int c = fs_remove((import ed_render_ppm_path));
 } return int c;
 given ed_render_argv_fixture ():(0)
 given ed_render_argv_fixture ():(0) then ed_render_ppm_clean:(-1)

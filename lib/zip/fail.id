@@ -17,3 +17,14 @@ zip_fail(string s) {
 } return void;
 ("zip: bad record signature"):() then traps:("id: pop from empty list")
 ("zip: no end-of-central-directory record"):() then traps:("id: pop from empty list")
+
+// A temp file's size, and then the file removed: what zip_io_size and the
+// app's ed_read_fixture_size and ed_doc_zip_size each do to the file their
+// fixture wrote, so that a case that reaches one leaves nothing in /tmp. Filed
+// here because lib/zip is the lowest library all three can reach.
+zip_size_rm(string zsr_path) {
+  int ret_i = fs_size(zsr_path);
+  int zsr_c = fs_remove(zsr_path);
+} return int ret_i;
+given zip_io_fixture ((import zip_io_path)):(22)
+given zip_io_fixture ((import zip_io_path)):(22) then zip_h_v:(0)

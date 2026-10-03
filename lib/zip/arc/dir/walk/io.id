@@ -19,9 +19,7 @@ zip_io_fixture() {
 // The file's size, read once and then removed -- every case that reaches
 // this leaves nothing in /tmp behind it.
 zip_io_size() {
-  string zip_io_path_v = (import zip_io_path);
-  int ret_i = fs_size(zip_io_path_v);
-  int c = fs_remove(zip_io_path_v);
+  int ret_i = zip_size_rm((import zip_io_path));
 } return int ret_i;
 given zip_io_fixture ():(22)
 given zip_io_fixture ():(22) then zip_h_v:(0)

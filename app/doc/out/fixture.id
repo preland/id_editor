@@ -26,9 +26,7 @@ given ed_out_fixture ():(30) then ed_w:(10)
 // bytes back, so this only has to confirm the write landed -- and then
 // removed, so every case that reaches this leaves nothing in /tmp.
 ed_read_fixture_size() {
-  string ed_read_path_v = (import ed_read_path);
-  int ret_i = fs_size(ed_read_path_v);
-  int c = fs_remove(ed_read_path_v);
+  int ret_i = zip_size_rm((import ed_read_path));
 } return int ret_i;
 given ed_read_fixture ():(3)
 given ed_read_fixture ():(3) then ed_fd:(0)
