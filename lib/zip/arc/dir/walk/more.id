@@ -1,6 +1,6 @@
 // The rest of zip_load, once the buffer's length is already known.
-zip_load2(int h, int[] xs, int len_v) {
-  int n = fs_read(h, xs, len_v);
+zip_load2(int h, int[] xs, int file_len) {
+  int n = fs_read(h, xs, file_len);
   int len_v2 = len(xs);
   zip_grab(h, n, len_v2);
 } return void;
@@ -13,5 +13,5 @@ zip_dir2(int[] xs, int at) {
   int zip_u32_v = zip_u32(xs, at + 16);
   zip_walk(xs, rd_le16_v, zip_u32_v);
 } return void;
-given zip_row_fixture ([0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0], 0):()
-given zip_row_fixture ([0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 5, 0, 0, 0, 0, 80, 75, 1, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], 0):()
+given zip_init ([0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0], 0):()
+given zip_init ([0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 5, 0, 0, 0, 0, 80, 75, 1, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], 0):()

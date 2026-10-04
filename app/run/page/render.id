@@ -19,8 +19,8 @@ given ed_page_fixture given ed_render_argv_fixture (5, (import ed_render_deja_ar
 // The font, read and loaded, before the page that needs its metrics is laid
 // out.
 ed_go_font(int argc, string[] argv, string font_path) {
-  int[] ed_read_v = ed_read(font_path);
-  tt_load(ed_read_v);
+  int[] font_bytes = zip_bytes(font_path);
+  tt_load(font_bytes);
   ed_render(argc, argv);
 } return void;
 given ed_step_fixture given ed_render_argv_fixture (5, (import ed_render_deja_argv), "test_assets/DejaVuSans.ttf"):() then calls ed_render:(5, (import ed_render_deja_argv)) then ed_render_ppm_clean:("ed_render_ppm_clean 0")

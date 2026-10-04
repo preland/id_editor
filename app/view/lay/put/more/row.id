@@ -9,8 +9,8 @@ lay_row2(int g, int r) {
 given lay_row_fixture (36, 0):() then (import lay_y):([0])
 given lay_row_fixture (36, 0):() then (import lay_y):([0]) then (import lay_px):([12]) then (import lay_st):([1])
 
-lay_row3(int r, int lay_pt_v) {
-  push((import lay_px), lay_pt_v);
+lay_row3(int r, int row_size_pt) {
+  push((import lay_px), row_size_pt);
   int lay_flag_v = lay_flag(r);
   push((import lay_st), lay_flag_v);
 } return void;

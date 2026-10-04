@@ -12,7 +12,7 @@ ed_out_fixture() {
 ():() then (import ed_dim)[0]:(10)
 
 // The size of the file ed_read_fixture writes, read back through fs_size
-// rather than fs_open -- ed_read's own cases already exercise reading the
+// rather than fs_open -- zip_bytes's own cases already exercise reading the
 // bytes back, so this only has to confirm the write landed -- and then
 // removed, so every case that reaches this leaves nothing in /tmp.
 ed_read_fixture_size() {
