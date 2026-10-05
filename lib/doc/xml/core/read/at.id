@@ -15,12 +15,12 @@ given xml_empty_fixture (0):(0)
 xml_doc_fixture() {
   xml_open("<a>hi</a>");
 } return void;
-():() then (import xml_st)[6]:(9)
-():() then (import xml_st)[5]:(-1)
+():() then calls xml_open:("<a>hi</a>")
+():() then calls xml_open:[1]
 
 // The empty document, for the boundary every scanner has to get right.
 xml_empty_fixture() {
   xml_open("");
 } return void;
-():() then (import xml_st)[6]:(0)
-():() then (import xml_st)[5]:(-1)
+():() then calls xml_open:("")
+():() then calls xml_open:[1]

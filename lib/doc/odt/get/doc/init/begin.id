@@ -14,7 +14,7 @@ odt_init() {
   export string[] odt_txts = [];
   export string[] odt_stys = [];
   odt_init2();
-} return void;
+} return void export odt_txts;
 ():() then len((import odt_txts)):(0)
 ():() then calls odt_init2:()
 
@@ -23,6 +23,6 @@ odt_init2() {
   export int[] odt_plo = [];
   export int[] odt_phi = [];
   odt_init3();
-} return void;
+} return void export odt_plo;
 ():() then len((import odt_plo)):(0)
 ():() then calls odt_init3:()

@@ -18,8 +18,8 @@ ed_ink_fixture() {
   lay_real_fixture();
   int ras_scale_v = ras_scale(75, 12);
 } return void;
-():() then (import ed_tw)[0]:(6)
-():() then (import ed_th)[0]:(10)
+():() then calls ras_scale:(75, 12)
+():() then calls lay_real_fixture:[1]
 
 // ed_ink_fixture's state with the first glyph's flags forced to italic and
 // not bold, for ed_bold/ed_lean's other branch -- neither can be reached
@@ -30,4 +30,4 @@ lay_st_even_fixture() {
   lset((import lay_st), 0, 2);
 } return void;
 ():() then (import lay_st):([2, 1])
-():() then (import ed_tw)[0]:(6)
+():() then calls ed_ink_fixture:[1]

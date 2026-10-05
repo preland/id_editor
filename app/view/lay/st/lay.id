@@ -22,9 +22,9 @@ lay_init() {
   export int[] lay_g = [];
   export int[] lay_x = [];
   lay_init2();
-} return int 0;
-():(0) then (import lay_g):([])
-():(0) then (import lay_x):([])
+} return void export lay_g;
+():() then (import lay_g):([])
+():() then len((import lay_g)):(0)
 
 // lay_px: The rest of the layout tables, read back whole -- split from state.id so
 // that file stays under the limit.
@@ -32,13 +32,13 @@ lay_init2() {
   export int[] lay_y = [];
   export int[] lay_px = [];
   lay_init3();
-} return void;
+} return void export lay_y;
 ():() then (import lay_y):([])
-():() then (import lay_px):([])
+():() then len((import lay_y)):(0)
 
 lay_init3() {
   export int[] lay_st = [];
   export int[] lay_pen = [0, 0];
-} return void;
-():() then (import lay_st):([])
+} return void export lay_pen;
+():() then len((import lay_pen)):(2)
 ():() then (import lay_pen):([0, 0])

@@ -7,9 +7,9 @@
 ed_out_init() {
   export int[] ed_out = [0];
   export int[] ed_line = [];
-} return int 0;
-():(0) then (import ed_out)[0]:(0)
-():(0) then len((import ed_line)):(0)
+} return void export ed_out;
+():() then (import ed_out)[0]:(0)
+():() then len((import ed_out)):(1)
 
 ed_body(int fd, int y) {
   while(y < (import ed_dim)[1]) {

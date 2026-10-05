@@ -1,9 +1,12 @@
 // The first of two real fonts the editor's cases read from test_assets/: DejaVu
 // Sans, with a 32-bit loca and a format 12 cmap. A case that needs a font and not
-// a particular one composes this, so one fixture is enough.
+// a particular one composes this, so one fixture is enough. ed_fxb is the
+// font's bytes under a name tt_load does not declare, for a case that passes
+// them to tt_load again.
 tt_fixture() {
   int[] xs = zip_bytes("test_assets/DejaVuSans.ttf");
   int ok = tt_load(xs);
+  export int[] ed_fxb = xs;
 } return void;
 ():() then tt_upem:(2048)
 ():() then tt_line:(2384)

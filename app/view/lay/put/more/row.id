@@ -17,13 +17,12 @@ lay_row3(int r, int row_size_pt) {
 given lay_row_fixture (0, 12):() then (import lay_px):([12]) then (import lay_st):([1])
 given lay_row_fixture (0, 24):() then (import lay_px):([24]) then (import lay_st):([1])
 
-// Layout state for a case that reads it. lay_init returns int, so it cannot
-// itself be a `given` (a setup returns void); this discards the result and
-// chains into lay_init2/lay_init3, which declare the rest. odt_init_fixture
-// comes with it so the document readers a layout case reaches are live too.
+// Layout state for a case that reads it: lay_init declares lay_g and calls
+// lay_init2/lay_init3, which declare the rest. odt_init_fixture comes with it
+// so the document readers a layout case reaches are live too.
 lay_fixture() {
-  int r = lay_init();
+  lay_init();
   odt_init_fixture();
 } return void;
-():() then len((import odt_txts)):(0)
-():() then (import xml_st)[6]:(0)
+():() then calls odt_init_fixture:[1]
+():() then calls lay_init:[1]

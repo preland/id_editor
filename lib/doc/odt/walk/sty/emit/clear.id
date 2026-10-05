@@ -6,7 +6,7 @@
 // value.
 odt_clear() {
   export string[] odt_parts = [];
-} return void;
+} return void export odt_parts;
 given odt_parts_fixture ():() then (import odt_parts):([])
 given odt_init_fixture ():() then (import odt_parts):([])
 

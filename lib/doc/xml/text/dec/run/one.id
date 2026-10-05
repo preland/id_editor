@@ -25,5 +25,5 @@ xml_doc_buf_fixture() {
   xml_doc_fixture();
   xml_buf_fixture();
 } return void;
-():() then (import xml_st)[6]:(9)
+():() then calls xml_doc_fixture:[1]
 ():() then xml_buf_first:("xml_buf_first 65")

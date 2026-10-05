@@ -6,5 +6,5 @@ xml_clear_setup() {
   push((import xml_ats), "attr1");
   push((import xml_ats), "value1");
 } return void;
-():() then (import xml_st)[6]:(0)
+():() then calls xml_open:("")
 ():() then len((import xml_ats)):(2)

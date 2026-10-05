@@ -21,5 +21,5 @@ given setup_xml_attr (5, 0):(15)
 setup_xml_attr() {
   xml_open("name=\"value\" />");
 } return void;
-():() then (import xml_st)[6]:(15)
-():() then (import xml_st)[5]:(-1)
+():() then calls xml_open:("name=\"value\" />")
+():() then calls xml_open:[1]

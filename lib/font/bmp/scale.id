@@ -27,9 +27,9 @@ ras_keep(int[] bm) {
 } chain (int[] bm) {
   export int[] ed_ty = [bm[4]];
   export int[] ed_tc = lst_slice(bm, 5, len(bm) - 5);
-} return void;
+} return void export ed_tw;
 ([0, 2, 1, 1, 1, 9, 8]):() then (import ed_tw)[0]:(2)
-([0, 2, 1, 1, 1, 9, 8]):() then (import ed_th)[0]:(1)
+([0, 5, 1, 1, 1, 9, 8]):() then (import ed_tw)[0]:(5)
 
 // Coverage of one pixel, 0 for untouched and 255 for wholly inside. x runs 0 to
 // (import ed_tw)[0] - 1 left to right and y runs 0 to (import ed_th)[0] - 1 downwards from the top of

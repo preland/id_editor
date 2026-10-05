@@ -16,12 +16,12 @@ xml_hv2(int c) {
 xml_ent_fixture() {
   xml_open("&#65;");
 } return void;
-():() then (import xml_st)[6]:(5)
-given xml_doc_fixture ():() then (import xml_st)[6]:(5)
+():() then calls xml_open:("&#65;")
+given xml_doc_fixture ():() then calls xml_open:("&#65;")
 
 // Document with a named entity reference: &lt;
 xml_ent2_fixture() {
   xml_open("&lt;");
 } return void;
-():() then (import xml_st)[6]:(4)
-given xml_ent_fixture ():() then (import xml_st)[6]:(4)
+():() then calls xml_open:("&lt;")
+given xml_ent_fixture ():() then calls xml_open:("&lt;")

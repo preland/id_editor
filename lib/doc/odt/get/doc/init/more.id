@@ -25,6 +25,6 @@ odt_init5() {
   export string[] odt_stk = [];
   export int[] odt_st = [0];
   odt_clear();
-} return void;
+} return void export odt_st;
 ():() then (import odt_st):([0])
 ():() then calls odt_clear:()

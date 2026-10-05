@@ -44,7 +44,7 @@ xml_open(string s) {
   export string[] xml_strs = ["", ""];
   export int[] xml_st = [0, 0, 0, 0, 0, -1, len(s)];
   xml_begin(s);
-} return void;
+} return void export xml_st;
 (""):() then (import xml_st)[6]:(0)
 ("hello"):() then (import xml_st)[6]:(5)
 
@@ -54,7 +54,7 @@ xml_open(string s) {
 // xml_ats: Check if xml_ats length (for testing xml_clear)
 xml_clear() {
   export string[] xml_ats = [];
-} return void;
+} return void export xml_ats;
 given xml_clear_setup ():() then len((import xml_ats)):(0)
 given odt_init_fixture ():() then len((import xml_ats)):(0)
 

@@ -20,7 +20,7 @@ zip_init2() {
   export int[] zip_csz = [];
   export int[] zip_usz = [];
   export int[] zip_off = [];
-} return void;
+} return void export zip_csz;
 ():() then len((import zip_csz)):(0)
 given zip_init2_dirty ():() then len((import zip_csz)):(0)
 

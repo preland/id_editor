@@ -8,9 +8,9 @@
 ed_cur_init() {
   export int[] ed_cur = [0];
   export int[] ed_dty = [1];
-} return void;
+} return void export ed_cur;
 ():() then (import ed_cur)[0]:(0)
-():() then (import ed_dty)[0]:(1)
+():() then len((import ed_cur)):(1)
 
 ed_seek(int k) {
   lset((import ed_cur), 0, k);

@@ -13,6 +13,6 @@ odt_init_fixture() {
   push((import odt_flags), 0);
   push((import odt_flags), 0);
 } return void;
-():() then (import xml_st)[6]:(0)
-():() then len((import odt_txts)):(0)
+():() then calls xml_open:("")
+():() then calls odt_init:[1]
 
