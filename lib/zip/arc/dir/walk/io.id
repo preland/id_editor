@@ -25,3 +25,20 @@ zip_io_size() {
 given zip_io_fixture ():("zip_io_size 22")
 given zip_io_fixture ():("zip_io_size 22") then (import zip_h):(0)
 
+
+// A three-byte file that is not an archive, for zip_bytes's own read of one:
+// its bytes are not a ZIP, so a case can tell the buffer holds what was
+// written rather than the 22-byte record above. fs_drop_exit removes it when
+// the case's process ends. Kept here, with the other fixture, so lib/zip's
+// cases name nothing outside lib/zip.
+zip_io3_fixture() {
+  export string zip_io3_path = fs_mktemp("zip_io3_case_", 0);
+  int h = fs_open(zip_io3_path, "w");
+  fs_write(h, [97, 98, 99], 3);
+} chain () {
+  int c = fs_close(h);
+  export int zip_h3 = fs_open(zip_io3_path, "r");
+  fs_drop_exit(zip_io3_path);
+} return void export zip_h3;
+():() then calls fs_mktemp:("zip_io3_case_", 0)
+():() then (import zip_h3):(0)

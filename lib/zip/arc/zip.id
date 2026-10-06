@@ -19,7 +19,7 @@ zip_bytes(string path) {
 } return int[] xs;
 given zip_io_fixture ((import zip_io_path)):([80, 75, 5, 6, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]) then zip_io_size:("zip_io_size 22")
 ("/tmp/zip_absolutely_missing_9f3k.bin"):() then traps:("id: pop from empty list")
-given ed_read_fixture ((import ed_read_path)): ([97, 98, 99]) then ed_read_fixture_size:(3)
+given zip_io3_fixture ((import zip_io3_path)):([97, 98, 99])
 ("/dev/null"): ([])
 
 // The archive, ready for zip_find and zip_read.
