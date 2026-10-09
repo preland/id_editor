@@ -11,7 +11,7 @@ given odt_doc_fixture ("T1", 0, "bold"):() then prints:("    bold 12pt DejaVu Sa
 given odt_doc_fixture ("", 0, "regular"):() then prints:("    regular 12pt : hi\n")
 
 ed_run_out2(int r, string run_face, int run_size_pt, string run_font_name) {
-  string odt_run_text_v = odt_run_text(r);
+  string odt_run_text_v = (import odt_txts)[r];
   string ed_clip_v = ed_clip(odt_run_text_v);
   print("    " + run_face + " " + run_size_pt + "pt " + run_font_name + ": " + ed_clip_v);
 } return void;

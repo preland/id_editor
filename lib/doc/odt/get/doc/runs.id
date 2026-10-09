@@ -8,7 +8,7 @@ given odt_doc_fixture (0):(1)
 given odt_doc_fixture (0):(1) then len((import odt_txts)):(1)
 
 // The document-wide index of paragraph i's run number k, which is what
-// odt_run_text and odt_run_style take. Runs are numbered across the whole
+// odt_run_style and the run index take. Runs are numbered across the whole
 // document rather than within a paragraph so that a renderer laying out a page
 // can hold one cursor instead of two.
 odt_run_at(int i, int k) {
@@ -18,7 +18,7 @@ given odt_doc_fixture (0, 0):(0)
 given odt_doc_fixture (0, 5):(5)
 
 // Test check: every run's text, joined by "|", after how many there are -- so
-// a case states the whole text table. odt_run_text reads one entry of it, so a
+// a case states the whole text table. (import odt_txts)[r] reads one entry of it, so a
 // check of the table's length alone would repeat part of its own read.
 odt_txts_text() {
   string odt_txts_j = str_join((import odt_txts), "|");

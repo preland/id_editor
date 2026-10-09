@@ -7,11 +7,3 @@ ras_fixture() {
 } return void;
 ():() then calls ras_scale:(79, 12)
 ():() then calls tt_fixture:[1]
-
-// A space: nothing to draw.
-ras_space_fixture() {
-  tt_fixture();
-  int ok = ras_scale(3, 12);
-} return void;
-():() then calls ras_scale:(3, 12)
-():() then calls tt_fixture:[1]

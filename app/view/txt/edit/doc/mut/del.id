@@ -18,7 +18,7 @@ given ed_step_fixture2 (0, 0):() then calls ed_set:(0, "i")
 given ed_step_fixture2 (1, 0):() then calls ed_set:(0, "h")
 
 ed_erase2(int r, int at) {
-  string s = odt_run_text(r);
+  string s = (import odt_txts)[r];
   string t = ed_del(s, at);
   ed_set(r, t);
 } return void;

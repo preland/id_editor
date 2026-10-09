@@ -17,11 +17,3 @@ xml_val_step(string t, int j, int b, int[] row) {
 } return void;
 ("7", 0, 10, [3, 1]):("7", 0, 10, [37, 1])
 ("g", 0, 16, [2, 1]):("g", 0, 16, [2, 0])
-
-// Set up both entity document and buffer for entity parsing tests.
-xml_ent_buf_fixture() {
-  xml_ent_fixture();
-  xml_buf_fixture();
-} return void;
-():() then calls xml_ent_fixture:[1]
-():() then xml_buf_first:("xml_buf_first 65")

@@ -14,7 +14,7 @@ given lay_row_fixture (1000, 0, 1):() then calls lay_run:[0] then calls lay_runs
 // One run, character by character. The text is UTF-8, so a character is one to
 // four bytes and the loop advances by however many it read.
 lay_run(int w, int r) {
-  string s = odt_run_text(r);
+  string s = (import odt_txts)[r];
   int at = 0;
   lay_chars(w, r, s, at);
 } return void;

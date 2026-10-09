@@ -17,7 +17,7 @@ odt_close() {
   }
 } return void;
 given odt_init_fixture ():() then calls odt_end:[0]
-given xml_doc_fixture ():() then calls odt_end:[0]
+given xml_open ("<a>hi</a>") ():() then calls odt_end:[0]
 
 // A start element can change the style in force, so the run in progress ends
 // here -- in the style it was written in, which is why the flush comes before

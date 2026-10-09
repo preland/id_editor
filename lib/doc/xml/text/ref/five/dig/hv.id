@@ -11,17 +11,3 @@ xml_hv2(int c) {
 (97):(10)
 (102):(15)
 (50):(-1)
-
-// Document with a numeric entity reference: &#65;
-xml_ent_fixture() {
-  xml_open("&#65;");
-} return void;
-():() then calls xml_open:("&#65;")
-given xml_doc_fixture ():() then calls xml_open:("&#65;")
-
-// Document with a named entity reference: &lt;
-xml_ent2_fixture() {
-  xml_open("&lt;");
-} return void;
-():() then calls xml_open:("&lt;")
-given xml_ent_fixture ():() then calls xml_open:("&lt;")

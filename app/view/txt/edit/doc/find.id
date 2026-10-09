@@ -6,7 +6,7 @@
 // a second representation of the same fact, and the one that goes wrong.
 
 ed_rcp(int r) {
-  string s = odt_run_text(r);
+  string s = (import odt_txts)[r];
   int ret_i = ed_cps(s);
 } return int ret_i;
 given odt_doc_fixture (0):(2)

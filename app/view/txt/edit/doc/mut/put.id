@@ -19,7 +19,7 @@ given ed_step_fixture2 (0, ""):() then (import ed_dty)[0]:(1)
 // The byte offset within run r that code point k lands on.
 ed_off_of(int r, int k) {
   int j = k - ed_pre(r);
-  string s = odt_run_text(r);
+  string s = (import odt_txts)[r];
   int ret_i = ed_boff(s, j);
 } return int ret_i;
 given odt_doc_fixture (0, 0):(0)

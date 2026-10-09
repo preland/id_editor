@@ -10,8 +10,8 @@ xml_attr(string name) {
     out = (import xml_ats)[i];
   }
 } return string out;
-given xml_empty_fixture ("foo"):("")
-given xml_doc_fixture ("bar"):("")
+given xml_open ("") ("foo"):("")
+given xml_open ("<a>hi</a>") ("bar"):("")
 
 // Where an attribute's value sits in the flat name/value list, or -1.
 //
@@ -27,5 +27,5 @@ xml_find(string name) {
     i = i + 2;
   }
 } return int at;
-given xml_empty_fixture ("notfound"):(-1)
-given xml_doc_fixture ("missing"):(-1)
+given xml_open ("") ("notfound"):(-1)
+given xml_open ("<a>hi</a>") ("missing"):(-1)

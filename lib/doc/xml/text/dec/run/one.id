@@ -7,8 +7,8 @@ xml_dec4(int[] row, int hi, word a) {
     xml_put(row, a, c);
   }
 } return void;
-given xml_doc_buf_fixture ([3, 0], 9, (import xml_buf)):([4, 1])
-given xml_doc_buf_fixture ([1, 0], 9, (import xml_buf)):([2, 1])
+given xml_doc_buf_fixture ("<a>hi</a>") ([3, 0], 9, (import xml_buf)):([4, 1])
+given xml_doc_buf_fixture ("<a>hi</a>") ([1, 0], 9, (import xml_buf)):([2, 1])
 
 // The same buffer with a different byte in it, so a reader of it has two
 // states to tell apart. It writes through the address xml_buf_fixture
@@ -20,10 +20,12 @@ xml_buf_hi() {
 ():() then xml_buf_first:("xml_buf_first 90")
 given xml_buf_fixture ():() then xml_buf_first:("xml_buf_first 90")
 
-// Set up both document and buffer for decoding tests.
-xml_doc_buf_fixture() {
-  xml_doc_fixture();
+// Set up a document and the buffer for decoding and entity tests: the text is the document.
+xml_doc_buf_fixture(string xml_fixture_text) {
+  xml_open(xml_fixture_text);
   xml_buf_fixture();
 } return void;
-():() then calls xml_doc_fixture:[1]
-():() then xml_buf_first:("xml_buf_first 65")
+("<a>hi</a>"):() then calls xml_open:("<a>hi</a>")
+("&#65;"):() then calls xml_open:("&#65;")
+("<a>hi</a>"):() then xml_buf_first:("xml_buf_first 65")
+("&#65;"):() then xml_buf_first:("xml_buf_first 65")

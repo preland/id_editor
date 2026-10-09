@@ -67,5 +67,5 @@ xml_begin(string s) {
   export string[] xml_els = [];
   xml_clear();
 } return void;
-given xml_empty_fixture (""):() then (import xml_st)[6]:(0)
-given xml_empty_fixture ("test"):() then (import xml_st)[6]:(0)
+given xml_open ("") (""):() then (import xml_st)[6]:(0)
+given xml_open ("") ("test"):() then (import xml_st)[6]:(0)

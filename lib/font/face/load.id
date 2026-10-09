@@ -23,17 +23,3 @@ given tt_fixture ((import ed_fxb)):(1)
 ([1, 2, 3]):(0) then prints:("ttf: the data is shorter than a font's 12-byte header; pass every byte of the file, one per cell\n")
 given tt_fixture given lset((import ed_tb), 156, 67) given lset((import ed_tb), 157, 70) given lset((import ed_tb), 158, 70) given lset((import ed_tb), 159, 32) given lset((import ed_tb), 0, 79) given lset((import ed_tb), 1, 84) given lset((import ed_tb), 2, 84) given lset((import ed_tb), 3, 79) ((import ed_fxb)):(0) then prints:("ttf: this font's outlines are CFF charstrings, which this reader does not interpret; its metrics, cmap and kerning work, its outlines do not -- use a font with glyf outlines\n")
 
-// The glyph a code point is drawn with, or 0 -- .notdef -- when the font does not
-// have it.
-tt_glyph(int c) {
-  int g = ttf_glyph((import ed_tb), (import ed_tf), c);
-} return int g;
-given tt_fixture (65):(36)
-given tt_fixture (1114111):(0)
-
-// A glyph's advance in font units: where the next one goes, before it is scaled.
-tt_advance(int g) {
-  int v = ttf_advance((import ed_tb), (import ed_tf), g);
-} return int v;
-given tt_fixture (36):(1401)
-given tt_fixture (3):(651)

@@ -11,7 +11,7 @@
 //   odt_nums[k]              its fo:font-size in points, 0 when it does not
 //   odt_flags[k]             bit 0 bold, bit 1 italic
 //
-// Read them through odt_paras / odt_runs_of / odt_run_at / odt_run_text /
+// Read them through odt_paras / odt_runs_of / odt_run_at / the odt_txts list /
 // odt_run_style and odt_font / odt_size / odt_bold / odt_italic; the lists
 // themselves are the representation, not the interface.
 //

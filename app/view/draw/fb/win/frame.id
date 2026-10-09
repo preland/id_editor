@@ -5,8 +5,8 @@ ed_frame() {
   sleep_ms(16);
   int ret_i = ed_drain();
 } return int ret_i;
-given setup_page given ed_cur_init given ed_flush given lay_real_fixture ():(-1) then calls ed_present_frame:[1]
-given setup_page given ed_cur_init given lay_real_fixture ():(-1) then calls ed_present_frame:[1]
+given setup_page(10, 20) given ed_cur_init given ed_flush given lay_real_fixture ():(-1) then calls ed_present_frame:[1]
+given setup_page(10, 20) given ed_cur_init given lay_real_fixture ():(-1) then calls ed_present_frame:[1]
 
 // Every key that arrived, not one of them.
 //

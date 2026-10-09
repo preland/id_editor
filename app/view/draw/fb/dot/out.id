@@ -1,16 +1,13 @@
-// Fixture: initializes ed_fb and ed_dim for testing.
-setup_page() {
-  ed_page(10, 20);
+// Fixture: initializes ed_fb and ed_dim for testing, at a page of pw by ph (an empty page is 0 by 0, and a page 0 wide and 99 high keeps ed_win_out's gfx_open call inside its w<=0||h<=0 guard).
+setup_page(int pw, int ph) {
+  ed_page(pw, ph);
 } return void;
-():() then (import ed_dim)[0]:(10)
-():() then (import ed_dim)[1]:(20)
-
-// Fixture: initializes for empty page tests.
-setup_empty() {
-  ed_page(0, 0);
-} return void;
-():() then (import ed_dim)[0]:(0)
-():() then (import ed_dim)[1]:(0)
+(10, 20):() then (import ed_dim)[0]:(10)
+(10, 20):() then (import ed_dim)[1]:(20)
+(0, 0):() then (import ed_dim)[0]:(0)
+(0, 0):() then (import ed_dim)[1]:(0)
+(0, 99):() then (import ed_dim)[0]:(0)
+(0, 99):() then (import ed_dim)[1]:(99)
 
 // The pixel at a resolved position, and its bold echo if the run asks for
 // one. Split out of ed_place so that function's own actions stay under the
@@ -20,5 +17,5 @@ ed_place_out(int i, int at, int y, int v) {
   ed_over(at, (import lay_y)[i] - ras_by_v + y, v);
   ed_bold(i, at, y, v);
 } return void;
-given ed_ink_fixture given setup_page (0, 5, 3, 100):() then calls ed_bold:(0, 5, 3, 100)
-given ed_ink_fixture given setup_page (1, 5, 3, 100):() then calls ed_bold:(1, 5, 3, 100)
+given ed_ink_fixture given setup_page(10, 20) (0, 5, 3, 100):() then calls ed_bold:(0, 5, 3, 100)
+given ed_ink_fixture given setup_page(10, 20) (1, 5, 3, 100):() then calls ed_bold:(1, 5, 3, 100)

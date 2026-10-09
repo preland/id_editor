@@ -3,7 +3,7 @@
 
 ed_ins(string s, int at, string ch) {
   int n = len(s) - at;
-  string ret_s = str_slice(s, 0, at) + ch + str_slice(s, at, n);
+  string ret_s = str_sub(s, 0, at) + ch + str_sub(s, at, n);
 } return string ret_s;
 ("ab", 0, "X"):("Xab")
 ("ab", 2, "X"):("abX")
@@ -17,7 +17,7 @@ ed_del(string s, int at) {
   int n = len(s) - at - 1;
   string ret_s = s;
   if(n >= 0) {
-    ret_s = str_slice(s, 0, at) + str_slice(s, at + 1, n);
+    ret_s = str_sub(s, 0, at) + str_sub(s, at + 1, n);
   }
 } return string ret_s;
 ("abc", 0):("bc")

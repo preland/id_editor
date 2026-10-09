@@ -6,8 +6,8 @@ ed_bar4(int x, int lo, int hi) {
     lo = lo + 1;
   }
 } return void;
-given setup_page (0, 5, 5):() then calls ed_px:[0]
-given setup_page (2, 1, 6):() then calls ed_px:[5]
+given setup_page(10, 20) (0, 5, 5):() then calls ed_px:[0]
+given setup_page(10, 20) (2, 1, 6):() then calls ed_px:[5]
 
 // The caret at the end of the document: the last glyph's pen position plus
 // that glyph's own advance. The advance is recomputed rather than stored

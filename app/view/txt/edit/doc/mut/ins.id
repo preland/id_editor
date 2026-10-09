@@ -21,7 +21,7 @@ given ed_step_fixture2 (88, 1):() then calls ed_set:(0, "hXi")
 
 ed_type2(int c, int r, int at) {
   string ch = chr(c);
-  string s = odt_run_text(r);
+  string s = (import odt_txts)[r];
   ed_ins2(r, s, at, ch);
 } return void;
 given ed_step_fixture2 (88, 0, 0):() then calls ed_set:(0, "Xhi")

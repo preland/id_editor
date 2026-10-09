@@ -27,5 +27,5 @@ xml_stop(int[] row, string msg) {
   int xml_len_v = (import xml_st)[6];
   lset(row, 0, xml_len_v);
 } return void;
-given xml_empty_fixture ([0, 0], "bad"):([0, 0])
-given xml_doc_fixture ([0, 0], "error"):([9, 0])
+given xml_open ("") ([0, 0], "bad"):([0, 0])
+given xml_open ("<a>hi</a>") ([0, 0], "error"):([9, 0])
