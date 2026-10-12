@@ -3,7 +3,7 @@
 // Attributes until something that is not a name, then the closing delimiter.
 //
 // There is no break, so a fault inside an attribute has to end the loop by
-// returning a position at the end of the input, where charat answers -1 and
+// returning a position at the end of the input, where character_code_at answers -1 and
 // xr_isname says no. The second report xml_endtag then makes is discarded,
 // because xml_fail keeps only the first.
 xml_attrs(int i) {

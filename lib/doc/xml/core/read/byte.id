@@ -1,9 +1,9 @@
 // Reading the input.
 //
 // The document is copied into the flat store at xml_open and read from there
-// with peek8, never with charat over the string.
+// with peek8, never with character_code_at over the string.
 //
-// charat's bounds check is memoised on the *last* string it was asked about.
+// character_code_at's bounds check is memoised on the *last* string it was asked about.
 // A scanner that reads the document, builds a piece of a run out of it, and
 // then reads the document again switches that memo twice per run and pays a
 // full strlen of the whole input each time. Measured on a 14 MB content.xml:
@@ -11,7 +11,7 @@
 // is bounds-checked against the store's high-water mark and costs the same for
 // every byte, whatever was read last.
 
-// One byte of the input, or -1 at either end -- the same contract charat has,
+// One byte of the input, or -1 at either end -- the same contract character_code_at has,
 // so that a scan can detect its own end without a separate bound. peek8 traps
 // outside the store rather than answering, so the bound is checked here.
 xml_ch(int i) {

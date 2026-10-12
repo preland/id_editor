@@ -1,7 +1,7 @@
 // The three reads over the input that are more than one byte.
 //
 // Each of these exists because its idstd counterpart takes the input as a
-// `string` and would put charat back on the per-byte path -- see read.id for
+// `string` and would put character_code_at back on the per-byte path -- see read.id for
 // what that costs. They read the store instead.
 
 // The bytes [i, i + n) as a string. One copy, in the runtime, with no per-byte
@@ -22,7 +22,7 @@ xml_ws(int i) {
 given xml_open ("<a>hi</a>") (0):(0)
 given xml_open ("<a>hi</a>") (1):(1)
 
-// Does t appear at i? charat on t is fine -- t is a two- or seven-byte literal
+// Does t appear at i? character_code_at on t is fine -- t is a two- or seven-byte literal
 // and it is the *document* that must not be re-measured.
 xml_eqat(int i, string t) {
   int j = 0;
