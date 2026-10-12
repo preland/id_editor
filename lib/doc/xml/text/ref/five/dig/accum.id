@@ -27,10 +27,10 @@ xml_valv(int[] row, int n) {
 // way -- value to byte -- so this is not a duplicate of it.
 xml_hv(int c) {
   int v = -1;
-  if(chr_is_digit(c) == 1) {
+  if(character_is_digit(c) == 1) {
     v = c - 48;
   } else {
-    int chr_lower_v = chr_lower(c);
+    int chr_lower_v = character_lower(c);
     v = xml_hv2(chr_lower_v);
   }
 } return int v;
