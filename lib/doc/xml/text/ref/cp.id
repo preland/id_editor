@@ -28,7 +28,7 @@ given xml_doc_buf_fixture ("&#65;") ([1, 0], 4, (import xml_buf), 200):([5, 2])
 // The code point a reference name stands for, or -1.
 xml_cp(string t) {
   int v = -1;
-  if(charat(t, 0) == 35) {
+  if(character_code_at(t, 0) == 35) {
     v = xml_num(t);
   } else {
     v = xml_five(t);

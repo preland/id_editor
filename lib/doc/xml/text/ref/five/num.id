@@ -3,7 +3,7 @@
 // t still carries its leading '#'.
 xml_num(string t) {
   int v = -1;
-  if(charat(t, 1) == 120 || charat(t, 1) == 88) {
+  if(character_code_at(t, 1) == 120 || character_code_at(t, 1) == 88) {
     v = xml_val(t, 2, 16);
   } else {
     v = xml_val(t, 1, 10);

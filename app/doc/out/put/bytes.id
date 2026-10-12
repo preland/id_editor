@@ -1,7 +1,7 @@
 
 ed_bytes(int[] buf, string s, int i) {
   while(i < len(s)) {
-    int charat_v = charat(s, i);
+    int charat_v = character_code_at(s, i);
     push(buf, charat_v);
     i = i + 1;
   }

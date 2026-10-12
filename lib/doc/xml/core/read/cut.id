@@ -26,10 +26,10 @@ given xml_open ("<a>hi</a>") (1):(1)
 // and it is the *document* that must not be re-measured.
 xml_eqat(int i, string t) {
   int j = 0;
-  while(charat(t, j) >= 0 && xml_ch(i + j) == charat(t, j)) {
+  while(character_code_at(t, j) >= 0 && xml_ch(i + j) == character_code_at(t, j)) {
     j = j + 1;
   }
-  int ret_i = charat(t, j) < 0;
+  int ret_i = character_code_at(t, j) < 0;
 } return int ret_i;
 given xml_open ("<a>hi</a>") (0, "<"):(1)
 given xml_open ("<a>hi</a>") (1, "a"):(1)

@@ -2,7 +2,7 @@
 
 ed_font_keep(string out, string name, int i) {
   string ret = out;
-  int c = charat(name, i);
+  int c = character_code_at(name, i);
   if(c != 32) {
     ret = out + chr(c);
   }
