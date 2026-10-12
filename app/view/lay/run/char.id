@@ -1,7 +1,7 @@
 // One character. A space is where a line may break, so it is remembered
 // rather than placed; everything else is placed and advances the pen.
 lay_char(int w, int r, string s, int at) {
-  int c = utf8_cp(s, at);
+  int c = utf8_code_point(s, at);
   lay_put(w, r, c);
   int ret_i = lay_char_out(s, at);
 } return int ret_i;

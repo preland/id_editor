@@ -2,7 +2,7 @@
 // Split out of lay_char so that function's own actions stay under the
 // limit.
 lay_char_out(string s, int at) {
-  int ret_i = at + utf8_seq(s, at);
+  int ret_i = at + utf8_sequence(s, at);
 } return int ret_i;
 ("hello", 0):(1)
 ("hello", 4):(5)
