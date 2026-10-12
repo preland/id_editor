@@ -22,7 +22,7 @@ ed_file_fixture() {
   ed_fd_set(ed_file_h);
 } return void;
 ():() then ed_file_size:(0)
-():() then calls ed_fd_set:[1]
+():() then calls ed_fd_set:[1] then calls fs_mktemp:("ed_file_fixture_", 0)
 ():() then prints:("")
 
 // How many bytes reached the file ed_file_fixture opened: it is closed first,

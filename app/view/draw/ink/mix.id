@@ -5,6 +5,7 @@ ed_dark(int x, int y, int n, int v) {
   }
 } return void;
 given setup_page(10, 20) (1, 2, 2, 3):() then calls ed_px:(1, 2, 3)
+given setup_page(10, 20) (4, 5, 0, 9):() then calls ed_px:(4, 5, 9)
 given setup_page(10, 20) (1, 2, 2, 2):() then calls ed_px:[0]
 
 // One glyph of the laid-out page.
@@ -18,13 +19,14 @@ ed_glyph(int i) {
   int ok = ras_scale((import lay_g)[i], px);
   ed_ink(i, ok);
 } return void;
-given setup_page(10, 20) given lay_real_fixture (0):() then calls ed_ink:[1]
-given setup_page(10, 20) given lay_real_fixture (1):() then calls ed_ink:[1]
+given setup_page(10, 20) given lay_real_fixture (0):() then calls ed_ink:[1] then calls ed_ink:(0, 1)
+given setup_page(10, 20) given lay_real_fixture (1):() then calls ed_ink:[1] then calls ed_ink:(1, 1)
 
 ed_ink(int i, int ok) {
   if(ok == 1) {
     ed_rows(i, 0);
   }
 } return void;
-(0, 0):() then calls ed_rows:[0]
 given ed_ink_fixture given setup_page(10, 20) (0, 1):() then calls ed_rows:(0, 0)
+given ed_ink_fixture given setup_page(10, 20) (1, 1):() then calls ed_rows:(1, 0)
+(0, 0):() then calls ed_rows:[0]

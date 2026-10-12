@@ -7,6 +7,7 @@ lay_doc_fixture() {
   odt_init_fixture();
 } return void;
 ():() then tt_upem:(2048)
+():() then len((import odt_txts)):(0)
 ():() then calls tt_fixture:[1]
 
 // The same real font, with the real one-paragraph document odt_doc_fixture

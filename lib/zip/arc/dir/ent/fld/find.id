@@ -33,5 +33,5 @@ zip_hit_fixture() {
   zip_init();
   push((import zip_names), "alpha");
 } return void;
-():() then calls zip_init:[1]
-():() then calls zip_init2:[1]
+given zip_hit_fixture ():() then calls zip_init:[1] then (import zip_names):(["alpha"])
+given zip_init2_dirty ():() then calls zip_init2:[1] then (import zip_csz):([])

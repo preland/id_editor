@@ -2,8 +2,8 @@ ed_step_fixture() {
   ed_cur_init();
   odt_init_fixture();
 } return void;
-():() then calls ed_cur_init:[1]
-():() then calls odt_init_fixture:[1]
+():() then calls ed_cur_init:[1] then (import ed_cur)[0]:(0)
+():() then calls odt_init_fixture:[1] then len((import odt_nums)):(2)
 
 // A real (non-empty) document, with the caret past its first code point,
 // for the cases below that need len((import odt_txts)) > 0 rather than just an
@@ -29,4 +29,4 @@ ed_page_fixture() {
   odt_init_fixture();
 } return void;
 ():() then tt_upem:(2048)
-():() then calls ed_out_init:[1]
+():() then calls ed_out_init:[1] then len((import ed_out)):(1)

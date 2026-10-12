@@ -6,4 +6,4 @@ ras_fixture() {
   int ok = ras_scale(79, 12);
 } return void;
 ():() then calls ras_scale:(79, 12)
-():() then calls tt_fixture:[1]
+():() then calls tt_fixture:[1] then ras_cov(0, 0):(28)

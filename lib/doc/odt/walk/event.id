@@ -12,8 +12,8 @@ odt_char() {
     push((import odt_parts), xml_text_v);
   }
 } return void;
-given odt_init_fixture ():() then calls xml_text:[0]
-given odt_parts_fixture ():() then calls xml_text:[1]
+given odt_init_fixture ():() then calls xml_text:[0] then (import odt_parts):([])
+given odt_parts_fixture ():() then calls xml_text:[1] then (import odt_parts):(["x", ""])
 
 // Text made by an element rather than by bytes -- a run of spaces, a tab. Same
 // guard, and separate from odt_char because the string is already in hand.

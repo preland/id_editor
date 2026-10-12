@@ -22,8 +22,9 @@ ed_bar2(int k, int n) {
     ed_tail(n);
   }
 } return void;
-(0, 0):() then calls ed_bar3:[0] then calls ed_tail:[0]
 given ed_bar_row_fixture (0, 1):() then calls ed_bar3:(2, 5, 4)
+given ed_tail_fixture (2, 2):() then calls ed_tail:(2)
+(0, 0):() then calls ed_bar3:[0] then calls ed_tail:[0]
 
 // The bar runs from one em above the baseline to a quarter of one below it,
 // which is roughly the ascender and the descender of the size it stands in.

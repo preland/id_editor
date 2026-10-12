@@ -17,8 +17,9 @@ ed_present3(int w, int h, int pw, int ph) {
     ed_rerender(w, h);
   }
 } return void;
-given setup_page(10, 20) given ed_cur_init given ed_flush given lay_real_fixture (10, 20, 10, 20):() then calls ed_rerender:[0]
+given setup_page(10, 20) given ed_cur_init given ed_flush given lay_real_fixture (5, 5, 10, 20):() then calls ed_rerender:(5, 5)
 given setup_page(10, 20) given ed_cur_init given lay_real_fixture (10, 20, 10, 20):() then calls ed_rerender:(10, 20)
+given setup_page(10, 20) given ed_cur_init given ed_flush given lay_real_fixture (10, 20, 10, 20):() then calls ed_rerender:[0]
 
 ed_rerender(int w, int h) {
   int lw = ed_clamp_sub(w, 40, 40);

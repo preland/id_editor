@@ -30,5 +30,6 @@ ed_back() {
     ed_erase();
   }
 } return void;
+given ed_step_fixture2 ():() then calls ed_erase:[1] then calls ed_set:(0, "i")
+given ed_step_fixture2 given ed_seek(2) ():() then calls ed_erase:[1] then calls ed_set:(0, "h")
 given ed_step_fixture ():() then calls ed_erase:[0]
-given ed_step_fixture2 ():() then calls ed_erase:[1]

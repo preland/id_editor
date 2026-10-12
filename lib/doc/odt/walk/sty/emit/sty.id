@@ -7,8 +7,8 @@ odt_flush() {
     odt_emit();
   }
 } return void;
-given odt_init_fixture ():() then calls odt_emit:[0]
-given odt_parts_fixture ():() then calls odt_emit:[1]
+given odt_init_fixture ():() then calls odt_emit:[0] then len((import odt_txts)):(0)
+given odt_parts_fixture ():() then calls odt_emit:[1] then (import odt_txts):(["x"]) then (import odt_stys):([""])
 
 // The pieces are joined once.
 //
@@ -32,5 +32,6 @@ odt_emit2() {
   push((import odt_stys), odt_top_v);
   odt_clear();
 } return void;
-given odt_init_fixture ():() then calls odt_clear:[1]
+given odt_init_fixture given odt_stack(1) given sset((import odt_stk), 0, "b") ():() then (import odt_stys):(["b"]) then calls odt_clear:[1]
+given odt_parts_fixture ():() then (import odt_parts):([]) then len((import odt_stys)):(1)
 given odt_init ():() then calls odt_clear:[1]

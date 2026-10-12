@@ -12,8 +12,9 @@ ed_all(int i) {
     i = i + 1;
   }
 } return void;
+given setup_page(10, 20) given lay_real_fixture (0):() then calls ed_glyph:[2] then calls ed_glyph:(0) then calls ed_glyph:(1)
+given setup_page(10, 20) given lay_real_fixture (1):() then calls ed_glyph:[1] then calls ed_glyph:(1)
 given setup_with_layout (0):() then calls ed_glyph:[0]
-given setup_page(10, 20) given lay_real_fixture (0):() then calls ed_glyph:[2]
 
 setup_with_layout() {
   ed_page(10, 20);

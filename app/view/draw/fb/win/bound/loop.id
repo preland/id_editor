@@ -15,6 +15,7 @@ ed_win() {
   ed_win_out(ed_w_v, ed_h_v);
 } return void;
 given setup_page(0, 99) ():() then calls ed_win_out:(0, 99)
+given setup_page(0, 7) ():() then calls ed_win_out:(0, 7)
 given setup_page(0, 99) ():() then calls ed_cur_init:[1]
 
 ed_frames(int ok, int v) {
@@ -23,6 +24,8 @@ ed_frames(int ok, int v) {
   }
   gfx_close();
 } return void;
+(1, -2):() then calls ed_live:(-2)
+(1, 27):() then calls ed_live:(27)
 (0, 0):() then calls ed_live:[0]
 (1, -2):() then calls ed_frame:[0]
 

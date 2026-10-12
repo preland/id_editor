@@ -13,6 +13,7 @@ lay_wrap(int w, int n) {
   }
 } return void;
 given lay_row_fixture (1, 0):() then lay_pen_text:("pen 2:0,0")
+given lay_row_fixture given lay_row3(0, 12) (1, 100):() then calls lay_break:(13)
 given lay_row_fixture (1, 0):() then calls lay_break:[0]
 
 lay_break(int n) {

@@ -13,6 +13,7 @@ ed_show() {
   }
 } return void;
 given odt_doc_fixture ():() then prints:("[0] 1 run(s)\n    bold 12pt DejaVu Sans: hi\n")
+given odt_parse("<office:document-content><office:automatic-styles><style:style style:name=\"T1\" style:family=\"text\"><style:text-properties style:font-name=\"DejaVu Sans\" fo:font-size=\"12pt\" fo:font-weight=\"bold\"/></style:style></office:automatic-styles><office:body><office:text><text:p text:style-name=\"P1\"><text:span text:style-name=\"T1\">hi</text:span><text:span text:style-name=\"T1\">yo</text:span></text:p></office:text></office:body></office:document-content>") ():() then prints:("[0] 2 run(s)\n    bold 12pt DejaVu Sans: hi\n    bold 12pt DejaVu Sans: yo\n")
 given ed_step_fixture ():() then calls ed_para:[0]
 given ed_step_fixture ():() then prints:("")
 
@@ -31,5 +32,6 @@ ed_runs(int i, int k) {
     k = k + 1;
   }
 } return void;
-given odt_doc_fixture (0, 0):() then calls ed_run:[1]
+given odt_doc_fixture (0, 0):() then calls ed_run:[1] then calls ed_run:(0)
+given odt_parse("<office:document-content><office:automatic-styles><style:style style:name=\"T1\" style:family=\"text\"><style:text-properties style:font-name=\"DejaVu Sans\" fo:font-size=\"12pt\" fo:font-weight=\"bold\"/></style:style></office:automatic-styles><office:body><office:text><text:p text:style-name=\"P1\"><text:span text:style-name=\"T1\">hi</text:span><text:span text:style-name=\"T1\">yo</text:span></text:p></office:text></office:body></office:document-content>") (0, 1):() then calls ed_run:(1)
 given odt_doc_fixture (0, 1):() then calls ed_run:[0]

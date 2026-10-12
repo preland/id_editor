@@ -16,5 +16,5 @@ lay_runs_out(int i) {
   int lay_lead_v = lay_lead(lay_size_v);
   lay_break(lay_lead_v);
 } return void;
-given lay_row_fixture (0):() then calls lay_break:[1]
-given lay_row_fixture (0):() then calls lay_size:[1] then calls lay_break:[1]
+given lay_row_fixture (0):() then calls lay_break:[1] then calls lay_break:(13)
+given lay_row_fixture (0):() then calls lay_size:[1] then calls lay_break:[1] then calls lay_size:(0) then calls lay_lead:(12)

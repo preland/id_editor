@@ -8,8 +8,8 @@ ed_rows(int i, int y) {
     y = y + 1;
   }
 } return void;
-given ed_ink_fixture given setup_page(10, 20) (0, 0):() then calls ed_row:[10]
-given ed_ink_fixture given setup_page(10, 20) (0, 5):() then calls ed_row:[5]
+given ed_ink_fixture given setup_page(10, 20) (0, 0):() then calls ed_row:[10] then calls ed_row:(0, 9, 0)
+given ed_ink_fixture given setup_page(10, 20) (0, 5):() then calls ed_row:[5] then calls ed_row:(0, 5, 0)
 
 ed_row(int i, int y, int x) {
   while(x < (import ed_tw)[0]) {
@@ -17,12 +17,12 @@ ed_row(int i, int y, int x) {
     x = x + 1;
   }
 } return void;
-given ed_ink_fixture given setup_page(10, 20) (0, 0, 0):() then calls ed_dot:[6]
-given ed_ink_fixture given setup_page(10, 20) (0, 0, 3):() then calls ed_dot:[3]
+given ed_ink_fixture given setup_page(10, 20) (0, 0, 0):() then calls ed_dot:[6] then calls ed_dot:(0, 5, 0)
+given ed_ink_fixture given setup_page(10, 20) (0, 0, 3):() then calls ed_dot:[3] then calls ed_dot:(0, 3, 0)
 
 ed_dot(int i, int x, int y) {
   int v = ras_cov(x, y);
   ed_place(i, x, y, v);
 } return void;
-given ed_ink_fixture given setup_page(10, 20) (0, 0, 0):() then calls ed_place:[1]
-given ed_ink_fixture given setup_page(10, 20) (1, 3, 4):() then calls ed_place:[1]
+given ed_ink_fixture given setup_page(10, 20) (0, 0, 0):() then calls ed_place:[1] then calls ed_place:(0, 0, 0, 29)
+given ed_ink_fixture given setup_page(10, 20) (1, 3, 4):() then calls ed_place:[1] then calls ed_place:(1, 3, 4, 77)

@@ -8,5 +8,5 @@ odt_props_fixture() {
   odt_init_fixture();
   odt_style();
 } return void;
-():() then calls odt_style2:[1]
+given odt_init ():() then calls odt_style2:[1] then len((import odt_keys)):(1)
 ():() then len((import odt_fonts)):(3)

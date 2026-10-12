@@ -10,7 +10,7 @@ zip_init() {
   zip_init2();
 } return void;
 ():() then len((import zip_names)):(0)
-():() then calls zip_init2:[1]
+given zip_init2_dirty ():() then calls zip_init2:[1] then len((import zip_csz)):(0)
 
 // The three numeric columns, in a second function because three exports and
 // a call are four actions. The sizes and the offset are 32-bit fields held in
@@ -33,5 +33,6 @@ zip_walk(int[] xs, int n, int at) {
   }
 } return void;
 given zip_init ([80, 75, 1, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], 1, 0):() then len((import zip_names)):(1)
+given zip_init ([80, 75, 1, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 80, 75, 1, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], 2, 0):() then len((import zip_names)):(2)
 ([0, 0, 0, 0], 0, 0):() then calls zip_ent:[0]
 ([0, 0, 0, 0], 0, 1):() then calls zip_ent:[0]

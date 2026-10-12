@@ -9,7 +9,7 @@ zip_read_setup() {
   push((import zip_csz), 5);
 } return void;
 ():() then (import zip_csz)[0]:(5)
-():() then calls zip_init:[1]
+given zip_hit_fixture ():() then calls zip_init:[1] then (import zip_names):([])
 
 zip_data_setup() {
   zip_init();
@@ -17,11 +17,11 @@ zip_data_setup() {
   push((import zip_csz), 5);
 } return void;
 ():() then (import zip_csz)[0]:(5)
-():() then calls zip_init:[1]
+given zip_hit_fixture ():() then calls zip_init:[1] then (import zip_names):([]) then (import zip_meth):([0])
 
 zip_infl_setup() {
   zip_init();
   push((import zip_meth), 8);
 } return void;
 ():() then (import zip_meth)[0]:(8)
-():() then calls zip_init:[1]
+given zip_hit_fixture ():() then calls zip_init:[1] then (import zip_names):([]) then (import zip_meth):([8])

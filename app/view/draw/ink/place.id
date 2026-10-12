@@ -8,8 +8,8 @@ ed_place(int i, int x, int y, int v) {
   int at = (import lay_x)[i] / 64 + (import ed_tx)[0] + x + ed_lean(i, y);
   ed_place_out(i, at, y, v);
 } return void;
-given ed_ink_fixture given setup_page(10, 20) (0, 0, 0, 100):() then calls ed_place_out:[1]
-given ed_ink_fixture given setup_page(10, 20) (1, 2, 3, 50):() then calls ed_place_out:[1]
+given ed_ink_fixture given setup_page(10, 20) (0, 0, 0, 100):() then calls ed_place_out:[1] then calls ed_place_out:(0, 1, 0, 100)
+given ed_ink_fixture given setup_page(10, 20) (1, 2, 3, 50):() then calls ed_place_out:[1] then calls ed_place_out:(1, 10, 3, 50)
 
 ed_bold(int i, int at, int y, int v) {
   if(((import lay_st)[i] & 1) == 1) {
@@ -17,7 +17,8 @@ ed_bold(int i, int at, int y, int v) {
     ed_over(at + 1, (import lay_y)[i] - ras_by_v + y, v);
   }
 } return void;
-given setup_page(10, 20) given ed_ink_fixture (0, 5, 3, 100):() then calls ed_over:[1]
+given setup_page(10, 20) given ed_ink_fixture (0, 5, 3, 100):() then calls ed_over:[1] then calls ed_over:(6, 6, 100)
+given setup_page(10, 20) given ed_ink_fixture (0, 8, 1, 60):() then calls ed_over:(9, 4, 60)
 given lay_st_even_fixture (0, 5, 3, 100):() then calls ed_over:[0]
 
 // The shear: rows above the baseline move right, in proportion to how far

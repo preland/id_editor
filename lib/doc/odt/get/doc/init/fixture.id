@@ -14,5 +14,5 @@ odt_init_fixture() {
   push((import odt_flags), 0);
 } return void;
 ():() then calls xml_open:("")
-():() then calls odt_init:[1]
+given odt_init ():() then calls odt_init:[1] then (import odt_nums):([0, 0])
 

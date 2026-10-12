@@ -12,7 +12,7 @@ ed_font_dirs_init() {
   }
 } return void;
 ():() then ed_font_search_matches_conf:(1)
-():() then calls ed_font_search_matches_conf:[0]
+():() then calls ed_font_search_matches_conf:[0] then (import ed_font_search)[2]:("/usr/share/fonts/truetype/")
 
 ed_font_test_dirs() {
   ed_font_dirs_init();
@@ -24,7 +24,7 @@ ed_font_test_dirs() {
   push(strs, "test_assets/");
 } return void;
 ():() then ed_font_search_matches_conf:(0)
-():() then calls ed_font_dirs_init:[1]
+():() then calls ed_font_dirs_init:[1] then (import ed_font_search)[0]:("test_assets/")
 
 // Not a literal -- conf.id's ed_font_dirs is exported by 'conf.id', which no
 // case's `given` can ever reach (docs/TESTS.md), so the only way a case can

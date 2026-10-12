@@ -7,5 +7,6 @@ zip_sig(int n, int k) {
   }
 } return void;
 (1, 2):() then traps:("id: pop from empty list")
+(33639248, 67324752):() then traps:("id: pop from empty list")
 (33639248, 33639248):() then calls zip_fail:[0]
 (0, 0):()

@@ -37,4 +37,4 @@ ed_win_out(int w, int h) {
   ed_frames(ok, 0);
 } return void;
 (0, 99):() then calls ed_frames:(0, 0)
-(99, 0):() then calls ed_cur_init:[1]
+(99, 0):() then calls ed_cur_init:[1] then calls ed_frames:(0, 0)

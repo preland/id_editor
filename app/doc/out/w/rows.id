@@ -18,7 +18,8 @@ ed_body(int fd, int y) {
   }
   fs_close(fd);
 } return void;
-given ed_out_fixture (0, 0):() then calls ed_prow:[20]
+given ed_out_fixture (0, 0):() then calls ed_prow:[20] then calls ed_prow:(19)
+given ed_out_fixture (0, 18):() then calls ed_prow:(19) then calls ed_prow:[2]
 given ed_out_fixture (0, 20):() then calls ed_prow:[0]
 
 // One row: three bytes a pixel, into the same buffer every time. The buffer is

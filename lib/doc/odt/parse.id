@@ -36,6 +36,8 @@ odt_walk() {
     k = xml_next();
   }
 } return void;
+given odt_init given xml_open ("<text:p>hi</text:p>") ():() then (import odt_txts):(["hi"])
+given odt_init given xml_open ("<text:p>a</text:p><text:p>b</text:p>") ():() then (import odt_plo):([0, 1]) then (import odt_txts):(["a", "b"])
 given odt_init_fixture ():() then calls odt_ev:[0]
 given odt_init_fixture ():() then calls xml_next:[1]
 

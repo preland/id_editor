@@ -12,7 +12,7 @@ odt_elem(int k) {
   }
 } return void;
 given odt_init_fixture (1):() then calls odt_elem2:()
-given odt_init_fixture (2):() then calls odt_style:[0]
+given odt_init_fixture given sset((import xml_strs), 0, "style:style") (2):() then calls odt_style:[1] then len((import odt_keys)):(1)
 
 // text:s and text:tab exist because XML collapses literal whitespace, so ODT
 // spells a run of spaces and a tab as elements instead.
@@ -33,6 +33,8 @@ odt_elem2() {
     odt_add(chr_v);
   }
 } return void;
+given odt_parts_fixture given sset((import xml_strs), 0, "text:s") ():() then (import odt_parts):(["x", " "])
+given odt_parts_fixture given sset((import xml_strs), 0, "text:tab") ():() then (import odt_parts):(["x", "\t"])
 given odt_init_fixture ():() then calls odt_props:[0]
 given odt_init_fixture ():() then calls odt_add:[0]
 

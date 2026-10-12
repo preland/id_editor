@@ -23,7 +23,7 @@ ed_entry(int[] xs, int i) {
   }
 } return void;
 ([], -1):() then prints:("editor: no content.xml in the archive -- is this an .odt?\n")
-given zip_read_setup ([80, 75, 3, 4, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 2, 0, 3, 0, 4, 0, 5, 0, 6, 0, 0, 0, 0, 0, 1, 2, 3, 4, 5], 0):() then calls odt_parse:[1]
+given zip_read_setup ([80, 75, 3, 4, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 2, 0, 3, 0, 4, 0, 5, 0, 6, 0, 0, 0, 0, 0, 1, 2, 3, 4, 5], 0):() then calls odt_parse:[1] then calls zip_read:([80, 75, 3, 4, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 2, 0, 3, 0, 4, 0, 5, 0, 6, 0, 0, 0, 0, 0, 1, 2, 3, 4, 5], 0)
 
 // Bytes to text. The archive hands back an int[] of bytes, because a ZIP can
 // hold a NUL and a `string` cannot (docs/SPEC.md 4); content.xml is XML and

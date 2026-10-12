@@ -5,6 +5,7 @@ zip_need(int at) {
   }
 } return void;
 (-1):() then traps:("id: pop from empty list")
+(-100):() then traps:("id: pop from empty list")
 (0):() then calls zip_fail:[0]
 (100):() then calls zip_fail:[0]
 (65536):()

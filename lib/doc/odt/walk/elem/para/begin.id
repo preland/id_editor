@@ -7,4 +7,4 @@ odt_begin2() {
   lset((import odt_st), 0, 1);
 } return void;
 given odt_init_fixture ():() then (import odt_st):([1])
-given odt_init_fixture ():() then calls lset:[1]
+given odt_init_fixture ():() then calls lset:[1] then (import odt_phi):([0])

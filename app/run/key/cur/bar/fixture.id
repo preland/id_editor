@@ -7,8 +7,8 @@ ed_bar_fixture() {
   ed_cur_init();
   lay_init();
 } return void;
-():() then calls ed_cur_init:[1]
-():() then calls lay_init:[1]
+():() then calls ed_cur_init:[1] then (import ed_cur)[0]:(0)
+():() then calls lay_init:[1] then len((import lay_g)):(0)
 
 ed_bar_row_fixture() {
   lay_init();

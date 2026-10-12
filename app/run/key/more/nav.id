@@ -7,8 +7,8 @@ ed_key3(int v) {
     ed_key4(v);
   }
 } return void;
-given ed_step_fixture (256):() then calls ed_key4:[1]
-given ed_step_fixture2 (265):() then calls ed_erase:[1]
+given ed_step_fixture (256):() then calls ed_key4:[1] then calls ed_key4:(256)
+given ed_step_fixture2 (265):() then calls ed_erase:[1] then calls ed_set:(0, "h")
 
 ed_key4(int v) {
   if(v == 256) {
@@ -28,5 +28,5 @@ ed_step(int m) {
   int n = ed_total();
   ed_step2(k + m, n);
 } return void;
-given ed_step_fixture (1):() then calls ed_step2:[1]
-given ed_step_fixture (-1):() then calls ed_step2:[1]
+given ed_step_fixture (1):() then calls ed_step2:[1] then calls ed_step2:(1, 0)
+given ed_step_fixture (-1):() then calls ed_step2:[1] then calls ed_step2:(-1, 0)

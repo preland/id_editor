@@ -6,5 +6,5 @@ zip_init2_dirty() {
   zip_init2();
   push((import zip_csz), 99);
 } return void;
-():() then calls zip_init2:[1]
+given zip_init2_dirty ():() then calls zip_init2:[1] then (import zip_csz):([99])
 ():() then len((import zip_csz)):(1)

@@ -7,7 +7,7 @@ odt_style() {
   push((import odt_keys), xml_attr_v);
   odt_style2();
 } return void;
-given odt_init_fixture ():() then calls odt_style2:[1]
+given odt_init_fixture ():() then calls odt_style2:[1] then len((import odt_keys)):(1)
 given odt_init_fixture ():() then calls xml_attr:("style:name")
 
 odt_style2() {
@@ -27,5 +27,5 @@ odt_props() {
     odt_props2(i);
   }
 } return void;
-given odt_init_fixture ():() then calls odt_props2:[0]
-given odt_props_fixture ():() then calls odt_props2:[1]
+given odt_init_fixture ():() then calls odt_props2:[0] then (import odt_nums):([0, 0])
+given odt_props_fixture ():() then calls odt_props2:(0) then (import odt_nums):([0, 0, 0])
