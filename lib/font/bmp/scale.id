@@ -26,7 +26,7 @@ ras_keep(int[] bm) {
   export int[] ed_tx = [bm[3]];
 } chain (int[] bm) {
   export int[] ed_ty = [bm[4]];
-  export int[] ed_tc = lst_slice(bm, 5, len(bm) - 5);
+  export int[] ed_tc = list_slice(bm, 5, len(bm) - 5);
 } return void export ed_tw;
 ([0, 2, 1, 1, 1, 9, 8]):() then (import ed_tw)[0]:(2)
 ([0, 5, 1, 1, 1, 9, 8]):() then (import ed_tw)[0]:(5)

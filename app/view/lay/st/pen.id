@@ -3,7 +3,7 @@
 // lay_wrap (../put/more/wrap.id) reads the pen's x to decide whether to break,
 // so a check of that slot alone would repeat its own read.
 lay_pen_text() {
-  string lay_pen_t = lst_text((import lay_pen), ",");
+  string lay_pen_t = list_text((import lay_pen), ",");
   string lay_pen_s = "pen " + len((import lay_pen)) + ":" + lay_pen_t;
 } return string lay_pen_s;
 given lay_row_fixture ():("pen 2:0,0")

@@ -45,7 +45,7 @@ ed_boff(string s, int k) {
 // ed_erase read the caret to know where they act, so a check of that slot alone
 // would repeat their own read.
 ed_cur_text() {
-  string ed_cur_t = lst_text((import ed_cur), ",");
+  string ed_cur_t = list_text((import ed_cur), ",");
   string ed_cur_s = "caret " + len((import ed_cur)) + ":" + ed_cur_t;
 } return string ed_cur_s;
 given ed_step_fixture2 ():("caret 1:1")
