@@ -26,5 +26,5 @@ ed_ink(int i, int ok) {
     ed_rows(i, 0);
   }
 } return void;
-(0, 0):()
-(5, 0):()
+(0, 0):() then calls ed_rows:[0]
+given ed_ink_fixture given setup_page(10, 20) (0, 1):() then calls ed_rows:(0, 0)

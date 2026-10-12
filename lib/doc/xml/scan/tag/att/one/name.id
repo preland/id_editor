@@ -6,6 +6,7 @@ xml_attr_name(int i) {
   push((import xml_ats), xml_cut_v);
 } return int j;
 given xml_open ("name=\"value\" />") (0):(4)
+given xml_open ("name=\"value\" />") (1):(4) then len((import xml_ats)):(1)
 given xml_open ("name=\"value\" />") (4):(4)
 
 // The value half: past the whitespace the name left behind, then whatever

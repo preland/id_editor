@@ -36,5 +36,6 @@ xml_seek2(int j) {
     at = -1;
   }
 } return int at;
-given xml_open ("<a>hi</a>") (0):(0)
+given xml_open ("<a>hi</a>") (12):(-1)
 given xml_open ("<a>hi</a>") (9):(-1)
+given xml_open ("<a>hi</a>") (0):(0)

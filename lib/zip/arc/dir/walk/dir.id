@@ -19,7 +19,7 @@ zip_grab(int h, int n, int k) {
     zip_fail("zip: short read");
   }
 } return void;
-(99, 5, 5):()
+(99, 5, 5):() then calls zip_fail:[0]
 (99, 4, 5):() then traps:("id: pop from empty list")
 
 // A ZIP is read backwards. The end-of-central-directory record gives the
@@ -32,5 +32,6 @@ zip_dir(int[] xs) {
   zip_init();
   zip_dir2(xs, at);
 } return void;
-([80, 75, 5, 6, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]):()
-([80, 75, 5, 6, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 0, 0, 0]):()
+([80, 75, 1, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 65, 80, 75, 5, 6, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]):() then len((import zip_names)):(1)
+([80, 75, 5, 6, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]):() then calls zip_init:[1]
+([80, 75, 5, 6, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 0, 0, 0]):() then calls zip_init:[1]

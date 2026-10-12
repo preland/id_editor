@@ -27,8 +27,9 @@ odt_font(string key) {
     out = (import odt_fonts)[i];
   }
 } return string out;
-given odt_init_fixture (""):("")
+given odt_doc_fixture ("T1"):("DejaVu Sans")
 given odt_init_fixture ("bold"):("")
+given odt_init_fixture (""):("")
 
 // The size in points, or 0 when the style does not set one. Zero rather than a
 // default: what a missing size falls back to is the renderer's decision, not

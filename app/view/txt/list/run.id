@@ -29,5 +29,6 @@ ed_clip(string s) {
     t = ed_cut(s, 0, 57) + "...";
   }
 } return string t;
-("hello"):("hello")
+("abcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijk"):("abcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefg...")
 ("the quick brown fox jumps over the lazy dog runs very fast home town"):("the quick brown fox jumps over the lazy dog runs very fas...")
+("hello"):("hello")

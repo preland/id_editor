@@ -9,7 +9,7 @@ zip_init() {
   export int[] zip_meth = [];
   zip_init2();
 } return void;
-():()
+():() then len((import zip_names)):(0)
 ():() then calls zip_init2:[1]
 
 // The three numeric columns, in a second function because three exports and
@@ -32,5 +32,6 @@ zip_walk(int[] xs, int n, int at) {
     zip_ent(xs, buf);
   }
 } return void;
-([0, 0, 0, 0], 0, 0):()
-([0, 0, 0, 0], 0, 1):()
+given zip_init ([80, 75, 1, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], 1, 0):() then len((import zip_names)):(1)
+([0, 0, 0, 0], 0, 0):() then calls zip_ent:[0]
+([0, 0, 0, 0], 0, 1):() then calls zip_ent:[0]

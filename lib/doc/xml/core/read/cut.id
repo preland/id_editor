@@ -19,6 +19,8 @@ xml_ws(int i) {
     i = i + 1;
   }
 } return int i;
+given xml_open ("  <a>") (0):(2)
+given xml_open ("a  b") (1):(3)
 given xml_open ("<a>hi</a>") (0):(0)
 given xml_open ("<a>hi</a>") (1):(1)
 

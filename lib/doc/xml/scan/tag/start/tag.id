@@ -5,8 +5,9 @@ xml_tag(int i) {
   int j = xml_ntok(i);
   int ret_i = xml_tag2(i, j);
 } return int ret_i;
-given xml_open ("<a>hi</a>") (1):(1)
+given xml_open ("<a/>") (1):(3)
 given xml_open ("") (0):(5)
+given xml_open ("<a>hi</a>") (1):(1)
 
 // A '<' with nothing name-shaped after it is not markup this parser will
 // guess at: '<' is not legal as data in XML, so the document is wrong.

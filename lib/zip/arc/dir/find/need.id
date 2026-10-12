@@ -4,6 +4,7 @@ zip_need(int at) {
     zip_fail("zip: no end-of-central-directory record");
   }
 } return void;
-(0):()
-(100):()
+(-1):() then traps:("id: pop from empty list")
+(0):() then calls zip_fail:[0]
+(100):() then calls zip_fail:[0]
 (65536):()

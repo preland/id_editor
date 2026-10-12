@@ -6,5 +6,6 @@ zip_sig(int n, int k) {
     zip_fail("zip: bad record signature");
   }
 } return void;
-(33639248, 33639248):()
+(1, 2):() then traps:("id: pop from empty list")
+(33639248, 33639248):() then calls zip_fail:[0]
 (0, 0):()

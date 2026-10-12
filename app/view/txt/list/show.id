@@ -12,8 +12,9 @@ ed_show() {
     i = i + 1;
   }
 } return void;
-given ed_step_fixture ():() then prints:("")
+given odt_doc_fixture ():() then prints:("[0] 1 run(s)\n    bold 12pt DejaVu Sans: hi\n")
 given ed_step_fixture ():() then calls ed_para:[0]
+given ed_step_fixture ():() then prints:("")
 
 ed_para(int i) {
   int odt_runs_of_v = odt_runs_of(i);

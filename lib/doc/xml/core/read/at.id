@@ -6,4 +6,5 @@ xml_space_at(int i) {
   int ok = chr_is_space(c);
 } return int ok;
 given xml_open ("<a>hi</a>") (-1):(0)
+given xml_open (" a") (0):(1)
 given xml_open ("") (0):(0)

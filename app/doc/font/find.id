@@ -18,8 +18,9 @@ ed_font_find(string explicit) {
     ret = ed_font_resolve();
   }
 } return string ret;
-("Arial"):("Arial")
+given odt_init3 given ed_font_test_dirs ("--ppm"):("test_assets/DejaVuSans.ttf")
 given odt_init3 given ed_font_test_dirs (""):("test_assets/DejaVuSans.ttf")
+("Arial"):("Arial")
 
 ed_font_resolve() {
   string doc = ed_font_doc0();

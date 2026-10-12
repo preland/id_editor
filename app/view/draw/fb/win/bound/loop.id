@@ -23,8 +23,8 @@ ed_frames(int ok, int v) {
   }
   gfx_close();
 } return void;
-(0, 0):()
-(1, -2):()
+(0, 0):() then calls ed_live:[0]
+(1, -2):() then calls ed_frame:[0]
 
 // Escape or the window's close button. Not q: q is a letter, and a letter
 // is now something the document can be given rather than a command.

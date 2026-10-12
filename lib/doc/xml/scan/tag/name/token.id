@@ -7,6 +7,7 @@ xml_ntok(int i) {
   }
 } return int i;
 given xml_open ("<a>hi</a>") (1):(2)
+given xml_open ("<a>hi</a>") (3):(5)
 given xml_open ("<a>hi</a>") (2):(2)
 
 // After the attributes: '/>' is an empty element, '>' a start element, and
