@@ -34,8 +34,8 @@ ed_read_fixture() {
   fs_drop_exit(ed_read_path);
 } chain () {
   int h = fs_open(ed_read_path, "w");
-  int[] bytes = [97, 98, 99];
-  int w = fs_write(h, bytes, 3);
+  int[] data = [97, 98, 99];
+  int w = fs_write(h, data, 3);
 } chain () {
   int c = fs_close(h);
 } return void;
