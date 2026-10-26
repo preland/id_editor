@@ -22,10 +22,10 @@ given editor_out_fixture (3, 9):() then calls editor_rgb:(9, 3, 16777215)
 given editor_out_fixture (0, 10):() then calls editor_rgb:[0]
 
 editor_rgb(int horizontal, int vertical, int input_value) {
-  lset((import editor_line), horizontal * 3, input_value / 65536 & 255);
-  lset((import editor_line), horizontal * 3 + 1, input_value / 256 & 255);
-  lset((import editor_line), horizontal * 3 + 2, input_value & 255);
+  integer_list_set((import editor_line), horizontal * 3, input_value / 65536 & 255);
+  integer_list_set((import editor_line), horizontal * 3 + 1, input_value / 256 & 255);
+  integer_list_set((import editor_line), horizontal * 3 + 2, input_value & 255);
 } return void;
 given editor_out_fixture (1, 0, 1122867):() then (import editor_line)[3]:(17) then (import editor_line)[4]:(34) then (import editor_line)[5]:(51)
-given editor_out_fixture (0, 0, 16777215):() then calls lset:[3] then (import editor_line)[2]:(255)
-given editor_out_fixture (9, 0, 16777215):() then calls lset:[3] then (import editor_line)[27]:(255)
+given editor_out_fixture (0, 0, 16777215):() then calls integer_list_set:[3] then (import editor_line)[2]:(255)
+given editor_out_fixture (9, 0, 16777215):() then calls integer_list_set:[3] then (import editor_line)[27]:(255)

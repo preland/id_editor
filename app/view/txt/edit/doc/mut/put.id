@@ -10,8 +10,8 @@ given editor_step_seek_fixture (0, "hi", 2, "Z"):() then calls editor_set:(0, "h
 // The one place a run's text changes. Every edit ends here, which is why the
 // page can be marked stale here and nowhere else.
 editor_set(int run_index, string edited_text) {
-  sset((import odt_texts), run_index, edited_text);
-  lset((import editor_dirty), 0, 1);
+  string_list_set((import odt_texts), run_index, edited_text);
+  integer_list_set((import editor_dirty), 0, 1);
 } return void;
 given editor_step_seek_fixture (0, "hi2"):() then (import editor_dirty)[0]:(1)
 given editor_step_seek_fixture (0, ""):() then (import editor_dirty)[0]:(1)

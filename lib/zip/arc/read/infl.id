@@ -23,7 +23,7 @@ given zip_data_setup ([], 0, 0):() then traps:("id: pop from empty list")
 // rather than trapping, so the trap this editor showed on a bad entry before
 // is reproduced here instead of being lost.
 zip_inflate_deflate(int[] byte_values, int at) {
-  int[] buffer = inf_inflate(bytes_of_int_list(byte_values), at);
+  int[] buffer = inflate_stream(bytes_of_integer_list(byte_values), at);
   if ((import inf_fail)[0] == 1) {
     zip_fail("zip: corrupt DEFLATE stream");
   }

@@ -8,7 +8,7 @@ odt_shut() {
   odt_close();
   odt_pop();
 } return void;
-given odt_parts_fixture given sset((import xml_strings), 0, "text:p") ():() then (import odt_texts):(["x"]) then (import odt_state):([0])
+given odt_parts_fixture given string_list_set((import xml_strings), 0, "text:p") ():() then (import odt_texts):(["x"]) then (import odt_state):([0])
 given odt_initial_fixture given odt_stack(1) ():() then len((import odt_style_stack)):(0) then calls odt_pop:[1]
 given odt_initial_fixture ():() then calls odt_end:[0]
 
@@ -17,8 +17,8 @@ odt_close() {
     odt_end();
   }
 } return void;
-given odt_parts_fixture given odt_flush given sset((import xml_strings), 0, "text:h") ():() then (import odt_state):([0]) then (import odt_phi):([1])
-given odt_parts_fixture given sset((import xml_strings), 0, "text:span") ():() then (import odt_state):([1]) then calls odt_end:[0]
+given odt_parts_fixture given odt_flush given string_list_set((import xml_strings), 0, "text:h") ():() then (import odt_state):([0]) then (import odt_phi):([1])
+given odt_parts_fixture given string_list_set((import xml_strings), 0, "text:span") ():() then (import odt_state):([1]) then calls odt_end:[0]
 given odt_initial_fixture ():() then calls odt_end:[0]
 given xml_open ("<a>hi</a>") ():() then calls odt_end:[0]
 

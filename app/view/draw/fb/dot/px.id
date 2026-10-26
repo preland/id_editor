@@ -10,9 +10,9 @@ editor_pixel(int horizontal, int vertical, int input_value) {
   if(horizontal >= 0 && horizontal < (import editor_dim)[0] && vertical >= 0 && vertical < (import editor_dim)[1]) {
     int editor_width_result = (import editor_dim)[0];
     int editor_gray_result = editor_gray(input_value);
-    lset((import editor_screen), vertical * editor_width_result + horizontal, editor_gray_result);
+    integer_list_set((import editor_screen), vertical * editor_width_result + horizontal, editor_gray_result);
   }
 } return void;
-given setup_page(10, 20) (9, 19, 255):() then calls lset:((import editor_screen), 199, 0)
-given setup_page(10, 20) (3, 2, 255):() then calls lset:((import editor_screen), 23, 0)
-given setup_page(10, 20) (10, 19, 255):() then calls lset:[0]
+given setup_page(10, 20) (9, 19, 255):() then calls integer_list_set:((import editor_screen), 199, 0)
+given setup_page(10, 20) (3, 2, 255):() then calls integer_list_set:((import editor_screen), 23, 0)
+given setup_page(10, 20) (10, 19, 255):() then calls integer_list_set:[0]

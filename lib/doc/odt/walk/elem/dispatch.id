@@ -12,7 +12,7 @@ odt_element(int offset_index) {
   }
 } return void;
 given odt_initial_fixture (1):() then calls odt_element_properties:()
-given odt_initial_fixture given sset((import xml_strings), 0, "style:style") (2):() then calls odt_style:[1] then len((import odt_keys)):(1)
+given odt_initial_fixture given string_list_set((import xml_strings), 0, "style:style") (2):() then calls odt_style:[1] then len((import odt_keys)):(1)
 
 // text:s and text:tab exist because XML collapses literal whitespace, so ODT
 // spells a run of spaces and a tab as elements instead.
@@ -26,15 +26,15 @@ odt_element_properties() {
     odt_props();
   } else if((import xml_strings)[0] == "text:s") {
     int odt_count_result = odt_count();
-    string string_repeat_result = str_repeat(" ", odt_count_result);
+    string string_repeat_result = string_repeat(" ", odt_count_result);
     odt_add(string_repeat_result);
   } else if((import xml_strings)[0] == "text:tab") {
     string character_result = chr(9);
     odt_add(character_result);
   }
 } return void;
-given odt_parts_fixture given sset((import xml_strings), 0, "text:s") ():() then (import odt_parts):(["x", " "])
-given odt_parts_fixture given sset((import xml_strings), 0, "text:tab") ():() then (import odt_parts):(["x", "\t"])
+given odt_parts_fixture given string_list_set((import xml_strings), 0, "text:s") ():() then (import odt_parts):(["x", " "])
+given odt_parts_fixture given string_list_set((import xml_strings), 0, "text:tab") ():() then (import odt_parts):(["x", "\t"])
 given odt_initial_fixture ():() then calls odt_props:[0]
 given odt_initial_fixture ():() then calls odt_add:[0]
 

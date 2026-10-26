@@ -11,7 +11,7 @@ xml_next() {
   while(offset_index < 0) {
     offset_index = xml_step();
   }
-  lset((import xml_state), 1, offset_index);
+  integer_list_set((import xml_state), 1, offset_index);
 } return int offset_index;
 given xml_open ("") ():(0)
 given xml_open ("<a>hi</a>") ():(1)

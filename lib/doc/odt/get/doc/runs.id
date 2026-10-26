@@ -21,7 +21,7 @@ given odt_doc_fixture (0, 5):(5)
 // a case states the whole text table. (import odt_txts)[r] reads one entry of it, so a
 // check of the table's length alone would repeat part of its own read.
 odt_texts_text() {
-  string odt_texts_joined = str_join((import odt_texts), "|");
+  string odt_texts_joined = string_join((import odt_texts), "|");
   string odt_texts_summary = "runs " + len((import odt_texts)) + ":" + odt_texts_joined;
 } return string odt_texts_summary;
 given odt_doc_fixture ():("runs 1:hi")

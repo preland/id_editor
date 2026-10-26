@@ -14,7 +14,7 @@ given lay_row_fixture (3, 0, 104):() then (import lay_glyphs):([3]) then (import
 lay_emit_out(int glyph_index, int run_index) {
   int lay_point_result = lay_point(run_index);
   int lay_advance_result = lay_advance(glyph_index, lay_point_result);
-  lset((import lay_pen), 0, (import lay_pen)[0] + lay_advance_result);
+  integer_list_set((import lay_pen), 0, (import lay_pen)[0] + lay_advance_result);
 } return void;
 given lay_row_fixture (36, 0):() then (import lay_pen):([525, 0]) then (import lay_glyphs):([])
 given lay_row_fixture (3, 0):() then (import lay_pen):([244, 0]) then (import lay_glyphs):([])

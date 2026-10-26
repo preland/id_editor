@@ -9,7 +9,7 @@ xml_skip(int item_position, int end_position, int item_count, string message_tex
   if(end_position < 0) {
     offset_index = xml_fail(message_text, item_position);
   } else {
-    lset((import xml_state), 0, end_position + item_count);
+    integer_list_set((import xml_state), 0, end_position + item_count);
   }
 } return int offset_index;
 given xml_open ("<a>hi</a>") (0, 5, 1, "msg"):(-1)

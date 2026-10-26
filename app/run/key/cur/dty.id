@@ -8,8 +8,8 @@
 
 // The frame handed to the window, and the page marked as matching it.
 editor_flush() {
-  lset((import editor_dirty), 0, 0);
+  integer_list_set((import editor_dirty), 0, 0);
   gfx_present((import editor_screen));
 } return void;
 given editor_out_fixture given editor_cursor_initial ():() then (import editor_dirty)[0]:(0)
-given editor_out_fixture given editor_cursor_initial ():() then calls lset:((import editor_dirty), 0, 0)
+given editor_out_fixture given editor_cursor_initial ():() then calls integer_list_set:((import editor_dirty), 0, 0)

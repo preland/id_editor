@@ -28,7 +28,7 @@ editor_ink_fixture() {
 // bold and not italic.
 lay_state_even_fixture() {
   editor_ink_fixture();
-  lset((import lay_state), 0, 2);
+  integer_list_set((import lay_state), 0, 2);
 } return void;
 ():() then (import lay_state):([2, 1])
 ():() then (import lay_glyphs):([75, 76])

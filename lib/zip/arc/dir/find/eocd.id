@@ -29,9 +29,9 @@ zip_end_of_directory_need(int[] buffer) {
 // has to account for exactly the rest of the file as well.
 zip_scan(int[] byte_values, int[] buffer) {
   if (zip_double_word(byte_values, buffer[0]) == 101010256 && read_two_bytes(byte_values, buffer[0] + 20) == len(byte_values) - buffer[0] - 22) {
-    lset(buffer, 1, buffer[0]);
+    integer_list_set(buffer, 1, buffer[0]);
   }
-  lset(buffer, 0, buffer[0] - 1);
+  integer_list_set(buffer, 0, buffer[0] - 1);
 } return void;
 ([80, 75, 5, 6, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 0, 0, 0], [0, -1]):([80, 75, 5, 6, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 0, 0, 0], [-1, 0])
 ([80, 75, 5, 6, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [1, -1]):([80, 75, 5, 6, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [0, -1])

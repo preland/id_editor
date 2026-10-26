@@ -35,9 +35,9 @@ odt_end() {
   if(len((import odt_phi)) > 0) {
     int length_result = len((import odt_phi));
     int texts_length_result = len((import odt_texts));
-    lset((import odt_phi), length_result - 1, texts_length_result);
+    integer_list_set((import odt_phi), length_result - 1, texts_length_result);
   }
-  lset((import odt_state), 0, 0);
+  integer_list_set((import odt_state), 0, 0);
 } return void;
 given odt_initial_fixture ():() then (import odt_state):([0])
-given odt_parts_fixture given odt_flush ():() then calls lset:[2] then (import odt_phi):([1]) then (import odt_state):([0])
+given odt_parts_fixture given odt_flush ():() then calls integer_list_set:[2] then (import odt_phi):([1]) then (import odt_state):([0])

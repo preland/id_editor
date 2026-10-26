@@ -17,8 +17,8 @@ given lay_row_fixture given lay_row_push_pixel(0, 12) (1, 100):() then calls lay
 given lay_row_fixture (1, 0):() then calls lay_break:[0]
 
 lay_break(int item_count) {
-  lset((import lay_pen), 0, 0);
-  lset((import lay_pen), 1, (import lay_pen)[1] + item_count);
+  integer_list_set((import lay_pen), 0, 0);
+  integer_list_set((import lay_pen), 1, (import lay_pen)[1] + item_count);
 } return void;
 given lay_fixture (5):() then (import lay_pen):([0, 5])
 given lay_fixture (0):() then (import lay_pen):([0, 0])

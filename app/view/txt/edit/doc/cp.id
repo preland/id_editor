@@ -49,4 +49,4 @@ editor_cursor_text() {
   string editor_cursor_summary = "caret " + len((import editor_cursor)) + ":" + editor_cursor_joined;
 } return string editor_cursor_summary;
 given editor_step_seek_fixture ():("caret 1:1")
-given editor_step_seek_fixture given lset((import editor_cursor), 0, 4) ():("caret 1:4")
+given editor_step_seek_fixture given integer_list_set((import editor_cursor), 0, 4) ():("caret 1:4")

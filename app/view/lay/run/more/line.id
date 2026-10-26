@@ -2,7 +2,7 @@
 // Split out of lay_doc so that function's own actions stay under the
 // limit.
 lay_doc_out(int pixel_width, int first_lead) {
-  lset((import lay_pen), 1, first_lead);
+  integer_list_set((import lay_pen), 1, first_lead);
   lay_paras(pixel_width, 0);
 } return void;
 given lay_row_fixture (100, 12):() then calls lay_paras:(100, 0)

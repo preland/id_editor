@@ -30,4 +30,4 @@ editor_prow_out() {
   fs_write(editor_fd_result, (import editor_line), editor_width_result * 3);
 } return void;
 given editor_file_fixture ():() then editor_file_size:(30)
-given editor_file_fixture given lset((import editor_dim), 0, 4) ():() then editor_file_size:(12)
+given editor_file_fixture given integer_list_set((import editor_dim), 0, 4) ():() then editor_file_size:(12)

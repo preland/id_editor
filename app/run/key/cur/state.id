@@ -13,8 +13,8 @@ editor_cursor_initial() {
 ():() then len((import editor_cursor)):(1)
 
 editor_seek(int offset_index) {
-  lset((import editor_cursor), 0, offset_index);
-  lset((import editor_dirty), 0, 1);
+  integer_list_set((import editor_cursor), 0, offset_index);
+  integer_list_set((import editor_dirty), 0, 1);
 } return void;
 given editor_cursor_initial (5):() then (import editor_cursor)[0]:(5)
 given editor_cursor_initial (0):() then (import editor_cursor)[0]:(0)

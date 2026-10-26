@@ -10,7 +10,7 @@ editor_bar() {
   editor_bar_next(offset_index, item_count);
 } return void;
 given editor_bar_fixture ():() then calls editor_bar_next:(0, 0)
-given editor_bar_fixture given lset((import editor_cursor), 0, 3) ():() then calls editor_bar_next:(3, 0)
+given editor_bar_fixture given integer_list_set((import editor_cursor), 0, 3) ():() then calls editor_bar_next:(3, 0)
 
 // Before glyph k, or past the last glyph when the caret is at the end of the
 // document. An empty document has no glyph to measure a caret against, so it

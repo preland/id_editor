@@ -5,9 +5,9 @@
 // some arbitrary code point instead of being refused.
 xml_digit(int[] row, int input_value, int digit_base) {
   if(input_value < 0 || row[0] > 1114111) {
-    lset(row, 1, 0);
+    integer_list_set(row, 1, 0);
   } else {
-    lset(row, 0, row[0] * digit_base + input_value);
+    integer_list_set(row, 0, row[0] * digit_base + input_value);
   }
 } return void;
 ([10, 1], 5, 16):([165, 1])

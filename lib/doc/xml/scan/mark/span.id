@@ -19,8 +19,8 @@ given xml_open ("") (0):(4)
 // Record a text event covering [lo, hi) and resume the scan at `at`. The two
 // differ for CDATA, whose terminator is three bytes past its text.
 xml_span(int low, int hi, int raw, int at) {
-  lset((import xml_state), 2, low);
-  lset((import xml_state), 3, hi);
+  integer_list_set((import xml_state), 2, low);
+  integer_list_set((import xml_state), 3, hi);
   xml_span_set(raw, at);
 } return int 4;
 given xml_open ("<a>hi</a>") (0, 3, 0, 3):(4)
@@ -29,8 +29,8 @@ given xml_open ("<a>hi</a>") (1, 2, 0, 2):(4)
 // The raw flag and the resume position. Split out only because setting four
 // list slots is four actions and a block may perform three.
 xml_span_set(int raw, int at) {
-  lset((import xml_state), 4, raw);
-  lset((import xml_state), 0, at);
+  integer_list_set((import xml_state), 4, raw);
+  integer_list_set((import xml_state), 0, at);
 } return void;
 given xml_open ("<a>hi</a>") (0, 7):() then (import xml_state)[0]:(7)
 given xml_open ("<a>hi</a>") (1, 1):() then (import xml_state)[4]:(1)

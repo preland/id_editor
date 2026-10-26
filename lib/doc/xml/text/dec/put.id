@@ -3,7 +3,7 @@
 // One byte that stood for itself: written, and one byte of input consumed.
 xml_put(int[] row, word address_word, int character_code) {
   xml_emit(row, address_word, character_code);
-  lset(row, 0, row[0] + 1);
+  integer_list_set(row, 0, row[0] + 1);
 } return void;
 given xml_buffer_fixture ([0, 0], (import xml_buffer), 67):([1, 1]) then xml_buffer_first:("xml_buf_first 67")
 given xml_buffer_fixture ([1, 1], (import xml_buffer), 68):([2, 2]) then xml_buffer_first:("xml_buf_first 65")
@@ -13,7 +13,7 @@ given xml_buffer_fixture ([1, 1], (import xml_buffer), 68):([2, 2]) then xml_buf
 // independently.
 xml_emit(int[] row, word address_word, int character_code) {
   poke8(address_word + row[1], character_code);
-  lset(row, 1, row[1] + 1);
+  integer_list_set(row, 1, row[1] + 1);
 } return void;
 given xml_buffer_fixture ([0, 0], (import xml_buffer), 67):([0, 1]) then xml_buffer_first:("xml_buf_first 67")
 given xml_buffer_fixture ([0, 1], (import xml_buffer), 68):([0, 2]) then xml_buffer_first:("xml_buf_first 65")
@@ -25,7 +25,7 @@ given xml_buffer_fixture ([0, 1], (import xml_buffer), 68):([0, 2]) then xml_buf
 xml_stop(int[] row, string message_text) {
   xml_fail(message_text, row[0]);
   int xml_length_result = (import xml_state)[6];
-  lset(row, 0, xml_length_result);
+  integer_list_set(row, 0, xml_length_result);
 } return void;
 given xml_open ("") ([0, 0], "bad"):([0, 0])
 given xml_open ("<a>hi</a>") ([0, 0], "error"):([9, 0])

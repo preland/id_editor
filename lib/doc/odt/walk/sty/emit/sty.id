@@ -18,7 +18,7 @@ given odt_parts_fixture ():() then calls odt_emit:[1] then (import odt_texts):([
 // then writes the whole answer into one allocation, so a run costs one copy of
 // itself however many pieces it arrived in.
 odt_emit() {
-  string string_join_result = str_join((import odt_parts), "");
+  string string_join_result = string_join((import odt_parts), "");
   push((import odt_texts), string_join_result);
   odt_emit_style();
 } return void;
@@ -32,6 +32,6 @@ odt_emit_style() {
   push((import odt_styles), odt_top_result);
   odt_clear();
 } return void;
-given odt_initial_fixture given odt_stack(1) given sset((import odt_style_stack), 0, "b") ():() then (import odt_styles):(["b"]) then calls odt_clear:[1]
+given odt_initial_fixture given odt_stack(1) given string_list_set((import odt_style_stack), 0, "b") ():() then (import odt_styles):(["b"]) then calls odt_clear:[1]
 given odt_parts_fixture ():() then (import odt_parts):([]) then len((import odt_styles)):(1)
 given odt_initial ():() then calls odt_clear:[1]

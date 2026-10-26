@@ -18,7 +18,7 @@ given xml_nested_fixture (5, 6):(2)
 // anything else between the name and the '>' is malformed.
 xml_close_name(int item_position, int end_position) {
   string xml_cut_result = xml_cut(item_position, end_position - item_position);
-  sset((import xml_strings), 0, xml_cut_result);
+  string_list_set((import xml_strings), 0, xml_cut_result);
   int integer_result = xml_close_end(end_position, item_position);
 } return int integer_result;
 given xml_open ("<a>hi</a>") (0, 5):(5)

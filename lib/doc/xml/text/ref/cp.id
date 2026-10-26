@@ -20,7 +20,7 @@ given xml_doc_buffer_fixture ("&#65;") ([1, 0], 4, (import xml_buffer), 0):([5, 
 // The character's bytes, then the read cursor past the closing ';'.
 xml_done(int[] row, int at, word address_word, int input_value) {
   xml_utf8(row, address_word, input_value);
-  lset(row, 0, at + 1);
+  integer_list_set(row, 0, at + 1);
 } return void;
 given xml_doc_buffer_fixture ("&#65;") ([1, 0], 4, (import xml_buffer), 65):([5, 1])
 given xml_doc_buffer_fixture ("&#65;") ([1, 0], 4, (import xml_buffer), 200):([5, 2])

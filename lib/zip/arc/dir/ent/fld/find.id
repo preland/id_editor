@@ -20,9 +20,9 @@ given zip_initial ([], ""):(-1)
 // for the same reason: the loop condition has to stop on a hit.
 zip_hit(int[] buffer, string name) {
   if ((import zip_names)[buffer[0]] == name) {
-    lset(buffer, 1, buffer[0]);
+    integer_list_set(buffer, 1, buffer[0]);
   }
-  lset(buffer, 0, buffer[0] + 1);
+  integer_list_set(buffer, 0, buffer[0] + 1);
 } return void;
 given zip_hit_fixture ([0, -1], "alpha"):([1, 0])
 given zip_hit_fixture ([0, -1], "beta"):([1, -1])

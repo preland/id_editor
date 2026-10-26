@@ -3,7 +3,7 @@
 // would be stale after the first one moves past it.
 xml_is_name_at(int item_position) {
   int character_code = xml_character(item_position);
-  int ok = xml_reader_isname(character_code);
+  int ok = xml_reader_is_name(character_code);
 } return int ok;
 given xml_open ("<a>hi</a>") (3):(1)
 given xml_open ("<a>hi</a>") (2):(0)

@@ -23,11 +23,11 @@ given xml_open ("<a>hi</a>") (1, 9, 62):(2)
 // lost track of.
 xml_fail(string message_text, int item_position) {
   if((import xml_strings)[1] == "") {
-    sset((import xml_strings), 1, message_text);
-    lset((import xml_state), 5, item_position);
+    string_list_set((import xml_strings), 1, message_text);
+    integer_list_set((import xml_state), 5, item_position);
   }
   int xml_length_result = (import xml_state)[6];
-  lset((import xml_state), 0, xml_length_result);
+  integer_list_set((import xml_state), 0, xml_length_result);
 } return int 5;
 given xml_open ("") ("error", 0):(5)
 given xml_open ("<a>hi</a>") ("error2", 1):(5)
@@ -35,7 +35,7 @@ given xml_open ("<a>hi</a>") ("error2", 1):(5)
 // Step over the byte at i and answer kind k. The counterpart of xml_need's
 // success branch, and separate from it because the branch is a whole block.
 xml_pass(int item_position, int offset_index) {
-  lset((import xml_state), 0, item_position + 1);
+  integer_list_set((import xml_state), 0, item_position + 1);
 } return int offset_index;
 given xml_open ("<a>hi</a>") (0, 1):(1)
 given xml_open ("<a>hi</a>") (1, 4):(4)

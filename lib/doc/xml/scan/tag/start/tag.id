@@ -26,7 +26,7 @@ given xml_open ("<a>hi</a>") (1, 2):(1)
 // attributes are read into it.
 xml_tag_name(int item_position, int end_position) {
   string xml_cut_result = xml_cut(item_position, end_position - item_position);
-  sset((import xml_strings), 0, xml_cut_result);
+  string_list_set((import xml_strings), 0, xml_cut_result);
   int integer_result = xml_tag_attributes(end_position);
 } return int integer_result;
 given xml_open ("<a>hi</a>") (1, 2):(1)
