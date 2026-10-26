@@ -1,30 +1,30 @@
 // Font path resolution: extract argument, resolve, return path or abort.
 
-ed_font_arg(int argc, string[] argv) {
+editor_font_argument(int argc, string[] argv) {
   string explicit = "";
   if(argc > 2) {
     explicit = argv[2];
   }
-  string ret = ed_font_find(explicit);
-} return string ret;
+  string resolved_font = editor_font_find(explicit);
+} return string resolved_font;
 (3, ["editor", "file", "Arial"]):("Arial")
-given odt_init3 given ed_font_test_dirs (2, ["editor", "file"]):("test_assets/DejaVuSans.ttf")
+given odt_initial_fonts given editor_font_test_directories (2, ["editor", "file"]):("test_assets/DejaVuSans.ttf")
 
-ed_font_find(string explicit) {
-  string ret = "";
+editor_font_find(string explicit) {
+  string resolved_font = "";
   if(explicit != "" && explicit != "--ppm") {
-    ret = explicit;
+    resolved_font = explicit;
   } else {
-    ret = ed_font_resolve();
+    resolved_font = editor_font_resolve();
   }
-} return string ret;
-given odt_init3 given ed_font_test_dirs ("--ppm"):("test_assets/DejaVuSans.ttf")
-given odt_init3 given ed_font_test_dirs (""):("test_assets/DejaVuSans.ttf")
+} return string resolved_font;
+given odt_initial_fonts given editor_font_test_directories ("--ppm"):("test_assets/DejaVuSans.ttf")
+given odt_initial_fonts given editor_font_test_directories (""):("test_assets/DejaVuSans.ttf")
 ("Arial"):("Arial")
 
-ed_font_resolve() {
-  string doc = ed_font_doc0();
-  string ret = ed_font_try_resolve(doc);
-} return string ret;
-given odt_init3 given ed_font_test_dirs ():("test_assets/DejaVuSans.ttf") then calls ed_font_warn:[1]
-given odt_doc_fixture given ed_font_test_dirs ():("test_assets/DejaVuSans.ttf") then calls ed_font_warn:[0]
+editor_font_resolve() {
+  string doc = editor_font_document_default();
+  string resolved_font = editor_font_try_resolve(doc);
+} return string resolved_font;
+given odt_initial_fonts given editor_font_test_directories ():("test_assets/DejaVuSans.ttf") then calls editor_font_warn:[1]
+given odt_doc_fixture given editor_font_test_directories ():("test_assets/DejaVuSans.ttf") then calls editor_font_warn:[0]

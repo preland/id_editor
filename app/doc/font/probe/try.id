@@ -6,27 +6,27 @@
 // That is the same bargain idstd's .tests/font makes, and the reason the list --
 // conf.id's ed_font_dirs -- is short.
 
-ed_font_try_prefixes(string name) {
-  string p = "";
-  int i = 0;
-  while(p == "" && i < len((import ed_font_search))) {
-    p = ed_font_more(p, name, (import ed_font_search)[i]);
-    i = i + 1;
+editor_font_try_prefixes(string name) {
+  string prefixed_font = "";
+  int item_position = 0;
+  while(prefixed_font == "" && item_position < len((import editor_font_search))) {
+    prefixed_font = editor_font_more(prefixed_font, name, (import editor_font_search)[item_position]);
+    item_position = item_position + 1;
   }
-} return string p;
-given ed_font_test_dirs ("DejaVuSans"):("test_assets/DejaVuSans.ttf")
-given ed_font_test_dirs ("LiberationSans"):("test_assets/LiberationSans-Regular.ttf")
-given ed_font_test_dirs ("NonExistent"):("")
+} return string prefixed_font;
+given editor_font_test_directories ("DejaVuSans"):("test_assets/DejaVuSans.ttf")
+given editor_font_test_directories ("LiberationSans"):("test_assets/LiberationSans-Regular.ttf")
+given editor_font_test_directories ("NonExistent"):("")
 
-ed_font_try_suff(string name, string prefix) {
-  string p = prefix + name + ".ttf";
-  if(fs_size(p) < 0) {
-    p = prefix + name + "-Regular.ttf";
+editor_font_try_suffix(string name, string prefix) {
+  string prefixed_font = prefix + name + ".ttf";
+  if(fs_size(prefixed_font) < 0) {
+    prefixed_font = prefix + name + "-Regular.ttf";
   }
-  if(fs_size(p) < 0) {
-    p = "";
+  if(fs_size(prefixed_font) < 0) {
+    prefixed_font = "";
   }
-} return string p;
+} return string prefixed_font;
 ("DejaVuSans", "test_assets/"):("test_assets/DejaVuSans.ttf")
 ("NonExistentFont", "/tmp/"):("")
 
@@ -34,12 +34,12 @@ ed_font_try_suff(string name, string prefix) {
 // file is named the way a filesystem allows -- DejaVuSans.ttf. Dropping the
 // spaces is what turns one into the other, and without it the document's own
 // font never matches and every render silently falls back.
-ed_font_squash(string name) {
+editor_font_squash(string name) {
   string out = "";
-  int i = 0;
-  while(i < len(name)) {
-    out = ed_font_keep(out, name, i);
-    i = i + 1;
+  int item_position = 0;
+  while(item_position < len(name)) {
+    out = editor_font_keep(out, name, item_position);
+    item_position = item_position + 1;
   }
 } return string out;
 ("DejaVu Sans"):("DejaVuSans")

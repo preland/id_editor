@@ -10,19 +10,19 @@
 // odt_stys: The style name run r was written in -- a key for odt_font and the rest. It is
 // the innermost text:style-name in force, which for text with no span around it
 // is the paragraph's own.
-odt_init() {
-  export string[] odt_txts = [];
-  export string[] odt_stys = [];
-  odt_init2();
-} return void export odt_txts;
-():() then len((import odt_txts)):(0)
-():() then calls odt_init2:()
+odt_initial() {
+  export string[] odt_texts = [];
+  export string[] odt_styles = [];
+  odt_initial_placement();
+} return void export odt_texts;
+():() then len((import odt_texts)):(0)
+():() then calls odt_initial_placement:()
 
 // odt_plo: How many paragraphs the document has, empty ones included.
-odt_init2() {
-  export int[] odt_plo = [];
+odt_initial_placement() {
+  export int[] odt_placed_offsets = [];
   export int[] odt_phi = [];
-  odt_init3();
-} return void export odt_plo;
-():() then len((import odt_plo)):(0)
-():() then calls odt_init3:()
+  odt_initial_fonts();
+} return void export odt_placed_offsets;
+():() then len((import odt_placed_offsets)):(0)
+():() then calls odt_initial_fonts:()

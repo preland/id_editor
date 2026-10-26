@@ -2,35 +2,35 @@
 
 // Both quote characters are legal in XML and each ends only on its own kind,
 // so which one opened the value is carried into the scan.
-xml_aval2(int j, int i) {
-  int hi = (import xml_st)[6];
-  if(xml_ch(j) == 34 || xml_ch(j) == 39) {
-    int xml_ch_v = xml_ch(j);
-    hi = xml_aval3(j + 1, xml_ch_v, i);
+xml_attribute_value_quoted(int end_position, int item_position) {
+  int hi = (import xml_state)[6];
+  if(xml_character(end_position) == 34 || xml_character(end_position) == 39) {
+    int xml_character_result = xml_character(end_position);
+    hi = xml_attribute_value_end(end_position + 1, xml_character_result, item_position);
   } else {
-    xml_fail("expected a quoted attribute value", i);
+    xml_fail("expected a quoted attribute value", item_position);
   }
 } return int hi;
 given xml_open ("") (0, 0):(0)
 given xml_open ("<a>hi</a>") (0, 0):(9)
 
 // j is the first byte of the value, c the quote that has to end it.
-xml_aval3(int j, int c, int i) {
-  int hi = xml_upto(j, c);
-  int ret_i = xml_aput(j, hi, i);
-} return int ret_i;
+xml_attribute_value_end(int end_position, int character_code, int item_position) {
+  int hi = xml_until(end_position, character_code);
+  int integer_result = xml_attribute_put(end_position, hi, item_position);
+} return int integer_result;
 given xml_open ("<a>hi</a>") (1, 34, 0):(9)
 given xml_open ("") (0, 34, 0):(0)
 
 // Running off the end of the input inside a value is a document that stops
 // mid-tag, and there is nothing sensible to do with what came before it.
-xml_aput(int j, int hi, int i) {
-  int m = (import xml_st)[6];
-  if(xml_ch(hi) < 0) {
-    xml_fail("unterminated attribute value", i);
+xml_attribute_put(int end_position, int hi, int item_position) {
+  int motion = (import xml_state)[6];
+  if(xml_character(hi) < 0) {
+    xml_fail("unterminated attribute value", item_position);
   } else {
-    m = xml_aput2(j, hi);
+    motion = xml_attribute_push(end_position, hi);
   }
-} return int m;
+} return int motion;
 given xml_open ("") (0, 0, 0):(0)
 given xml_open ("<a>hi</a>") (0, 9, 0):(9)

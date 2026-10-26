@@ -3,19 +3,19 @@
 // a particular one composes this, so one fixture is enough. ed_fxb is the
 // font's bytes under a name tt_load does not declare, for a case that passes
 // them to tt_load again.
-tt_fixture() {
-  int[] xs = zip_bytes("test_assets/DejaVuSans.ttf");
-  int ok = tt_load(xs);
-  export int[] ed_fxb = xs;
+face_fixture() {
+  int[] byte_values = zip_bytes("test_assets/DejaVuSans.ttf");
+  int ok = face_load(byte_values);
+  export int[] editor_font_bytes = byte_values;
 } return void;
-():() then tt_upem:(2048)
-():() then tt_line:(2384)
+():() then face_unit_scale:(2048)
+():() then face_line:(2384)
 
 // The second: Liberation Sans, with a format 4 cmap and different vertical
 // metrics, for the cases that need two different answers out of one setup.
-tt_fixture2() {
-  int[] xs = zip_bytes("test_assets/LiberationSans-Regular.ttf");
-  int ok = tt_load(xs);
+face_fixture_liberation() {
+  int[] byte_values = zip_bytes("test_assets/LiberationSans-Regular.ttf");
+  int ok = face_load(byte_values);
 } return void;
-():() then tt_upem:(2048)
-():() then tt_line:(2355)
+():() then face_unit_scale:(2048)
+():() then face_line:(2355)

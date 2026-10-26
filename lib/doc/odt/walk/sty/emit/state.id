@@ -5,8 +5,8 @@
 // odt_style() already run once, so odt_props's guard (a style is open) is
 // true rather than the fixture's own default of none.
 odt_props_fixture() {
-  odt_init_fixture();
+  odt_initial_fixture();
   odt_style();
 } return void;
-given odt_init ():() then calls odt_style2:[1] then len((import odt_keys)):(1)
+given odt_initial ():() then calls odt_style_push:[1] then len((import odt_keys)):(1)
 ():() then len((import odt_fonts)):(3)

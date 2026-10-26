@@ -6,13 +6,13 @@
 // Off the page is dropped rather than trapped. A descender on the last line
 // and a glyph wider than its advance both put ink outside, and a renderer that
 // aborted on either would be a renderer that could not draw a page.
-ed_px(int x, int y, int v) {
-  if(x >= 0 && x < (import ed_dim)[0] && y >= 0 && y < (import ed_dim)[1]) {
-    int ed_w_v = (import ed_dim)[0];
-    int ed_grey_v = ed_grey(v);
-    lset((import ed_fb), y * ed_w_v + x, ed_grey_v);
+editor_pixel(int horizontal, int vertical, int input_value) {
+  if(horizontal >= 0 && horizontal < (import editor_dim)[0] && vertical >= 0 && vertical < (import editor_dim)[1]) {
+    int editor_width_result = (import editor_dim)[0];
+    int editor_gray_result = editor_gray(input_value);
+    lset((import editor_screen), vertical * editor_width_result + horizontal, editor_gray_result);
   }
 } return void;
-given setup_page(10, 20) (9, 19, 255):() then calls lset:((import ed_fb), 199, 0)
-given setup_page(10, 20) (3, 2, 255):() then calls lset:((import ed_fb), 23, 0)
+given setup_page(10, 20) (9, 19, 255):() then calls lset:((import editor_screen), 199, 0)
+given setup_page(10, 20) (3, 2, 255):() then calls lset:((import editor_screen), 23, 0)
 given setup_page(10, 20) (10, 19, 255):() then calls lset:[0]

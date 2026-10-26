@@ -6,33 +6,33 @@
 // returning a position at the end of the input, where character_code_at answers -1 and
 // xr_isname says no. The second report xml_endtag then makes is discarded,
 // because xml_fail keeps only the first.
-xml_attrs(int i) {
-  int j = xml_ws(i);
-  while(xml_isname_at(j) == 1) {
-    j = xml_attr1(j);
+xml_attributes(int item_position) {
+  int end_position = xml_whitespace(item_position);
+  while(xml_is_name_at(end_position) == 1) {
+    end_position = xml_attribute_first(end_position);
   }
-  int ret_i = xml_endtag(j);
-} return int ret_i;
+  int integer_result = xml_end_tag(end_position);
+} return int integer_result;
 given xml_open ("name=\"value\" />") (0):(3)
 given xml_open ("name=\"value\" />") (15):(5)
 
 // One name="value" pair, pushed onto the flat list as name then value.
-xml_attr1(int i) {
-  int j = xml_attr_name(i);
-  int ret_i = xml_attr2(j, i);
-} return int ret_i;
+xml_attribute_first(int item_position) {
+  int end_position = xml_attribute_name(item_position);
+  int integer_result = xml_attribute_after_name(end_position, item_position);
+} return int integer_result;
 given xml_open ("name=\"value\" />") (0):(13)
 given xml_open ("name=\"value\" />") (5):(15)
 
 // The '=' between a name and its value. `i` is the start of the attribute and
 // is where the diagnostic points, because that is the thing a reader can find.
-xml_aval(int j, int i) {
-  int hi = (import xml_st)[6];
-  if(xml_ch(j) == 61) {
-    int xml_ws_v = xml_ws(j + 1);
-    hi = xml_aval2(xml_ws_v, i);
+xml_attribute_value(int end_position, int item_position) {
+  int hi = (import xml_state)[6];
+  if(xml_character(end_position) == 61) {
+    int xml_whitespace_result = xml_whitespace(end_position + 1);
+    hi = xml_attribute_value_quoted(xml_whitespace_result, item_position);
   } else {
-    xml_fail("expected '=' after an attribute name", i);
+    xml_fail("expected '=' after an attribute name", item_position);
   }
 } return int hi;
 given xml_open ("name=\"value\" />") (4, 0):(13)

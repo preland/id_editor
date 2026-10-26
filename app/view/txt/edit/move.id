@@ -2,12 +2,12 @@
 // Pure functions: no state, all arguments and return values explicit.
 
 // A value taken back by `by`, but never below `floor`: the cursor one step left (by 1, floor 0), and the text column less its margins (by 40, floor 40). A width at or below zero breaks a line after every word, which is why the column keeps that floor.
-ed_clamp_sub(int at, int by, int floor) {
-  int ret_i = at - by;
-  if(ret_i < floor) {
-    ret_i = floor;
+editor_clamp_sub(int at, int by, int floor) {
+  int integer_result = at - by;
+  if(integer_result < floor) {
+    integer_result = floor;
   }
-} return int ret_i;
+} return int integer_result;
 (0, 1, 0):(0)
 (3, 1, 0):(2)
 (1, 1, 0):(0)
@@ -18,13 +18,13 @@ ed_clamp_sub(int at, int by, int floor) {
 (10, 40, 40):(40)
 (200, 40, 40):(160)
 
-ed_right(string s, int at) {
-  int max_pos = len(s);
-  int ret_i = at + 1;
-  if(ret_i > max_pos) {
-    ret_i = max_pos;
+editor_right(string source_text, int at) {
+  int maximum_position = len(source_text);
+  int integer_result = at + 1;
+  if(integer_result > maximum_position) {
+    integer_result = maximum_position;
   }
-} return int ret_i;
+} return int integer_result;
 ("abc", 3):(3)
 ("abc", 0):(1)
 ("", 0):(0)

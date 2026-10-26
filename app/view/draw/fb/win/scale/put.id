@@ -10,30 +10,30 @@
 // direct path. The re-lay therefore happens once per resize and once per
 // keystroke rather than once per frame.
 
-ed_present3(int w, int h, int pw, int ph) {
-  if(w == pw && h == ph && (import ed_dty)[0] == 0) {
-    gfx_present((import ed_fb));
+editor_present_if_clean(int pixel_width, int file_handle, int page_width, int page_height) {
+  if(pixel_width == page_width && file_handle == page_height && (import editor_dirty)[0] == 0) {
+    gfx_present((import editor_screen));
   } else {
-    ed_rerender(w, h);
+    editor_render_again(pixel_width, file_handle);
   }
 } return void;
-given setup_page(10, 20) given ed_cur_init given ed_flush given lay_real_fixture (5, 5, 10, 20):() then calls ed_rerender:(5, 5)
-given setup_page(10, 20) given ed_cur_init given lay_real_fixture (10, 20, 10, 20):() then calls ed_rerender:(10, 20)
-given setup_page(10, 20) given ed_cur_init given ed_flush given lay_real_fixture (10, 20, 10, 20):() then calls ed_rerender:[0]
+given setup_page(10, 20) given editor_cursor_initial given editor_flush given lay_real_fixture (5, 5, 10, 20):() then calls editor_render_again:(5, 5)
+given setup_page(10, 20) given editor_cursor_initial given lay_real_fixture (10, 20, 10, 20):() then calls editor_render_again:(10, 20)
+given setup_page(10, 20) given editor_cursor_initial given editor_flush given lay_real_fixture (10, 20, 10, 20):() then calls editor_render_again:[0]
 
-ed_rerender(int w, int h) {
-  int lw = ed_clamp_sub(w, 40, 40);
-  lay_doc(lw);
-  ed_redraw(w, h);
+editor_render_again(int pixel_width, int file_handle) {
+  int line_width = editor_clamp_sub(pixel_width, 40, 40);
+  lay_doc(line_width);
+  editor_redraw(pixel_width, file_handle);
 } return void;
-given setup_page(10, 20) given ed_cur_init given lay_real_fixture (10, 20):() then calls ed_redraw:(10, 20)
-given setup_page(10, 20) given ed_cur_init given lay_real_fixture (640, 480):() then calls ed_redraw:(640, 480)
+given setup_page(10, 20) given editor_cursor_initial given lay_real_fixture (10, 20):() then calls editor_redraw:(10, 20)
+given setup_page(10, 20) given editor_cursor_initial given lay_real_fixture (640, 480):() then calls editor_redraw:(640, 480)
 
-ed_redraw(int w, int h) {
-  ed_draw(w, h);
-  ed_bar();
-  ed_flush();
+editor_redraw(int pixel_width, int file_handle) {
+  editor_draw(pixel_width, file_handle);
+  editor_bar();
+  editor_flush();
 } return void;
-given setup_page(10, 20) given ed_cur_init given lay_real_fixture (10, 20):() then calls ed_draw:(10, 20)
-given setup_page(10, 20) given ed_cur_init given lay_real_fixture (640, 480):() then calls ed_draw:(640, 480)
+given setup_page(10, 20) given editor_cursor_initial given lay_real_fixture (10, 20):() then calls editor_draw:(10, 20)
+given setup_page(10, 20) given editor_cursor_initial given lay_real_fixture (640, 480):() then calls editor_draw:(640, 480)
 

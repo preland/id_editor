@@ -4,29 +4,29 @@
 // deciding what to do when it is missing. Folding them together is what hid
 // the substitution, because the caller could no longer tell the two apart.
 
-ed_font_default() {
-  string p = ed_font_try_prefixes("DejaVuSans");
-  if(p == "") {
-    p = ed_font_try_prefixes("LiberationSans");
+editor_font_default() {
+  string prefixed_font = editor_font_try_prefixes("DejaVuSans");
+  if(prefixed_font == "") {
+    prefixed_font = editor_font_try_prefixes("LiberationSans");
   }
-} return string p;
-given ed_font_test_dirs ():("test_assets/DejaVuSans.ttf")
-given odt_init3 given ed_font_test_dirs ():("test_assets/DejaVuSans.ttf")
+} return string prefixed_font;
+given editor_font_test_directories ():("test_assets/DejaVuSans.ttf")
+given odt_initial_fonts given editor_font_test_directories ():("test_assets/DejaVuSans.ttf")
 
-ed_font_try_resolve(string doc) {
-  string sq = ed_font_squash(doc);
-  string got = ed_font_try_prefixes(sq);
-  string ret = ed_font_fallback(doc, got);
-} return string ret;
-given ed_font_test_dirs ("DejaVu Sans"):("test_assets/DejaVuSans.ttf")
-given ed_font_test_dirs ("DejaVu Serif"):("test_assets/DejaVuSans.ttf") then calls ed_font_warn:[1]
+editor_font_try_resolve(string doc) {
+  string squashed_font = editor_font_squash(doc);
+  string got = editor_font_try_prefixes(squashed_font);
+  string resolved_font = editor_font_fallback(doc, got);
+} return string resolved_font;
+given editor_font_test_directories ("DejaVu Sans"):("test_assets/DejaVuSans.ttf")
+given editor_font_test_directories ("DejaVu Serif"):("test_assets/DejaVuSans.ttf") then calls editor_font_warn:[1]
 
-ed_font_fallback(string doc, string got) {
-  string ret = got;
+editor_font_fallback(string doc, string got) {
+  string resolved_font = got;
   if(got == "") {
-    ret = ed_font_default();
-    ed_font_warn(doc, ret);
+    resolved_font = editor_font_default();
+    editor_font_warn(doc, resolved_font);
   }
-} return string ret;
+} return string resolved_font;
 ("Arial", "/path/to/font"):("/path/to/font")
-given ed_font_test_dirs ("Arial", ""):("test_assets/DejaVuSans.ttf")
+given editor_font_test_directories ("Arial", ""):("test_assets/DejaVuSans.ttf")

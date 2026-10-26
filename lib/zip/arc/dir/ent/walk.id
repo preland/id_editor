@@ -4,35 +4,35 @@
 // struct, and this is the idiom that replaces one. The lists are re-created
 // per archive rather than appended to, so opening a second archive forgets
 // the first.
-zip_init() {
+zip_initial() {
   export string[] zip_names = [];
   export int[] zip_meth = [];
-  zip_init2();
+  zip_initial_sizes();
 } return void;
 ():() then len((import zip_names)):(0)
-given zip_init2_dirty ():() then calls zip_init2:[1] then len((import zip_csz)):(0)
+given zip_initial_sizes_dirty ():() then calls zip_initial_sizes:[1] then len((import zip_compressed_size)):(0)
 
 // The three numeric columns, in a second function because three exports and
 // a call are four actions. The sizes and the offset are 32-bit fields held in
 // an `int`: an archive with an entry of two gigabytes or more would come back
 // negative, and this reader does not handle Zip64 anyway.
-zip_init2() {
-  export int[] zip_csz = [];
-  export int[] zip_usz = [];
+zip_initial_sizes() {
+  export int[] zip_compressed_size = [];
+  export int[] zip_uncompressed_size = [];
   export int[] zip_off = [];
-} return void export zip_csz;
-():() then len((import zip_csz)):(0)
-given zip_init2_dirty ():() then len((import zip_csz)):(0)
+} return void export zip_compressed_size;
+():() then len((import zip_compressed_size)):(0)
+given zip_initial_sizes_dirty ():() then len((import zip_compressed_size)):(0)
 
 // The entries are variable length, so the walk carries where it is as well as
 // how many it has seen: buf is [offset, count].
-zip_walk(int[] xs, int n, int at) {
-  int[] buf = [at, 0];
-  while (buf[1] < n) {
-    zip_ent(xs, buf);
+zip_walk(int[] byte_values, int item_count, int at) {
+  int[] buffer = [at, 0];
+  while (buffer[1] < item_count) {
+    zip_entry(byte_values, buffer);
   }
 } return void;
-given zip_init ([80, 75, 1, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], 1, 0):() then len((import zip_names)):(1)
-given zip_init ([80, 75, 1, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 80, 75, 1, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], 2, 0):() then len((import zip_names)):(2)
-([0, 0, 0, 0], 0, 0):() then calls zip_ent:[0]
-([0, 0, 0, 0], 0, 1):() then calls zip_ent:[0]
+given zip_initial ([80, 75, 1, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], 1, 0):() then len((import zip_names)):(1)
+given zip_initial ([80, 75, 1, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 80, 75, 1, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], 2, 0):() then len((import zip_names)):(2)
+([0, 0, 0, 0], 0, 0):() then calls zip_entry:[0]
+([0, 0, 0, 0], 0, 1):() then calls zip_entry:[0]

@@ -8,38 +8,38 @@
 // xml_pick2 does the comparison, because a second function with that body
 // would not compile.
 odt_key(string key) {
-  int i = 0;
+  int item_position = 0;
   int at = -1;
-  while(i < len((import odt_keys))) {
-    at = xml_pick2((import odt_keys)[i], i, key, at);
-    i = i + 1;
+  while(item_position < len((import odt_keys))) {
+    at = xml_pick_match((import odt_keys)[item_position], item_position, key, at);
+    item_position = item_position + 1;
   }
 } return int at;
-given odt_init_fixture (""):(-1)
-given odt_init_fixture ("bold"):(-1)
+given odt_initial_fixture (""):(-1)
+given odt_initial_fixture ("bold"):(-1)
 
 // The font family a style names, or "" if it names none or is not a style this
 // document declared.
 odt_font(string key) {
-  int i = odt_key(key);
+  int item_position = odt_key(key);
   string out = "";
-  if(i >= 0) {
-    out = (import odt_fonts)[i];
+  if(item_position >= 0) {
+    out = (import odt_fonts)[item_position];
   }
 } return string out;
 given odt_doc_fixture ("T1"):("DejaVu Sans")
-given odt_init_fixture ("bold"):("")
-given odt_init_fixture (""):("")
+given odt_initial_fixture ("bold"):("")
+given odt_initial_fixture (""):("")
 
 // The size in points, or 0 when the style does not set one. Zero rather than a
 // default: what a missing size falls back to is the renderer's decision, not
 // this model's.
 odt_size(string key) {
-  int i = odt_key(key);
-  int n = 0;
-  if(i >= 0) {
-    n = (import odt_nums)[i];
+  int item_position = odt_key(key);
+  int item_count = 0;
+  if(item_position >= 0) {
+    item_count = (import odt_numbers)[item_position];
   }
-} return int n;
-given odt_init_fixture (""):(0)
-given odt_init_fixture ("bold"):(0)
+} return int item_count;
+given odt_initial_fixture (""):(0)
+given odt_initial_fixture ("bold"):(0)

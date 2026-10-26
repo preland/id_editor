@@ -3,38 +3,38 @@
 // way; and a fixture that points the same export at the editor's own
 // checked-in fonts instead, so a case never needs the machine's real ones.
 
-ed_font_dirs_init() {
-  export string[] ed_font_search = [];
-  int i = 0;
-  while(i < len((import ed_font_dirs))) {
-    push(ed_font_search, (import ed_font_dirs)[i]);
-    i = i + 1;
+editor_font_directories_initial() {
+  export string[] editor_font_search = [];
+  int item_position = 0;
+  while(item_position < len((import editor_font_directories))) {
+    push(editor_font_search, (import editor_font_directories)[item_position]);
+    item_position = item_position + 1;
   }
 } return void;
-():() then ed_font_search_matches_conf:(1)
-():() then calls ed_font_search_matches_conf:[0] then (import ed_font_search)[2]:("/usr/share/fonts/truetype/")
+():() then editor_font_search_matches_configuration:(1)
+():() then calls editor_font_search_matches_configuration:[0] then (import editor_font_search)[2]:("/usr/share/fonts/truetype/")
 
-ed_font_test_dirs() {
-  ed_font_dirs_init();
-  string[] strs = (import ed_font_search);
-  while(len(strs) > 0) {
-    pop(strs);
+editor_font_test_directories() {
+  editor_font_directories_initial();
+  string[] search_directories = (import editor_font_search);
+  while(len(search_directories) > 0) {
+    pop(search_directories);
   }
 } chain () {
-  push(strs, "test_assets/");
+  push(search_directories, "test_assets/");
 } return void;
-():() then ed_font_search_matches_conf:(0)
-():() then calls ed_font_dirs_init:[1] then (import ed_font_search)[0]:("test_assets/")
+():() then editor_font_search_matches_configuration:(0)
+():() then calls editor_font_directories_initial:[1] then (import editor_font_search)[0]:("test_assets/")
 
 // Not a literal -- conf.id's ed_font_dirs is exported by 'conf.id', which no
 // case's `given` can ever reach (docs/TESTS.md), so the only way a case can
 // compare the two lists is through a function that reads both live.
-ed_font_search_matches_conf() {
-  int n = len((import ed_font_search));
+editor_font_search_matches_configuration() {
+  int item_count = len((import editor_font_search));
   int match = 0;
-  if(n == len((import ed_font_dirs)) && (import ed_font_search)[0] == (import ed_font_dirs)[0]) {
+  if(item_count == len((import editor_font_directories)) && (import editor_font_search)[0] == (import editor_font_directories)[0]) {
     match = 1;
   }
 } return int match;
-given ed_font_dirs_init ():(1)
-given ed_font_test_dirs ():(0)
+given editor_font_directories_initial ():(1)
+given editor_font_test_directories ():(0)

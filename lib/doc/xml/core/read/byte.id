@@ -14,12 +14,12 @@
 // One byte of the input, or -1 at either end -- the same contract character_code_at has,
 // so that a scan can detect its own end without a separate bound. peek8 traps
 // outside the store rather than answering, so the bound is checked here.
-xml_ch(int i) {
-  int c = -1;
-  if(i >= 0 && i < (import xml_st)[6]) {
-    word xml_base_v = (import xml_mem)[0];
-    c = peek8(xml_base_v + i);
+xml_character(int item_position) {
+  int character_code = -1;
+  if(item_position >= 0 && item_position < (import xml_state)[6]) {
+    word xml_base_result = (import xml_memory)[0];
+    character_code = peek8(xml_base_result + item_position);
   }
-} return int c;
+} return int character_code;
 given xml_open ("<a>hi</a>") (0):(60)
 given xml_open ("<a>hi</a>") (1):(97)

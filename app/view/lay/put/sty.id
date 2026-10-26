@@ -1,28 +1,28 @@
 // What a run is drawn in. A run index rather than a style key, because every
 // caller has the first and would otherwise fetch the second three times.
-lay_pt(int r) {
-  string odt_run_style_v = (import odt_stys)[r];
-  int ret_i = ed_pt(odt_run_style_v);
-} return int ret_i;
+lay_point(int run_index) {
+  string odt_run_style_result = (import odt_styles)[run_index];
+  int integer_result = editor_point(odt_run_style_result);
+} return int integer_result;
 given lay_row_fixture (0):(12)
 given lay_full_fixture (0):(12)
 
-lay_size(int i) {
-  int n = 12;
-  if(odt_runs_of(i) > 0) {
-    int odt_run_at_v = odt_run_at(i, 0);
-    n = lay_pt(odt_run_at_v);
+lay_size(int item_position) {
+  int item_count = 12;
+  if(odt_runs_of(item_position) > 0) {
+    int odt_run_at_result = odt_run_at(item_position, 0);
+    item_count = lay_point(odt_run_at_result);
   }
-} return int n;
+} return int item_count;
 given lay_row_fixture (0):(12)
 given lay_full_fixture (0):(12)
 
 // Bold is bit 0 and italic bit 1, which is how the model stores them and how
 // the renderer wants them: one number to carry rather than two.
-lay_flag(int r) {
-  string odt_run_style_v = (import odt_stys)[r];
-  int n = odt_bold(odt_run_style_v);
-  int ret_i = n + odt_italic(odt_run_style_v) * 2;
-} return int ret_i;
+lay_flag(int run_index) {
+  string odt_run_style_result = (import odt_styles)[run_index];
+  int item_count = odt_bold(odt_run_style_result);
+  int integer_result = item_count + odt_italic(odt_run_style_result) * 2;
+} return int integer_result;
 given lay_row_fixture (0):(1)
 given lay_full_fixture (0):(1)

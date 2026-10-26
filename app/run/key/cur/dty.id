@@ -7,9 +7,9 @@
 // two places.
 
 // The frame handed to the window, and the page marked as matching it.
-ed_flush() {
-  lset((import ed_dty), 0, 0);
-  gfx_present((import ed_fb));
+editor_flush() {
+  lset((import editor_dirty), 0, 0);
+  gfx_present((import editor_screen));
 } return void;
-given ed_out_fixture given ed_cur_init ():() then (import ed_dty)[0]:(0)
-given ed_out_fixture given ed_cur_init ():() then calls lset:((import ed_dty), 0, 0)
+given editor_out_fixture given editor_cursor_initial ():() then (import editor_dirty)[0]:(0)
+given editor_out_fixture given editor_cursor_initial ():() then calls lset:((import editor_dirty), 0, 0)

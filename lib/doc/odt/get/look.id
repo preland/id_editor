@@ -1,22 +1,22 @@
 // The two flags, unpacked, and the paragraph count.
 
 odt_bold(string key) {
-  int i = odt_key(key);
+  int item_position = odt_key(key);
   int ok = 0;
-  if(i >= 0) {
-    ok = (import odt_flags)[i] % 2;
+  if(item_position >= 0) {
+    ok = (import odt_flags)[item_position] % 2;
   }
 } return int ok;
-given odt_init_fixture (""):(0)
-given odt_init_fixture ("bold"):(0)
+given odt_initial_fixture (""):(0)
+given odt_initial_fixture ("bold"):(0)
 
 odt_italic(string key) {
-  int i = odt_key(key);
+  int item_position = odt_key(key);
   int ok = 0;
-  if(i >= 0) {
-    ok = (import odt_flags)[i] / 2;
+  if(item_position >= 0) {
+    ok = (import odt_flags)[item_position] / 2;
   }
 } return int ok;
-given odt_init_fixture (""):(0)
-given odt_init_fixture ("italic"):(0)
+given odt_initial_fixture (""):(0)
+given odt_initial_fixture ("italic"):(0)
 

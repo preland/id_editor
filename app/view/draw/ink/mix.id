@@ -1,12 +1,12 @@
 
-ed_dark(int x, int y, int n, int v) {
-  if(v > n) {
-    ed_px(x, y, v);
+editor_dark(int horizontal, int vertical, int item_count, int input_value) {
+  if(input_value > item_count) {
+    editor_pixel(horizontal, vertical, input_value);
   }
 } return void;
-given setup_page(10, 20) (1, 2, 2, 3):() then calls ed_px:(1, 2, 3)
-given setup_page(10, 20) (4, 5, 0, 9):() then calls ed_px:(4, 5, 9)
-given setup_page(10, 20) (1, 2, 2, 2):() then calls ed_px:[0]
+given setup_page(10, 20) (1, 2, 2, 3):() then calls editor_pixel:(1, 2, 3)
+given setup_page(10, 20) (4, 5, 0, 9):() then calls editor_pixel:(4, 5, 9)
+given setup_page(10, 20) (1, 2, 2, 2):() then calls editor_pixel:[0]
 
 // One glyph of the laid-out page.
 //
@@ -14,19 +14,19 @@ given setup_page(10, 20) (1, 2, 2, 2):() then calls ed_px:[0]
 // replaces every list the rasteriser owns, so two glyphs cannot be in flight
 // at once (docs/FRICTION.md 13). That is why this draws rather than returning
 // a bitmap.
-ed_glyph(int i) {
-  int px = (import lay_px)[i];
-  int ok = ras_scale((import lay_g)[i], px);
-  ed_ink(i, ok);
+editor_glyph(int item_position) {
+  int pixel_size = (import lay_pixel)[item_position];
+  int ok = raster_scale((import lay_glyphs)[item_position], pixel_size);
+  editor_ink(item_position, ok);
 } return void;
-given setup_page(10, 20) given lay_real_fixture (0):() then calls ed_ink:[1] then calls ed_ink:(0, 1)
-given setup_page(10, 20) given lay_real_fixture (1):() then calls ed_ink:[1] then calls ed_ink:(1, 1)
+given setup_page(10, 20) given lay_real_fixture (0):() then calls editor_ink:[1] then calls editor_ink:(0, 1)
+given setup_page(10, 20) given lay_real_fixture (1):() then calls editor_ink:[1] then calls editor_ink:(1, 1)
 
-ed_ink(int i, int ok) {
+editor_ink(int item_position, int ok) {
   if(ok == 1) {
-    ed_rows(i, 0);
+    editor_rows(item_position, 0);
   }
 } return void;
-given ed_ink_fixture given setup_page(10, 20) (0, 1):() then calls ed_rows:(0, 0)
-given ed_ink_fixture given setup_page(10, 20) (1, 1):() then calls ed_rows:(1, 0)
-(0, 0):() then calls ed_rows:[0]
+given editor_ink_fixture given setup_page(10, 20) (0, 1):() then calls editor_rows:(0, 0)
+given editor_ink_fixture given setup_page(10, 20) (1, 1):() then calls editor_rows:(1, 0)
+(0, 0):() then calls editor_rows:[0]

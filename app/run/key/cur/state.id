@@ -5,16 +5,16 @@
 // is code point number k, and the caret's pixel position is a lookup rather
 // than a second walk over the document.
 
-ed_cur_init() {
-  export int[] ed_cur = [0];
-  export int[] ed_dty = [1];
-} return void export ed_cur;
-():() then (import ed_cur)[0]:(0)
-():() then len((import ed_cur)):(1)
+editor_cursor_initial() {
+  export int[] editor_cursor = [0];
+  export int[] editor_dirty = [1];
+} return void export editor_cursor;
+():() then (import editor_cursor)[0]:(0)
+():() then len((import editor_cursor)):(1)
 
-ed_seek(int k) {
-  lset((import ed_cur), 0, k);
-  lset((import ed_dty), 0, 1);
+editor_seek(int offset_index) {
+  lset((import editor_cursor), 0, offset_index);
+  lset((import editor_dirty), 0, 1);
 } return void;
-given ed_cur_init (5):() then (import ed_cur)[0]:(5)
-given ed_cur_init (0):() then (import ed_cur)[0]:(0)
+given editor_cursor_initial (5):() then (import editor_cursor)[0]:(5)
+given editor_cursor_initial (0):() then (import editor_cursor)[0]:(0)

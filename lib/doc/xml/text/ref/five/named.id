@@ -7,34 +7,34 @@
 // five actions and a block may perform three. The two lists are rebuilt per
 // call, which costs nothing measurable because a named entity is rare in a
 // document and this is not on the per-byte path.
-xml_five(string t) {
+xml_five(string edited_text) {
   string[] names = ["amp", "lt", "gt", "quot", "apos"];
-  int[] xs = [38, 60, 62, 34, 39];
-  int ret_i = xml_pick(names, xs, t);
-} return int ret_i;
+  int[] byte_values = [38, 60, 62, 34, 39];
+  int integer_result = xml_pick(names, byte_values, edited_text);
+} return int integer_result;
 ("amp"):(38)
 ("unknown"):(-1)
 
 // The value in xs whose name in `names` equals t, or -1.
-xml_pick(string[] names, int[] xs, string t) {
-  int i = 0;
-  int v = -1;
-  while(i < len(names)) {
-    v = xml_pick2(names[i], xs[i], t, v);
-    i = i + 1;
+xml_pick(string[] names, int[] byte_values, string edited_text) {
+  int item_position = 0;
+  int input_value = -1;
+  while(item_position < len(names)) {
+    input_value = xml_pick_match(names[item_position], byte_values[item_position], edited_text, input_value);
+    item_position = item_position + 1;
   }
-} return int v;
+} return int input_value;
 (["a", "b", "c"], [1, 2, 3], "b"):(2)
 (["a", "b"], [1, 2], "x"):(-1)
 
 // One step of a table search: c if this row matches, otherwise the answer so
 // far. xml_find uses it too, over the flat attribute list -- one function
 // rather than two, because two functions with one body do not compile.
-xml_pick2(string name, int c, string t, int v) {
-  int m = v;
-  if(name == t) {
-    m = c;
+xml_pick_match(string name, int character_code, string edited_text, int input_value) {
+  int motion = input_value;
+  if(name == edited_text) {
+    motion = character_code;
   }
-} return int m;
+} return int motion;
 ("amp", 38, "amp", -1):(38)
 ("lt", 60, "amp", -1):(-1)

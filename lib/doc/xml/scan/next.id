@@ -7,12 +7,12 @@
 // an event, ask again", and there is no other way to say it without recursion
 // that could run away on a file made entirely of comments.
 xml_next() {
-  int k = xml_step();
-  while(k < 0) {
-    k = xml_step();
+  int offset_index = xml_step();
+  while(offset_index < 0) {
+    offset_index = xml_step();
   }
-  lset((import xml_st), 1, k);
-} return int k;
+  lset((import xml_state), 1, offset_index);
+} return int offset_index;
 given xml_open ("") ():(0)
 given xml_open ("<a>hi</a>") ():(1)
 
@@ -23,24 +23,24 @@ given xml_open ("<a>hi</a>") ():(1)
 // local declaration plus an `if` plus an `else` is four actions and a block
 // performs three. This is the shape that limit produces most often.
 xml_step() {
-  int k = 0;
-  if(xml_ch((import xml_st)[0]) >= 0) {
-    k = xml_step2((import xml_st)[0]);
+  int offset_index = 0;
+  if(xml_character((import xml_state)[0]) >= 0) {
+    offset_index = xml_step_tag((import xml_state)[0]);
   } else {
-    k = xml_eof();
+    offset_index = xml_eof();
   }
-} return int k;
+} return int offset_index;
 given xml_open ("") ():(0)
 given xml_open ("<a>hi</a>") ():(1)
 
 // Markup or text: the only decision at the top of the grammar.
-xml_step2(int i) {
-  int k = 0;
-  if(xml_ch(i) == 60) {
-    k = xml_mark(i);
+xml_step_tag(int item_position) {
+  int offset_index = 0;
+  if(xml_character(item_position) == 60) {
+    offset_index = xml_mark(item_position);
   } else {
-    k = xml_run(i);
+    offset_index = xml_run(item_position);
   }
-} return int k;
+} return int offset_index;
 given xml_open ("<a>hi</a>") (0):(1)
 given xml_open ("<a>hi</a>") (1):(4)

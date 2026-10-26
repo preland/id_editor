@@ -3,19 +3,19 @@
 // Each property keeps what the row already had when the attribute is absent,
 // so a style split over more than one text-properties element accumulates
 // rather than being reset by the second.
-odt_props2(int i) {
-  odt_props_font(i);
-  odt_props_size(i);
-  odt_props_flags(i);
+odt_properties_read(int item_position) {
+  odt_props_font(item_position);
+  odt_props_size(item_position);
+  odt_props_flags(item_position);
 } return void;
-given odt_init_fixture (0):() then calls odt_props_font:(0) then calls odt_props_size:(0) then calls odt_props_flags:(0)
-given odt_init_fixture (1):() then calls odt_props_font:(1) then calls odt_props_size:(1) then calls odt_props_flags:(1)
+given odt_initial_fixture (0):() then calls odt_props_font:(0) then calls odt_props_size:(0) then calls odt_props_flags:(0)
+given odt_initial_fixture (1):() then calls odt_props_font:(1) then calls odt_props_size:(1) then calls odt_props_flags:(1)
 
 // s if it says anything, otherwise t.
-odt_or(string s, string t) {
-  string out = t;
-  if(s != "") {
-    out = s;
+odt_or(string source_text, string edited_text) {
+  string out = edited_text;
+  if(source_text != "") {
+    out = source_text;
   }
 } return string out;
 ("hello", "world"):("hello")
@@ -25,11 +25,11 @@ odt_or(string s, string t) {
 // integer and stops. Only points are modelled: a size in another unit comes
 // back as its bare number, which is wrong, and is recorded here as a known
 // limitation rather than hidden behind a silent zero.
-odt_pt(string s, int n) {
-  int m = n;
-  if(s != "") {
-    m = to_int(s);
+odt_point(string source_text, int item_count) {
+  int motion = item_count;
+  if(source_text != "") {
+    motion = to_int(source_text);
   }
-} return int m;
+} return int motion;
 ("12", 8):(12)
 ("", 8):(8)

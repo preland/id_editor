@@ -1,11 +1,11 @@
 // The loop xml_seek drives: c is t's first byte, already known to the caller,
 // so a candidate is only re-checked in full once it has matched that byte.
-xml_find_from(int i, string t, int c) {
-  int j = xml_upto(i, c);
-  while(xml_ch(j) >= 0 && xml_eqat(j, t) == 0) {
-    j = xml_upto(j + 1, c);
+xml_find_from(int item_position, string edited_text, int character_code) {
+  int end_position = xml_until(item_position, character_code);
+  while(xml_character(end_position) >= 0 && xml_equals_at(end_position, edited_text) == 0) {
+    end_position = xml_until(end_position + 1, character_code);
   }
-} return int j;
+} return int end_position;
 given xml_open ("<a>hi</a>") (0, "<", 60):(0)
 given xml_open ("<a>hi</a>") (0, ">", 62):(2)
 
@@ -15,8 +15,8 @@ given xml_open ("<a>hi</a>") (0, ">", 62):(2)
 // been seen and pushed.
 xml_nested_fixture() {
   xml_open("<a></a>");
-  int xml_mark_v = xml_mark(0);
-  int xml_push_v = xml_push(xml_mark_v);
+  int xml_mark_result = xml_mark(0);
+  int xml_push_result = xml_push(xml_mark_result);
 } return void;
-():() then (import xml_st)[6]:(7)
-():() then (import xml_st)[5]:(-1)
+():() then (import xml_state)[6]:(7)
+():() then (import xml_state)[5]:(-1)

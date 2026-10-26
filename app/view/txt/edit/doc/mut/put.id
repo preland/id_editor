@@ -1,26 +1,26 @@
 // Writing a run back, and the last step of the caret-to-run translation.
 
-ed_ins2(int r, string s, int at, string ch) {
-  string t = ed_ins(s, at, ch);
-  ed_set(r, t);
+editor_insert_apply(int run_index, string source_text, int at, string character_text) {
+  string edited_text = editor_ins(source_text, at, character_text);
+  editor_set(run_index, edited_text);
 } return void;
-given ed_step_fixture2 (0, "hi", 0, "X"):() then calls ed_set:(0, "Xhi")
-given ed_step_fixture2 (0, "hi", 2, "Z"):() then calls ed_set:(0, "hiZ")
+given editor_step_seek_fixture (0, "hi", 0, "X"):() then calls editor_set:(0, "Xhi")
+given editor_step_seek_fixture (0, "hi", 2, "Z"):() then calls editor_set:(0, "hiZ")
 
 // The one place a run's text changes. Every edit ends here, which is why the
 // page can be marked stale here and nowhere else.
-ed_set(int r, string t) {
-  sset((import odt_txts), r, t);
-  lset((import ed_dty), 0, 1);
+editor_set(int run_index, string edited_text) {
+  sset((import odt_texts), run_index, edited_text);
+  lset((import editor_dirty), 0, 1);
 } return void;
-given ed_step_fixture2 (0, "hi2"):() then (import ed_dty)[0]:(1)
-given ed_step_fixture2 (0, ""):() then (import ed_dty)[0]:(1)
+given editor_step_seek_fixture (0, "hi2"):() then (import editor_dirty)[0]:(1)
+given editor_step_seek_fixture (0, ""):() then (import editor_dirty)[0]:(1)
 
 // The byte offset within run r that code point k lands on.
-ed_off_of(int r, int k) {
-  int j = k - ed_pre(r);
-  string s = (import odt_txts)[r];
-  int ret_i = ed_boff(s, j);
-} return int ret_i;
+editor_off_of(int run_index, int offset_index) {
+  int end_position = offset_index - editor_preceding(run_index);
+  string source_text = (import odt_texts)[run_index];
+  int integer_result = editor_byte_offset(source_text, end_position);
+} return int integer_result;
 given odt_doc_fixture (0, 0):(0)
 given odt_doc_fixture (0, 1):(1)

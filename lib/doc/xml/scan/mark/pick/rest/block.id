@@ -1,32 +1,32 @@
 // CDATA and DOCTYPE.
 
 // A CDATA section, reported as a text event whose bytes start at i.
-xml_cdata(int i) {
-  int xml_seek_v = xml_seek(i, "]]>");
-  int ret_i = xml_cdata2(i, xml_seek_v);
-} return int ret_i;
+xml_character_data(int item_position) {
+  int xml_seek_result = xml_seek(item_position, "]]>");
+  int integer_result = xml_character_data_end(item_position, xml_seek_result);
+} return int integer_result;
 given xml_open ("") (0):(5)
 given xml_open ("<a>hi</a>") (3):(5)
 
 // Text inside CDATA is exact: no entity is recognised in it. That is why the
 // raw flag rides along inside the event record rather than being worked out
 // later by whoever asks for the text -- by then the bytes have no context.
-xml_cdata2(int i, int j) {
-  int k = 5;
-  if(j < 0) {
-    k = xml_fail("unterminated CDATA section", i);
+xml_character_data_end(int item_position, int end_position) {
+  int offset_index = 5;
+  if(end_position < 0) {
+    offset_index = xml_fail("unterminated CDATA section", item_position);
   } else {
-    k = xml_span(i, j, 1, j + 3);
+    offset_index = xml_span(item_position, end_position, 1, end_position + 3);
   }
-} return int k;
+} return int offset_index;
 given xml_open ("<a>hi</a>") (0, 9):(4)
 given xml_open ("<a>hi</a>") (0, -1):(5)
 
 // A DOCTYPE declares entities and elements this parser does not read, so it is
 // stepped over whole.
-xml_doctype(int i) {
-  int xml_dt_end_v = xml_dt_end(i);
-  int ret_i = xml_skip(i, xml_dt_end_v, 1, "unterminated DOCTYPE");
-} return int ret_i;
+xml_document_type(int item_position) {
+  int xml_declaration_end_result = xml_declaration_end(item_position);
+  int integer_result = xml_skip(item_position, xml_declaration_end_result, 1, "unterminated DOCTYPE");
+} return int integer_result;
 given xml_open ("") (0):(5)
 given xml_open ("<a>hi</a>") (0):(-1)

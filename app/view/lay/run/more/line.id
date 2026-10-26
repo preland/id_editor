@@ -1,9 +1,9 @@
 // The pen dropped to the first baseline, and the paragraph loop started.
 // Split out of lay_doc so that function's own actions stay under the
 // limit.
-lay_doc_out(int w, int first_lead) {
+lay_doc_out(int pixel_width, int first_lead) {
   lset((import lay_pen), 1, first_lead);
-  lay_paras(w, 0);
+  lay_paras(pixel_width, 0);
 } return void;
 given lay_row_fixture (100, 12):() then calls lay_paras:(100, 0)
 given lay_row_fixture (200, 24):() then calls lay_paras:(200, 0)
@@ -11,10 +11,10 @@ given lay_row_fixture (200, 24):() then calls lay_paras:(200, 0)
 // A line's own leading, from the size of its last run, spent as the break
 // past it. Split out of lay_runs so that function's own actions stay under
 // the limit.
-lay_runs_out(int i) {
-  int lay_size_v = lay_size(i);
-  int lay_lead_v = lay_lead(lay_size_v);
-  lay_break(lay_lead_v);
+lay_runs_out(int item_position) {
+  int lay_size_result = lay_size(item_position);
+  int lay_lead_result = lay_lead(lay_size_result);
+  lay_break(lay_lead_result);
 } return void;
 given lay_row_fixture (0):() then calls lay_break:[1] then calls lay_break:(13)
 given lay_row_fixture (0):() then calls lay_size:[1] then calls lay_break:[1] then calls lay_size:(0) then calls lay_lead:(12)

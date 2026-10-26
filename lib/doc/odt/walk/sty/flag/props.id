@@ -1,24 +1,24 @@
 // The three properties odt_props2 folds into row i, one statement group each.
 
-odt_props_font(int i) {
-  string xml_attr_v = xml_attr("style:font-name");
-  string odt_or_v = odt_or(xml_attr_v, (import odt_fonts)[i]);
-  sset((import odt_fonts), i, odt_or_v);
+odt_props_font(int item_position) {
+  string xml_attribute_result = xml_attribute("style:font-name");
+  string odt_or_result = odt_or(xml_attribute_result, (import odt_fonts)[item_position]);
+  sset((import odt_fonts), item_position, odt_or_result);
 } return void;
-given odt_init_fixture given sset((import odt_fonts), 0, "Arial") (0):() then calls sset:[1] then (import odt_fonts):(["Arial", ""])
-given odt_init_fixture (0):() then calls xml_attr:("style:font-name")
+given odt_initial_fixture given sset((import odt_fonts), 0, "Arial") (0):() then calls sset:[1] then (import odt_fonts):(["Arial", ""])
+given odt_initial_fixture (0):() then calls xml_attribute:("style:font-name")
 
-odt_props_size(int i) {
-  string xml_attr_v2 = xml_attr("fo:font-size");
-  int odt_pt_v = odt_pt(xml_attr_v2, (import odt_nums)[i]);
-  lset((import odt_nums), i, odt_pt_v);
+odt_props_size(int item_position) {
+  string xml_attribute_size_result = xml_attribute("fo:font-size");
+  int odt_point_result = odt_point(xml_attribute_size_result, (import odt_numbers)[item_position]);
+  lset((import odt_numbers), item_position, odt_point_result);
 } return void;
-given odt_init_fixture given lset((import odt_nums), 0, 9) (0):() then calls lset:[1] then (import odt_nums):([9, 0])
-given odt_init_fixture (0):() then calls xml_attr:("fo:font-size")
+given odt_initial_fixture given lset((import odt_numbers), 0, 9) (0):() then calls lset:[1] then (import odt_numbers):([9, 0])
+given odt_initial_fixture (0):() then calls xml_attribute:("fo:font-size")
 
-odt_props_flags(int i) {
-  int odt_wt_v = odt_wt();
-  lset((import odt_flags), i, (import odt_flags)[i] | odt_wt_v);
+odt_props_flags(int item_position) {
+  int odt_weight_result = odt_weight();
+  lset((import odt_flags), item_position, (import odt_flags)[item_position] | odt_weight_result);
 } return void;
-given odt_init_fixture given lset((import odt_flags), 0, 2) (0):() then calls lset:[1] then (import odt_flags):([2, 0])
-given odt_init_fixture given lset((import odt_flags), 1, 1) (1):() then calls odt_wt:[1] then (import odt_flags):([0, 1])
+given odt_initial_fixture given lset((import odt_flags), 0, 2) (0):() then calls lset:[1] then (import odt_flags):([2, 0])
+given odt_initial_fixture given lset((import odt_flags), 1, 1) (1):() then calls odt_weight:[1] then (import odt_flags):([0, 1])

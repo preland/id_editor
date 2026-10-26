@@ -2,17 +2,17 @@
 
 // Paragraphs and headings both hold runs; a style opens a row in the style
 // table. Everything else falls through to odt_elem2.
-odt_elem(int k) {
-  if((import xml_strs)[0] == "text:p" ||(import xml_strs)[0] == "text:h") {
-    odt_para(k);
-  } else if((import xml_strs)[0] == "style:style") {
+odt_element(int offset_index) {
+  if((import xml_strings)[0] == "text:p" ||(import xml_strings)[0] == "text:h") {
+    odt_para(offset_index);
+  } else if((import xml_strings)[0] == "style:style") {
     odt_style();
   } else {
-    odt_elem2();
+    odt_element_properties();
   }
 } return void;
-given odt_init_fixture (1):() then calls odt_elem2:()
-given odt_init_fixture given sset((import xml_strs), 0, "style:style") (2):() then calls odt_style:[1] then len((import odt_keys)):(1)
+given odt_initial_fixture (1):() then calls odt_element_properties:()
+given odt_initial_fixture given sset((import xml_strings), 0, "style:style") (2):() then calls odt_style:[1] then len((import odt_keys)):(1)
 
 // text:s and text:tab exist because XML collapses literal whitespace, so ODT
 // spells a run of spaces and a tab as elements instead.
@@ -21,30 +21,30 @@ given odt_init_fixture given sset((import xml_strs), 0, "style:style") (2):() th
 // unmodelled element still lets its text through, because the text arrives as
 // its own event and lands in whatever run is open. A footnote's body would end
 // up inline; that is the honest consequence of not modelling footnotes.
-odt_elem2() {
-  if((import xml_strs)[0] == "style:text-properties") {
+odt_element_properties() {
+  if((import xml_strings)[0] == "style:text-properties") {
     odt_props();
-  } else if((import xml_strs)[0] == "text:s") {
-    int odt_count_v = odt_count();
-    string str_repeat_v = str_repeat(" ", odt_count_v);
-    odt_add(str_repeat_v);
-  } else if((import xml_strs)[0] == "text:tab") {
-    string chr_v = chr(9);
-    odt_add(chr_v);
+  } else if((import xml_strings)[0] == "text:s") {
+    int odt_count_result = odt_count();
+    string string_repeat_result = str_repeat(" ", odt_count_result);
+    odt_add(string_repeat_result);
+  } else if((import xml_strings)[0] == "text:tab") {
+    string character_result = chr(9);
+    odt_add(character_result);
   }
 } return void;
-given odt_parts_fixture given sset((import xml_strs), 0, "text:s") ():() then (import odt_parts):(["x", " "])
-given odt_parts_fixture given sset((import xml_strs), 0, "text:tab") ():() then (import odt_parts):(["x", "\t"])
-given odt_init_fixture ():() then calls odt_props:[0]
-given odt_init_fixture ():() then calls odt_add:[0]
+given odt_parts_fixture given sset((import xml_strings), 0, "text:s") ():() then (import odt_parts):(["x", " "])
+given odt_parts_fixture given sset((import xml_strings), 0, "text:tab") ():() then (import odt_parts):(["x", "\t"])
+given odt_initial_fixture ():() then calls odt_props:[0]
+given odt_initial_fixture ():() then calls odt_add:[0]
 
 // text:c counts the spaces a text:s stands for, and is absent when it is one.
 odt_count() {
-  int n = 1;
-  if(xml_attr("text:c") != "") {
-    string xml_attr_v = xml_attr("text:c");
-    n = to_int(xml_attr_v);
+  int item_count = 1;
+  if(xml_attribute("text:c") != "") {
+    string xml_attribute_result = xml_attribute("text:c");
+    item_count = to_int(xml_attribute_result);
   }
-} return int n;
-given odt_init_fixture ():(1)
-given odt_init_fixture ():(1) then calls xml_attr:("text:c")
+} return int item_count;
+given odt_initial_fixture ():(1)
+given odt_initial_fixture ():(1) then calls xml_attribute:("text:c")

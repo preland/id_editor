@@ -8,26 +8,26 @@
 // a page is a million pixels and three million cells is three million pushes
 // and twenty-four megabytes of list.
 
-ed_head(int fd) {
-  string s = "P6\n" + (import ed_dim)[0] + " " + (import ed_dim)[1] + "\n255\n";
-  ed_puts(fd, s);
+editor_head(int fd) {
+  string source_text = "P6\n" + (import editor_dim)[0] + " " + (import editor_dim)[1] + "\n255\n";
+  editor_puts(fd, source_text);
 } return void;
-given ed_out_fixture (0):() then calls ed_puts:(0, "P6\n10 20\n255\n")
-given ed_out_fixture (5):() then calls ed_puts:(5, "P6\n10 20\n255\n")
+given editor_out_fixture (0):() then calls editor_puts:(0, "P6\n10 20\n255\n")
+given editor_out_fixture (5):() then calls editor_puts:(5, "P6\n10 20\n255\n")
 
-ed_puts(int fd, string s) {
-  int[] buf = [];
-  ed_bytes(buf, s, 0);
+editor_puts(int fd, string source_text) {
+  int[] buffer = [];
+  editor_bytes(buffer, source_text, 0);
 } return void;
-given ed_out_fixture (0, "Hi"):() then calls ed_bytes:([72, 105], "Hi", 0)
-given ed_out_fixture (0, ""):() then calls ed_bytes:([], "", 0)
+given editor_out_fixture (0, "Hi"):() then calls editor_bytes:([72, 105], "Hi", 0)
+given editor_out_fixture (0, ""):() then calls editor_bytes:([], "", 0)
 
 // The row buffer ed_prow filled, flushed to the open file. Split out of
 // ed_prow so that function's own three actions stay under the limit.
-ed_prow_out() {
-  int ed_fd_v = (import ed_out)[0];
-  int ed_w_v = (import ed_dim)[0];
-  fs_write(ed_fd_v, (import ed_line), ed_w_v * 3);
+editor_prow_out() {
+  int editor_fd_result = (import editor_out)[0];
+  int editor_width_result = (import editor_dim)[0];
+  fs_write(editor_fd_result, (import editor_line), editor_width_result * 3);
 } return void;
-given ed_file_fixture ():() then ed_file_size:(30)
-given ed_file_fixture given lset((import ed_dim), 0, 4) ():() then ed_file_size:(12)
+given editor_file_fixture ():() then editor_file_size:(30)
+given editor_file_fixture given lset((import editor_dim), 0, 4) ():() then editor_file_size:(12)

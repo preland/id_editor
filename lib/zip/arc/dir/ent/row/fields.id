@@ -1,17 +1,17 @@
 // The name and the method, the two columns zip_row fills before zip_row2
 // fills the rest.
 
-zip_row_name(int[] xs, int at) {
-  int rd_le16_v = rd_le16(xs, at + 28);
-  string zip_name_v = zip_name(xs, at + 46, rd_le16_v);
-  push((import zip_names), zip_name_v);
+zip_row_name(int[] byte_values, int at) {
+  int read_two_bytes_first = read_two_bytes(byte_values, at + 28);
+  string zip_name_result = zip_name(byte_values, at + 46, read_two_bytes_first);
+  push((import zip_names), zip_name_result);
 } return void;
-given zip_init ([0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 65], 0):() then (import zip_names)[0]:("A")
-given zip_init ([0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 3, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 66, 67, 68], 0):() then (import zip_names)[0]:("BCD")
+given zip_initial ([0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 65], 0):() then (import zip_names)[0]:("A")
+given zip_initial ([0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 3, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 66, 67, 68], 0):() then (import zip_names)[0]:("BCD")
 
-zip_row_meth(int[] xs, int at) {
-  int rd_le16_v2 = rd_le16(xs, at + 10);
-  push((import zip_meth), rd_le16_v2);
+zip_row_meth(int[] byte_values, int at) {
+  int read_two_bytes_second = read_two_bytes(byte_values, at + 10);
+  push((import zip_meth), read_two_bytes_second);
 } return void;
-given zip_init ([0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 8, 0, 0, 0, 0, 0], 0):() then (import zip_meth)[0]:(8)
-given zip_init ([0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], 0):() then (import zip_meth)[0]:(0)
+given zip_initial ([0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 8, 0, 0, 0, 0, 0], 0):() then (import zip_meth)[0]:(8)
+given zip_initial ([0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], 0):() then (import zip_meth)[0]:(0)

@@ -1,35 +1,35 @@
 // Clamping the caret, the document's length, and backspace.
 
-ed_step2(int k, int n) {
-  if(k < 0) {
-    k = 0;
-  } else if(k > n) {
-    k = n;
+editor_step_clamp(int offset_index, int item_count) {
+  if(offset_index < 0) {
+    offset_index = 0;
+  } else if(offset_index > item_count) {
+    offset_index = item_count;
   }
-  ed_seek(k);
+  editor_seek(offset_index);
 } return void;
-given ed_cur_init (-5, 10):() then calls ed_seek:(0)
-given ed_cur_init (15, 10):() then calls ed_seek:(10)
+given editor_cursor_initial (-5, 10):() then calls editor_seek:(0)
+given editor_cursor_initial (15, 10):() then calls editor_seek:(10)
 
 // How many code points the document holds, which is one past the last
 // position the caret may take.
-ed_total() {
-  int n = len((import odt_txts));
-  int ret_i = ed_pre(n);
-} return int ret_i;
-given ed_step_fixture ():(0) then calls ed_pre:(0)
-given ed_step_fixture2 ():(2) then calls ed_pre:(1)
+editor_total() {
+  int item_count = len((import odt_texts));
+  int integer_result = editor_preceding(item_count);
+} return int integer_result;
+given editor_step_fixture ():(0) then calls editor_preceding:(0)
+given editor_step_seek_fixture ():(2) then calls editor_preceding:(1)
 
 // Backspace is the character before the caret, which is the character at the
 // caret once the caret has stepped back. Doing it in that order means the
 // program contains one delete rather than two.
-ed_back() {
-  int k = (import ed_cur)[0];
-  if(k > 0) {
-    ed_seek(k - 1);
-    ed_erase();
+editor_back() {
+  int offset_index = (import editor_cursor)[0];
+  if(offset_index > 0) {
+    editor_seek(offset_index - 1);
+    editor_erase();
   }
 } return void;
-given ed_step_fixture2 ():() then calls ed_erase:[1] then calls ed_set:(0, "i")
-given ed_step_fixture2 given ed_seek(2) ():() then calls ed_erase:[1] then calls ed_set:(0, "h")
-given ed_step_fixture ():() then calls ed_erase:[0]
+given editor_step_seek_fixture ():() then calls editor_erase:[1] then calls editor_set:(0, "i")
+given editor_step_seek_fixture given editor_seek(2) ():() then calls editor_erase:[1] then calls editor_set:(0, "h")
+given editor_step_fixture ():() then calls editor_erase:[0]

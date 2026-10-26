@@ -3,8 +3,8 @@
 // Setup with attributes for xml_clear testing
 xml_clear_setup() {
   xml_open("");
-  push((import xml_ats), "attr1");
-  push((import xml_ats), "value1");
+  push((import xml_attribute_names), "attr1");
+  push((import xml_attribute_names), "value1");
 } return void;
 ():() then calls xml_open:("")
-():() then len((import xml_ats)):(2)
+():() then len((import xml_attribute_names)):(2)

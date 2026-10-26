@@ -9,14 +9,14 @@
 // A code point's byte length is idstd's utf8_seq, which is also what the layout and the toolkit's
 // text functions step by.
 
-ed_cps(string s) {
+editor_code_points(string source_text) {
   int at = 0;
-  int n = 0;
-  while(at < len(s)) {
-    at = at + utf8_sequence(s, at);
-    n = n + 1;
+  int item_count = 0;
+  while(at < len(source_text)) {
+    at = at + utf8_sequence(source_text, at);
+    item_count = item_count + 1;
   }
-} return int n;
+} return int item_count;
 (""):(0)
 ("abc"):(3)
 ("aéb"):(3)
@@ -25,11 +25,11 @@ ed_cps(string s) {
 // The byte at which code point k begins. Past the end of the string this is
 // len(s), which is where the caret sits when it is at the end of a run -- the
 // commonest position there is, and not an error.
-ed_boff(string s, int k) {
+editor_byte_offset(string source_text, int offset_index) {
   int at = 0;
-  while(k > 0 && at < len(s)) {
-    at = at + utf8_sequence(s, at);
-    k = k - 1;
+  while(offset_index > 0 && at < len(source_text)) {
+    at = at + utf8_sequence(source_text, at);
+    offset_index = offset_index - 1;
   }
 } return int at;
 ("abc", 0):(0)
@@ -44,9 +44,9 @@ ed_boff(string s, int k) {
 // Test check: the caret's whole list -- how many slots, then each. ed_type and
 // ed_erase read the caret to know where they act, so a check of that slot alone
 // would repeat their own read.
-ed_cur_text() {
-  string ed_cur_t = list_text((import ed_cur), ",");
-  string ed_cur_s = "caret " + len((import ed_cur)) + ":" + ed_cur_t;
-} return string ed_cur_s;
-given ed_step_fixture2 ():("caret 1:1")
-given ed_step_fixture2 given lset((import ed_cur), 0, 4) ():("caret 1:4")
+editor_cursor_text() {
+  string editor_cursor_joined = list_text((import editor_cursor), ",");
+  string editor_cursor_summary = "caret " + len((import editor_cursor)) + ":" + editor_cursor_joined;
+} return string editor_cursor_summary;
+given editor_step_seek_fixture ():("caret 1:1")
+given editor_step_seek_fixture given lset((import editor_cursor), 0, 4) ():("caret 1:4")

@@ -9,17 +9,17 @@
 // font a document names. A font with PostScript outlines (CFF) opens as a face
 // -- its metrics and cmap work -- but cannot be drawn, and the editor has no
 // other way to say so than refusing it here, as it always has.
-tt_load(int[] xs) {
-  export int[] ed_tb = xs;
-  export int[] ed_tf = ttf_open(xs);
-  int code = ed_tf[0] + 7 * (ed_tf[0] == 0 && ed_tf[6] == 1);
-} chain (int[] xs) {
+face_load(int[] byte_values) {
+  export int[] editor_test_bytes = byte_values;
+  export int[] editor_test_face = ttf_open(byte_values);
+  int code = editor_test_face[0] + 7 * (editor_test_face[0] == 0 && editor_test_face[6] == 1);
+} chain (int[] byte_values) {
   int ok = code == 0;
   if(ok == 0) {
     print(ttf_why(code));
   }
 } return int ok;
-given tt_fixture ((import ed_fxb)):(1)
+given face_fixture ((import editor_font_bytes)):(1)
 ([1, 2, 3]):(0) then prints:("ttf: the data is shorter than a font's 12-byte header; pass every byte of the file, one per cell\n")
-given tt_fixture given lset((import ed_tb), 156, 67) given lset((import ed_tb), 157, 70) given lset((import ed_tb), 158, 70) given lset((import ed_tb), 159, 32) given lset((import ed_tb), 0, 79) given lset((import ed_tb), 1, 84) given lset((import ed_tb), 2, 84) given lset((import ed_tb), 3, 79) ((import ed_fxb)):(0) then prints:("ttf: this font's outlines are CFF charstrings, which this reader does not interpret; its metrics, cmap and kerning work, its outlines do not -- use a font with glyf outlines\n")
+given face_fixture given lset((import editor_test_bytes), 156, 67) given lset((import editor_test_bytes), 157, 70) given lset((import editor_test_bytes), 158, 70) given lset((import editor_test_bytes), 159, 32) given lset((import editor_test_bytes), 0, 79) given lset((import editor_test_bytes), 1, 84) given lset((import editor_test_bytes), 2, 84) given lset((import editor_test_bytes), 3, 79) ((import editor_font_bytes)):(0) then prints:("ttf: this font's outlines are CFF charstrings, which this reader does not interpret; its metrics, cmap and kerning work, its outlines do not -- use a font with glyf outlines\n")
 

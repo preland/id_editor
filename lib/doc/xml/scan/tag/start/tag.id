@@ -1,33 +1,33 @@
 // Start and empty elements.
 
 // i is the first byte of the name, just past '<'.
-xml_tag(int i) {
-  int j = xml_ntok(i);
-  int ret_i = xml_tag2(i, j);
-} return int ret_i;
+xml_tag(int item_position) {
+  int end_position = xml_name_token(item_position);
+  int integer_result = xml_tag_scan(item_position, end_position);
+} return int integer_result;
 given xml_open ("<a/>") (1):(3)
 given xml_open ("") (0):(5)
 given xml_open ("<a>hi</a>") (1):(1)
 
 // A '<' with nothing name-shaped after it is not markup this parser will
 // guess at: '<' is not legal as data in XML, so the document is wrong.
-xml_tag2(int i, int j) {
-  int k = 5;
-  if(j == i) {
-    k = xml_fail("expected an element name after '<'", i);
+xml_tag_scan(int item_position, int end_position) {
+  int offset_index = 5;
+  if(end_position == item_position) {
+    offset_index = xml_fail("expected an element name after '<'", item_position);
   } else {
-    k = xml_tag3(i, j);
+    offset_index = xml_tag_name(item_position, end_position);
   }
-} return int k;
+} return int offset_index;
 given xml_open ("<a>hi</a>") (1, 1):(5)
 given xml_open ("<a>hi</a>") (1, 2):(1)
 
 // The name is sliced once, here, and the attribute list is emptied before the
 // attributes are read into it.
-xml_tag3(int i, int j) {
-  string xml_cut_v = xml_cut(i, j - i);
-  sset((import xml_strs), 0, xml_cut_v);
-  int ret_i = xml_tag4(j);
-} return int ret_i;
+xml_tag_name(int item_position, int end_position) {
+  string xml_cut_result = xml_cut(item_position, end_position - item_position);
+  sset((import xml_strings), 0, xml_cut_result);
+  int integer_result = xml_tag_attributes(end_position);
+} return int integer_result;
 given xml_open ("<a>hi</a>") (1, 2):(1)
 given xml_open ("") (0, 0):(5)

@@ -2,26 +2,26 @@
 // wants that byte/le.id cannot give it.
 
 // Compressed size at 20, uncompressed size at 24, local header offset at 42.
-zip_row2(int[] xs, int at) {
-  zip_row_csz(xs, at);
-  zip_row_usz(xs, at);
-  zip_row_off(xs, at);
+zip_row_sizes(int[] byte_values, int at) {
+  zip_row_compressed_size(byte_values, at);
+  zip_row_uncompressed_size(byte_values, at);
+  zip_row_off(byte_values, at);
 } return void;
-given zip_init2 ([0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 2, 0, 3, 0, 4, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 5, 0, 6, 0], 0):() then (import zip_usz)[0]:(262147)
-given zip_init2 ([0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 255, 255, 255, 255, 255, 255, 255, 255, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 255, 255, 255, 255], 0):() then (import zip_off)[0]:(-1)
+given zip_initial_sizes ([0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 2, 0, 3, 0, 4, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 5, 0, 6, 0], 0):() then (import zip_uncompressed_size)[0]:(262147)
+given zip_initial_sizes ([0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 255, 255, 255, 255, 255, 255, 255, 255, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 255, 255, 255, 255], 0):() then (import zip_off)[0]:(-1)
 
 // An entry name is bytes in the archive and a `string` to everyone who looks
 // one up, so it is converted once here rather than compared byte by byte at
 // every lookup. A name with a NUL in it would be truncated by the C string it
 // becomes; ZIP does not permit one.
-zip_name(int[] xs, int at, int n) {
-  string s = "";
-  int i = 0;
-  while (i < n) {
-    s = s + chr(xs[at + i]);
-    i = i + 1;
+zip_name(int[] byte_values, int at, int item_count) {
+  string source_text = "";
+  int item_position = 0;
+  while (item_position < item_count) {
+    source_text = source_text + chr(byte_values[at + item_position]);
+    item_position = item_position + 1;
   }
-} return string s;
+} return string source_text;
 ([116, 101, 115, 116], 0, 4):("test")
 ([72, 105], 0, 2):("Hi")
 
@@ -30,8 +30,8 @@ zip_name(int[] xs, int at, int n) {
 // is no narrowing conversion in the language, so this is the same four bytes
 // read as an `int` -- which caps an archive this reader will open at two
 // gigabytes, and says so rather than returning a negative index later.
-zip_u32(int[] xs, int at) {
-  int ret_i = rd_le16(xs, at) + rd_le16(xs, at + 2) * 65536;
-} return int ret_i;
+zip_double_word(int[] byte_values, int at) {
+  int integer_result = read_two_bytes(byte_values, at) + read_two_bytes(byte_values, at + 2) * 65536;
+} return int integer_result;
 ([1, 0, 2, 0], 0):(131073)
 ([255, 255, 255, 255], 0):(-1)

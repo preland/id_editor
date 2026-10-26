@@ -1,31 +1,31 @@
 
-ed_grow_row() {
-  int n = (import ed_dim)[0] * 3;
-  int i = len((import ed_line));
-  while(i < n) {
-    push((import ed_line), 0);
-    i = i + 1;
+editor_grow_row() {
+  int item_count = (import editor_dim)[0] * 3;
+  int item_position = len((import editor_line));
+  while(item_position < item_count) {
+    push((import editor_line), 0);
+    item_position = item_position + 1;
   }
 } return void;
-given ed_out_fixture ():() then len((import ed_line)):(30)
-given ed_out_fixture ():() then (import ed_out)[0]:(0)
+given editor_out_fixture ():() then len((import editor_line)):(30)
+given editor_out_fixture ():() then (import editor_out)[0]:(0)
 
-ed_fill(int y, int x) {
-  while(x < (import ed_dim)[0]) {
-    int ed_w_v = (import ed_dim)[0];
-    ed_rgb(x, y, (import ed_fb)[y * ed_w_v + x]);
-    x = x + 1;
+editor_fill(int vertical, int horizontal) {
+  while(horizontal < (import editor_dim)[0]) {
+    int editor_width_result = (import editor_dim)[0];
+    editor_rgb(horizontal, vertical, (import editor_screen)[vertical * editor_width_result + horizontal]);
+    horizontal = horizontal + 1;
   }
 } return void;
-given ed_out_fixture (0, 0):() then calls ed_rgb:[10] then calls ed_rgb:(9, 0, 16777215)
-given ed_out_fixture (3, 9):() then calls ed_rgb:(9, 3, 16777215)
-given ed_out_fixture (0, 10):() then calls ed_rgb:[0]
+given editor_out_fixture (0, 0):() then calls editor_rgb:[10] then calls editor_rgb:(9, 0, 16777215)
+given editor_out_fixture (3, 9):() then calls editor_rgb:(9, 3, 16777215)
+given editor_out_fixture (0, 10):() then calls editor_rgb:[0]
 
-ed_rgb(int x, int y, int v) {
-  lset((import ed_line), x * 3, v / 65536 & 255);
-  lset((import ed_line), x * 3 + 1, v / 256 & 255);
-  lset((import ed_line), x * 3 + 2, v & 255);
+editor_rgb(int horizontal, int vertical, int input_value) {
+  lset((import editor_line), horizontal * 3, input_value / 65536 & 255);
+  lset((import editor_line), horizontal * 3 + 1, input_value / 256 & 255);
+  lset((import editor_line), horizontal * 3 + 2, input_value & 255);
 } return void;
-given ed_out_fixture (1, 0, 1122867):() then (import ed_line)[3]:(17) then (import ed_line)[4]:(34) then (import ed_line)[5]:(51)
-given ed_out_fixture (0, 0, 16777215):() then calls lset:[3] then (import ed_line)[2]:(255)
-given ed_out_fixture (9, 0, 16777215):() then calls lset:[3] then (import ed_line)[27]:(255)
+given editor_out_fixture (1, 0, 1122867):() then (import editor_line)[3]:(17) then (import editor_line)[4]:(34) then (import editor_line)[5]:(51)
+given editor_out_fixture (0, 0, 16777215):() then calls lset:[3] then (import editor_line)[2]:(255)
+given editor_out_fixture (9, 0, 16777215):() then calls lset:[3] then (import editor_line)[27]:(255)

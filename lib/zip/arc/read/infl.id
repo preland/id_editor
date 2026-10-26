@@ -8,26 +8,26 @@
 // -- are reported rather than guessed at, because an editor that shows a
 // document decompressed with the wrong algorithm is worse than one that stops.
 
-zip_infl(int[] xs, int at, int i) {
-  int[] buf = [];
-  if ((import zip_meth)[i] == 8) {
-    buf = zip_infl_defl(xs, at);
+zip_inflate(int[] byte_values, int at, int item_position) {
+  int[] buffer = [];
+  if ((import zip_meth)[item_position] == 8) {
+    buffer = zip_inflate_deflate(byte_values, at);
   } else {
-    zip_fail("zip: unsupported compression method " + (import zip_meth)[i]);
+    zip_fail("zip: unsupported compression method " + (import zip_meth)[item_position]);
   }
-} return int[] buf;
-given zip_infl_setup ([1, 5, 0, 250, 255, 65, 66, 67, 68, 69], 0, 0):([65, 66, 67, 68, 69])
+} return int[] buffer;
+given zip_inflate_setup ([1, 5, 0, 250, 255, 65, 66, 67, 68, 69], 0, 0):([65, 66, 67, 68, 69])
 given zip_data_setup ([], 0, 0):() then traps:("id: pop from empty list")
 
 // idstd's inf_inflate reports a malformed DEFLATE stream through inf_failed
 // rather than trapping, so the trap this editor showed on a bad entry before
 // is reproduced here instead of being lost.
-zip_infl_defl(int[] xs, int at) {
-  int[] buf = inf_inflate(bytes_of_int_list(xs), at);
+zip_inflate_deflate(int[] byte_values, int at) {
+  int[] buffer = inf_inflate(bytes_of_int_list(byte_values), at);
   if ((import inf_fail)[0] == 1) {
     zip_fail("zip: corrupt DEFLATE stream");
   }
-} return int[] buf;
+} return int[] buffer;
 ([1, 5, 0, 250, 255, 65, 66, 67, 68, 69], 0):([65, 66, 67, 68, 69])
 ([6], 0):() then traps:("id: pop from empty list")
 

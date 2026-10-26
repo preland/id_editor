@@ -12,29 +12,29 @@
 // grows the text: the shortest character reference is `&#N;`, four bytes for
 // one byte out, and the four-byte UTF-8 sequences need `&#65536;`, eight bytes
 // for four.
-xml_dec2(int lo, int hi) {
-  word a = alloc(hi - lo + 1);
-  int[] row = xml_dec_run(lo, hi, a);
-  string ret_s = str_of_mem(a, row[1]);
-} return string ret_s;
+xml_decode_start(int low, int hi) {
+  word address_word = alloc(hi - low + 1);
+  int[] row = xml_decode_run(low, hi, address_word);
+  string text_result = str_of_mem(address_word, row[1]);
+} return string text_result;
 given xml_open ("<a>hi</a>") (3, 3):("")
 given xml_open ("<a>hi</a>") (3, 5):("hi")
 
 // row starts at lo having written nothing, then runs to hi.
-xml_dec_run(int lo, int hi, word a) {
-  int[] row = [lo, 0];
-  xml_dec3(row, hi, a);
+xml_decode_run(int low, int hi, word address_word) {
+  int[] row = [low, 0];
+  xml_decode_loop(row, hi, address_word);
 } return int[] row;
-given xml_doc_buf_fixture ("<a>hi</a>") (5, 5, (import xml_buf)):([5, 0])
-given xml_doc_buf_fixture ("<a>hi</a>") (3, 5, (import xml_buf)):([5, 2])
+given xml_doc_buffer_fixture ("<a>hi</a>") (5, 5, (import xml_buffer)):([5, 0])
+given xml_doc_buffer_fixture ("<a>hi</a>") (3, 5, (import xml_buffer)):([5, 2])
 
 // row is the two-slot cursor: 0 is the read offset into the input, 1 is the
 // count of bytes written. It is a list because the loop body advances both and
 // still has to be one action.
-xml_dec3(int[] row, int hi, word a) {
+xml_decode_loop(int[] row, int hi, word address_word) {
   while(row[0] < hi) {
-    xml_dec4(row, hi, a);
+    xml_decode_step(row, hi, address_word);
   }
 } return void;
-given xml_doc_buf_fixture ("<a>hi</a>") ([5, 0], 5, (import xml_buf)):([5, 0])
-given xml_doc_buf_fixture ("<a>hi</a>") ([3, 0], 5, (import xml_buf)):([5, 2])
+given xml_doc_buffer_fixture ("<a>hi</a>") ([5, 0], 5, (import xml_buffer)):([5, 0])
+given xml_doc_buffer_fixture ("<a>hi</a>") ([3, 0], 5, (import xml_buffer)):([5, 2])

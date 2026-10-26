@@ -5,21 +5,21 @@
 // turns the text into paragraphs. Nothing here does any of that work; it
 // exists so that the three seams are in one place and named.
 
-ed_load(string path) {
-  int[] xs = zip_open(path);
-  int i = zip_find(xs, "content.xml");
-  ed_entry(xs, i);
+editor_load(string path) {
+  int[] byte_values = zip_open(path);
+  int item_position = zip_find(byte_values, "content.xml");
+  editor_entry(byte_values, item_position);
 } return void;
-given zip_io_fixture ((import zip_io_path)):() then prints:("editor: no content.xml in the archive -- is this an .odt?\n") then zip_io_size:("zip_io_size 22")
+given zip_input_output_fixture ((import zip_input_output_path)):() then prints:("editor: no content.xml in the archive -- is this an .odt?\n") then zip_input_output_size:("zip_io_size 22")
 ("/tmp/ed_load_totally_missing_9f3k.bin"):() then traps:("id: pop from empty list")
 
-ed_entry(int[] xs, int i) {
-  if(i < 0) {
+editor_entry(int[] byte_values, int item_position) {
+  if(item_position < 0) {
     print("editor: no content.xml in the archive -- is this an .odt?");
   } else {
-    int[] zip_read_v = zip_read(xs, i);
-    string ed_str_v = ed_str(zip_read_v);
-    odt_parse(ed_str_v);
+    int[] zip_read_result = zip_read(byte_values, item_position);
+    string editor_string_result = editor_string(zip_read_result);
+    odt_parse(editor_string_result);
   }
 } return void;
 ([], -1):() then prints:("editor: no content.xml in the archive -- is this an .odt?\n")
@@ -30,10 +30,10 @@ given zip_read_setup ([80, 75, 3, 4, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 2, 0, 3
 // cannot, so the conversion is safe exactly here and nowhere else in the
 // program. It goes through the flat store rather than `+` per byte, because
 // the second is quadratic (docs/FRICTION.md 9).
-ed_str(int[] xs) {
-  int len_v = len(xs);
-  word a = alloc(len_v + 1);
-  string ret_s = ed_str_out(xs, a, len_v);
-} return string ret_s;
+editor_string(int[] byte_values) {
+  int length_result = len(byte_values);
+  word address_word = alloc(length_result + 1);
+  string text_result = editor_string_out(byte_values, address_word, length_result);
+} return string text_result;
 ([72, 101, 108, 108, 111]): ("Hello")
 ([65, 66, 67]): ("ABC")

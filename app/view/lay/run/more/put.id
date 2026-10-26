@@ -1,19 +1,19 @@
 // The byte width of the character just read, so lay_char can step past it.
 // Split out of lay_char so that function's own actions stay under the
 // limit.
-lay_char_out(string s, int at) {
-  int ret_i = at + utf8_sequence(s, at);
-} return int ret_i;
+lay_char_out(string source_text, int at) {
+  int integer_result = at + utf8_sequence(source_text, at);
+} return int integer_result;
 ("hello", 0):(1)
 ("hello", 4):(5)
 
 // The advance found, the line wrapped if it runs past the page, and the
 // glyph emitted. Split out of lay_put so that function's own actions stay
 // under the limit.
-lay_put_out(int w, int g, int r, int c, int put_size_pt) {
-  int lay_adv_v = lay_adv(g, put_size_pt);
-  lay_wrap(w, lay_adv_v);
-  lay_emit(g, r, c);
+lay_put_out(int pixel_width, int glyph_index, int run_index, int character_code, int put_size_point) {
+  int lay_advance_result = lay_advance(glyph_index, put_size_point);
+  lay_wrap(pixel_width, lay_advance_result);
+  lay_emit(glyph_index, run_index, character_code);
 } return void;
-given lay_row_fixture (1000, 36, 0, 104, 12):() then (import lay_pen):([525, 0]) then (import lay_g):([36])
-given lay_row_fixture (1000, 3, 0, 105, 12):() then (import lay_pen):([244, 0]) then (import lay_g):([3])
+given lay_row_fixture (1000, 36, 0, 104, 12):() then (import lay_pen):([525, 0]) then (import lay_glyphs):([36])
+given lay_row_fixture (1000, 3, 0, 105, 12):() then (import lay_pen):([244, 0]) then (import lay_glyphs):([3])

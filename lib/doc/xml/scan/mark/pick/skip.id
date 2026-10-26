@@ -4,38 +4,38 @@
 // Answers -1, which xml_next reads as "not an event, ask again". `i` is where
 // the construct began and is what the diagnostic points at, because that is
 // the position a reader can find in an editor.
-xml_skip(int i, int j, int n, string msg) {
-  int k = -1;
-  if(j < 0) {
-    k = xml_fail(msg, i);
+xml_skip(int item_position, int end_position, int item_count, string message_text) {
+  int offset_index = -1;
+  if(end_position < 0) {
+    offset_index = xml_fail(message_text, item_position);
   } else {
-    lset((import xml_st), 0, j + n);
+    lset((import xml_state), 0, end_position + item_count);
   }
-} return int k;
+} return int offset_index;
 given xml_open ("<a>hi</a>") (0, 5, 1, "msg"):(-1)
 given xml_open ("<a>hi</a>") (0, -1, 1, "msg"):(5)
 
 // After '<!': a comment, or one of the two constructs xml_bang2 sorts out.
-xml_bang(int i) {
-  int k = 0;
-  if(xml_eqat(i, "--") == 1) {
-    int xml_seek_v = xml_seek(i, "-->");
-    k = xml_skip(i, xml_seek_v, 3, "unterminated comment");
+xml_bang(int item_position) {
+  int offset_index = 0;
+  if(xml_equals_at(item_position, "--") == 1) {
+    int xml_seek_result = xml_seek(item_position, "-->");
+    offset_index = xml_skip(item_position, xml_seek_result, 3, "unterminated comment");
   } else {
-    k = xml_bang2(i);
+    offset_index = xml_bang_character_data(item_position);
   }
-} return int k;
+} return int offset_index;
 given xml_open ("<a>hi</a>") (0):(-1)
 given xml_open ("") (0):(5)
 
 // CDATA is text and is reported; a DOCTYPE is not.
-xml_bang2(int i) {
-  int k = 0;
-  if(xml_eqat(i, "[CDATA[") == 1) {
-    k = xml_cdata(i + 7);
+xml_bang_character_data(int item_position) {
+  int offset_index = 0;
+  if(xml_equals_at(item_position, "[CDATA[") == 1) {
+    offset_index = xml_character_data(item_position + 7);
   } else {
-    k = xml_doctype(i);
+    offset_index = xml_document_type(item_position);
   }
-} return int k;
+} return int offset_index;
 given xml_open ("<a>hi</a>") (0):(-1)
 given xml_open ("") (0):(5)

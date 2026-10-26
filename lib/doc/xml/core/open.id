@@ -40,32 +40,32 @@
 // style:, text:, fo: -- so resolution would buy nothing here, and doing it
 // properly means tracking a scoped binding per element, which is a bigger
 // feature than a document model needs.
-xml_open(string s) {
-  export string[] xml_strs = ["", ""];
-  export int[] xml_st = [0, 0, 0, 0, 0, -1, len(s)];
-  xml_begin(s);
-} return void export xml_st;
-(""):() then (import xml_st)[6]:(0)
-("hello"):() then (import xml_st)[6]:(5)
+xml_open(string source_text) {
+  export string[] xml_strings = ["", ""];
+  export int[] xml_state = [0, 0, 0, 0, 0, -1, len(source_text)];
+  xml_begin(source_text);
+} return void export xml_state;
+(""):() then (import xml_state)[6]:(0)
+("hello"):() then (import xml_state)[6]:(5)
 
 // A fresh attribute list per element. `pop` in a loop is the only way to empty
 // a list in `id`, and re-running the export is both shorter and O(1); it is
 // also why xml_ats is declared here rather than in xml_open.
 // xml_ats: Check if xml_ats length (for testing xml_clear)
 xml_clear() {
-  export string[] xml_ats = [];
-} return void export xml_ats;
-given xml_clear_setup ():() then len((import xml_ats)):(0)
-given odt_init_fixture ():() then len((import xml_ats)):(0)
+  export string[] xml_attribute_names = [];
+} return void export xml_attribute_names;
+given xml_clear_setup ():() then len((import xml_attribute_names)):(0)
+given odt_initial_fixture ():() then len((import xml_attribute_names)):(0)
 
 // The input goes into the flat store, and the element stack and the attribute
 // list start empty. Split from xml_open because a block performs three actions
 // and two exports plus a call is already three.
 // xml_mem: The address of the input in the flat store.
-xml_begin(string s) {
-  export word[] xml_mem = [mem_of_str(s)];
+xml_begin(string source_text) {
+  export word[] xml_memory = [mem_of_str(source_text)];
   export string[] xml_els = [];
   xml_clear();
 } return void;
-given xml_open ("") (""):() then (import xml_st)[6]:(0)
-given xml_open ("") ("test"):() then (import xml_st)[6]:(0)
+given xml_open ("") (""):() then (import xml_state)[6]:(0)
+given xml_open ("") ("test"):() then (import xml_state)[6]:(0)

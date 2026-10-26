@@ -2,9 +2,9 @@
 // clear it from -- the witness that zip_init2 resets zip_csz rather than
 // only creating it once.
 
-zip_init2_dirty() {
-  zip_init2();
-  push((import zip_csz), 99);
+zip_initial_sizes_dirty() {
+  zip_initial_sizes();
+  push((import zip_compressed_size), 99);
 } return void;
-given zip_init2_dirty ():() then calls zip_init2:[1] then (import zip_csz):([99])
-():() then len((import zip_csz)):(1)
+given zip_initial_sizes_dirty ():() then calls zip_initial_sizes:[1] then (import zip_compressed_size):([99])
+():() then len((import zip_compressed_size)):(1)

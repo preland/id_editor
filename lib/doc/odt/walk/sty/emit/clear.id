@@ -8,14 +8,14 @@ odt_clear() {
   export string[] odt_parts = [];
 } return void export odt_parts;
 given odt_parts_fixture ():() then (import odt_parts):([])
-given odt_init_fixture ():() then (import odt_parts):([])
+given odt_initial_fixture ():() then (import odt_parts):([])
 
 // A paragraph already open with one pending piece in odt_parts, for cases
 // that need odt_flush's or odt_char's/odt_add's non-empty branch.
 odt_parts_fixture() {
-  odt_init_fixture();
-  odt_begin2();
+  odt_initial_fixture();
+  odt_begin_placement();
   odt_add("x");
 } return void;
 ():() then (import odt_parts):(["x"])
-():() then (import odt_st):([1])
+():() then (import odt_state):([1])

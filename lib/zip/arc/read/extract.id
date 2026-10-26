@@ -5,32 +5,32 @@
 // where the data starts have to be read from the local header, not from the
 // entry this reader already parsed. Trusting the central directory's lengths
 // is the classic ZIP reader bug and it reads a few bytes into the data.
-zip_read(int[] xs, int i) {
-  int at = (import zip_off)[i];
-  int n = 30 + rd_le16(xs, at + 26) + rd_le16(xs, at + 28);
-  int[] ret_li = zip_read2(xs, at, n, i);
-} return int[] ret_li;
+zip_read(int[] byte_values, int item_position) {
+  int at = (import zip_off)[item_position];
+  int item_count = 30 + read_two_bytes(byte_values, at + 26) + read_two_bytes(byte_values, at + 28);
+  int[] integer_list_result = zip_read_checked(byte_values, at, item_count, item_position);
+} return int[] integer_list_result;
 given zip_read_setup ([80, 75, 3, 4, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 2, 0, 3, 0, 4, 0, 5, 0, 6, 0, 0, 0, 0, 0, 1, 2, 3, 4, 5], 0):([1, 2, 3, 4, 5])
 given zip_read_setup ([80, 75, 3, 4, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 2, 0, 3, 0, 4, 0, 5, 0, 6, 0, 0, 0, 0, 0, 65, 66, 67, 68, 69], 0):([65, 66, 67, 68, 69])
 
 // The signature is checked only once the local header's own size is known,
 // so the read that follows starts exactly where the data begins.
-zip_read2(int[] xs, int at, int n, int i) {
-  int zip_u32_v = zip_u32(xs, at);
-  zip_sig(zip_u32_v, 67324752);
-  int[] ret_li = zip_data(xs, at + n, i);
-} return int[] ret_li;
+zip_read_checked(int[] byte_values, int at, int item_count, int item_position) {
+  int zip_double_word_first = zip_double_word(byte_values, at);
+  zip_signature(zip_double_word_first, 67324752);
+  int[] integer_list_result = zip_data(byte_values, at + item_count, item_position);
+} return int[] integer_list_result;
 given zip_data_setup ([80, 75, 3, 4, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 2, 3, 4, 5], 0, 30, 0):([1, 2, 3, 4, 5])
 given zip_data_setup ([80, 75, 3, 4, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 65, 66, 67, 68, 69], 0, 30, 0):([65, 66, 67, 68, 69])
 
 // Method 0 is stored: the entry is its own compressed size of bytes.
-zip_data(int[] xs, int at, int i) {
-  int[] buf = [];
-  if ((import zip_meth)[i] == 0) {
-    buf = list_slice(xs, at, (import zip_csz)[i]);
+zip_data(int[] byte_values, int at, int item_position) {
+  int[] buffer = [];
+  if ((import zip_meth)[item_position] == 0) {
+    buffer = list_slice(byte_values, at, (import zip_compressed_size)[item_position]);
   } else {
-    buf = zip_infl(xs, at, i);
+    buffer = zip_inflate(byte_values, at, item_position);
   }
-} return int[] buf;
+} return int[] buffer;
 given zip_data_setup ([1, 2, 3, 4, 5], 0, 0):([1, 2, 3, 4, 5])
 given zip_data_setup ([65, 66, 67, 68, 69], 0, 0):([65, 66, 67, 68, 69])

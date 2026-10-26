@@ -11,28 +11,28 @@
 // against a second string at a position that already matched its first byte.
 
 // The first index at or after i holding byte c, or the end of the input.
-xml_upto(int i, int c) {
-  while(xml_ch(i) != c && xml_ch(i) >= 0) {
-    i = i + 1;
+xml_until(int item_position, int character_code) {
+  while(xml_character(item_position) != character_code && xml_character(item_position) >= 0) {
+    item_position = item_position + 1;
   }
-} return int i;
+} return int item_position;
 given xml_open ("<a>hi</a>") (0, 60):(0)
 given xml_open ("<a>hi</a>") (1, 62):(2)
 
 // The first index at or after i where the string t occurs, or -1.
-xml_seek(int i, string t) {
-  int c = character_code_at(t, 0);
-  int j = xml_find_from(i, t, c);
-  int ret_i = xml_seek2(j);
-} return int ret_i;
+xml_seek(int item_position, string edited_text) {
+  int character_code = character_code_at(edited_text, 0);
+  int end_position = xml_find_from(item_position, edited_text, character_code);
+  int integer_result = xml_seek_end(end_position);
+} return int integer_result;
 given xml_open ("<a>hi</a>") (0, "<a>"):(0)
 given xml_open ("<a>hi</a>") (0, "hi"):(3)
 
 // The loop above stops on a match or on the end of the input, and only the end
 // of the input means "not found".
-xml_seek2(int j) {
-  int at = j;
-  if(xml_ch(j) < 0) {
+xml_seek_end(int end_position) {
+  int at = end_position;
+  if(xml_character(end_position) < 0) {
     at = -1;
   }
 } return int at;

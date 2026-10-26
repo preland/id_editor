@@ -2,14 +2,14 @@
 
 // '</' is an end tag, '<!' a comment, CDATA or DOCTYPE; everything else is a
 // start or empty element.
-xml_mark(int i) {
-  int k = 0;
-  if(xml_ch(i + 1) == 47) {
-    k = xml_close(i + 2);
+xml_mark(int item_position) {
+  int offset_index = 0;
+  if(xml_character(item_position + 1) == 47) {
+    offset_index = xml_close(item_position + 2);
   } else {
-    k = xml_mark2(i);
+    offset_index = xml_mark_bang(item_position);
   }
-} return int k;
+} return int offset_index;
 given xml_open ("<a>hi</a>") (0):(1)
 given xml_open ("</a>") (0):(5)
 given xml_nested_fixture (3):(2)
@@ -18,27 +18,27 @@ given xml_nested_fixture (3):(2)
 // block exactly, but only with nothing else in it -- and the `int k = 0` a
 // value-returning branch needs is that fourth action. So the chain is spread
 // over two functions instead.
-xml_mark2(int i) {
-  int k = 0;
-  if(xml_ch(i + 1) == 33) {
-    k = xml_bang(i + 2);
+xml_mark_bang(int item_position) {
+  int offset_index = 0;
+  if(xml_character(item_position + 1) == 33) {
+    offset_index = xml_bang(item_position + 2);
   } else {
-    k = xml_mark3(i);
+    offset_index = xml_mark_question(item_position);
   }
-} return int k;
+} return int offset_index;
 given xml_open ("<a>hi</a>") (0):(1)
 given xml_open ("") (0):(5)
 
 // A processing instruction, including the `<?xml ... ?>` declaration, carries
 // nothing a document model needs, so it is passed over rather than reported.
-xml_mark3(int i) {
-  int k = 0;
-  if(xml_ch(i + 1) == 63) {
-    int xml_seek_v = xml_seek(i, "?>");
-    k = xml_skip(i, xml_seek_v, 2, "unterminated processing instruction");
+xml_mark_question(int item_position) {
+  int offset_index = 0;
+  if(xml_character(item_position + 1) == 63) {
+    int xml_seek_result = xml_seek(item_position, "?>");
+    offset_index = xml_skip(item_position, xml_seek_result, 2, "unterminated processing instruction");
   } else {
-    k = xml_tag(i + 1);
+    offset_index = xml_tag(item_position + 1);
   }
-} return int k;
+} return int offset_index;
 given xml_open ("<a>hi</a>") (0):(1)
 given xml_open ("") (0):(5)

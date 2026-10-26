@@ -1,24 +1,24 @@
 // The laid-out page, drawn.
-ed_draw(int w, int h) {
-  ed_page(w, h);
-  ed_all(0);
+editor_draw(int pixel_width, int file_handle) {
+  editor_page(pixel_width, file_handle);
+  editor_all(0);
 } return void;
-given setup_with_layout (640, 480):() then calls ed_page:(640, 480) then calls ed_all:(0)
-given setup_with_layout (800, 600):() then calls ed_page:(800, 600) then calls ed_all:(0)
+given setup_with_layout (640, 480):() then calls editor_page:(640, 480) then calls editor_all:(0)
+given setup_with_layout (800, 600):() then calls editor_page:(800, 600) then calls editor_all:(0)
 
-ed_all(int i) {
-  while(i < len((import lay_g))) {
-    ed_glyph(i);
-    i = i + 1;
+editor_all(int item_position) {
+  while(item_position < len((import lay_glyphs))) {
+    editor_glyph(item_position);
+    item_position = item_position + 1;
   }
 } return void;
-given setup_page(10, 20) given lay_real_fixture (0):() then calls ed_glyph:[2] then calls ed_glyph:(0) then calls ed_glyph:(1)
-given setup_page(10, 20) given lay_real_fixture (1):() then calls ed_glyph:[1] then calls ed_glyph:(1)
-given setup_with_layout (0):() then calls ed_glyph:[0]
+given setup_page(10, 20) given lay_real_fixture (0):() then calls editor_glyph:[2] then calls editor_glyph:(0) then calls editor_glyph:(1)
+given setup_page(10, 20) given lay_real_fixture (1):() then calls editor_glyph:[1] then calls editor_glyph:(1)
+given setup_with_layout (0):() then calls editor_glyph:[0]
 
 setup_with_layout() {
-  ed_page(10, 20);
-  lay_init();
+  editor_page(10, 20);
+  lay_initial();
 } return void;
-():() then (import ed_dim)[0]:(10)
-():() then calls ed_page:(10, 20)
+():() then (import editor_dim)[0]:(10)
+():() then calls editor_page:(10, 20)

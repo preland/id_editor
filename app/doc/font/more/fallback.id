@@ -1,23 +1,23 @@
 // One more candidate prefix, and the face the document asked for.
 
-ed_font_more(string p, string name, string prefix) {
-  string ret = p;
-  if(p == "") {
-    ret = ed_font_try_suff(name, prefix);
+editor_font_more(string prefixed_font, string name, string prefix) {
+  string resolved_font = prefixed_font;
+  if(prefixed_font == "") {
+    resolved_font = editor_font_try_suffix(name, prefix);
   }
-} return string ret;
+} return string resolved_font;
 ("/found/path", "DejaVuSans", "/usr/share/fonts/"):("/found/path")
 ("", "NonExistent", "/tmp/"):("")
 
 // A document with no styled run names no font at all, and reading past the end
 // of a list aborts, so the empty case is answered here rather than discovered
 // in the renderer.
-ed_font_doc0() {
-  string ret = "";
-  int n = len((import odt_fonts));
-  if(n > 0) {
-    ret = (import odt_fonts)[0];
+editor_font_document_default() {
+  string resolved_font = "";
+  int item_count = len((import odt_fonts));
+  if(item_count > 0) {
+    resolved_font = (import odt_fonts)[0];
   }
-} return string ret;
-given odt_init3 ():("")
+} return string resolved_font;
+given odt_initial_fonts ():("")
 given odt_doc_fixture ():("DejaVu Sans")

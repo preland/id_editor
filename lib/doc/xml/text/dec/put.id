@@ -1,31 +1,31 @@
 // Writing decoded bytes, and giving up on a bad one.
 
 // One byte that stood for itself: written, and one byte of input consumed.
-xml_put(int[] row, word a, int c) {
-  xml_emit(row, a, c);
+xml_put(int[] row, word address_word, int character_code) {
+  xml_emit(row, address_word, character_code);
   lset(row, 0, row[0] + 1);
 } return void;
-given xml_buf_fixture ([0, 0], (import xml_buf), 67):([1, 1]) then xml_buf_first:("xml_buf_first 67")
-given xml_buf_fixture ([1, 1], (import xml_buf), 68):([2, 2]) then xml_buf_first:("xml_buf_first 65")
+given xml_buffer_fixture ([0, 0], (import xml_buffer), 67):([1, 1]) then xml_buffer_first:("xml_buf_first 67")
+given xml_buffer_fixture ([1, 1], (import xml_buffer), 68):([2, 2]) then xml_buffer_first:("xml_buf_first 65")
 
 // One byte out. The read cursor is untouched, because a character reference
 // produces up to four bytes from one run of input and the two cursors move
 // independently.
-xml_emit(int[] row, word a, int c) {
-  poke8(a + row[1], c);
+xml_emit(int[] row, word address_word, int character_code) {
+  poke8(address_word + row[1], character_code);
   lset(row, 1, row[1] + 1);
 } return void;
-given xml_buf_fixture ([0, 0], (import xml_buf), 67):([0, 1]) then xml_buf_first:("xml_buf_first 67")
-given xml_buf_fixture ([0, 1], (import xml_buf), 68):([0, 2]) then xml_buf_first:("xml_buf_first 65")
+given xml_buffer_fixture ([0, 0], (import xml_buffer), 67):([0, 1]) then xml_buffer_first:("xml_buf_first 67")
+given xml_buffer_fixture ([0, 1], (import xml_buffer), 68):([0, 2]) then xml_buffer_first:("xml_buf_first 65")
 
 // Abandon the decode: report, and drive the read cursor past any possible end
 // so the loop finishes. There is no break, and the alternative -- passing the
 // bad reference through as literal text -- would be this parser inventing
 // content the document does not contain.
-xml_stop(int[] row, string msg) {
-  xml_fail(msg, row[0]);
-  int xml_len_v = (import xml_st)[6];
-  lset(row, 0, xml_len_v);
+xml_stop(int[] row, string message_text) {
+  xml_fail(message_text, row[0]);
+  int xml_length_result = (import xml_state)[6];
+  lset(row, 0, xml_length_result);
 } return void;
 given xml_open ("") ([0, 0], "bad"):([0, 0])
 given xml_open ("<a>hi</a>") ([0, 0], "error"):([9, 0])

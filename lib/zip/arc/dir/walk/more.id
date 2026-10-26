@@ -1,18 +1,18 @@
 // The rest of zip_load, once the buffer's length is already known.
-zip_load2(int h, int[] xs, int file_len) {
-  int n = fs_read(h, xs, file_len);
-  int len_v2 = len(xs);
-  zip_grab(h, n, len_v2);
+zip_load_read(int file_handle, int[] byte_values, int file_length) {
+  int item_count = fs_read(file_handle, byte_values, file_length);
+  int texts_length_result = len(byte_values);
+  zip_grab(file_handle, item_count, texts_length_result);
 } return void;
-given zip_io_fixture ((import zip_h), [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], 22):((import zip_h), [80, 75, 5, 6, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], 22) then zip_io_size:("zip_io_size 22")
+given zip_input_output_fixture ((import zip_handle), [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], 22):((import zip_handle), [80, 75, 5, 6, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], 22) then zip_input_output_size:("zip_io_size 22")
 (99, [0, 0, 0, 0], 4):() then traps:("id: pop from empty list")
 
 // The rest of zip_dir, once the record is found and the tables are cleared.
-zip_dir2(int[] xs, int at) {
-  int rd_le16_v = rd_le16(xs, at + 10);
-  int zip_u32_v = zip_u32(xs, at + 16);
-  zip_walk(xs, rd_le16_v, zip_u32_v);
+zip_directory_fields(int[] byte_values, int at) {
+  int read_two_bytes_first = read_two_bytes(byte_values, at + 10);
+  int zip_double_word_first = zip_double_word(byte_values, at + 16);
+  zip_walk(byte_values, read_two_bytes_first, zip_double_word_first);
 } return void;
-given zip_init ([80, 75, 1, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 65, 80, 75, 5, 6, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], 47):() then len((import zip_names)):(1)
-given zip_init ([0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0], 0):() then len((import zip_names)):(0)
-given zip_init ([0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 5, 0, 0, 0, 0, 80, 75, 1, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], 0):() then len((import zip_names)):(0)
+given zip_initial ([80, 75, 1, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 65, 80, 75, 5, 6, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], 47):() then len((import zip_names)):(1)
+given zip_initial ([0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0], 0):() then len((import zip_names)):(0)
+given zip_initial ([0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 5, 0, 0, 0, 0, 80, 75, 1, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], 0):() then len((import zip_names)):(0)

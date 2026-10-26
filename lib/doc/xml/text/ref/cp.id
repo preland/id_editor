@@ -7,32 +7,32 @@
 // silently getting the text wrong. Zero and anything past the last code point
 // are refused for the same reason; zero could not be put in an `id` string in
 // any case, since a string cannot hold a NUL.
-xml_ent3(int[] row, int at, word a, int v) {
-  if(v < 1 || v > 1114111) {
+xml_entity_emit(int[] row, int at, word address_word, int input_value) {
+  if(input_value < 1 || input_value > 1114111) {
     xml_stop(row, "unknown or out-of-range entity reference");
   } else {
-    xml_done(row, at, a, v);
+    xml_done(row, at, address_word, input_value);
   }
 } return void;
-given xml_doc_buf_fixture ("&#65;") ([1, 0], 4, (import xml_buf), 65):([5, 1])
-given xml_doc_buf_fixture ("&#65;") ([1, 0], 4, (import xml_buf), 0):([5, 0])
+given xml_doc_buffer_fixture ("&#65;") ([1, 0], 4, (import xml_buffer), 65):([5, 1])
+given xml_doc_buffer_fixture ("&#65;") ([1, 0], 4, (import xml_buffer), 0):([5, 0])
 
 // The character's bytes, then the read cursor past the closing ';'.
-xml_done(int[] row, int at, word a, int v) {
-  xml_utf8(row, a, v);
+xml_done(int[] row, int at, word address_word, int input_value) {
+  xml_utf8(row, address_word, input_value);
   lset(row, 0, at + 1);
 } return void;
-given xml_doc_buf_fixture ("&#65;") ([1, 0], 4, (import xml_buf), 65):([5, 1])
-given xml_doc_buf_fixture ("&#65;") ([1, 0], 4, (import xml_buf), 200):([5, 2])
+given xml_doc_buffer_fixture ("&#65;") ([1, 0], 4, (import xml_buffer), 65):([5, 1])
+given xml_doc_buffer_fixture ("&#65;") ([1, 0], 4, (import xml_buffer), 200):([5, 2])
 
 // The code point a reference name stands for, or -1.
-xml_cp(string t) {
-  int v = -1;
-  if(character_code_at(t, 0) == 35) {
-    v = xml_num(t);
+xml_code_point(string edited_text) {
+  int input_value = -1;
+  if(character_code_at(edited_text, 0) == 35) {
+    input_value = xml_number(edited_text);
   } else {
-    v = xml_five(t);
+    input_value = xml_five(edited_text);
   }
-} return int v;
+} return int input_value;
 ("#65"):(65)
 ("#x41"):(65)

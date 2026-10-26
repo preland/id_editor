@@ -2,21 +2,21 @@
 
 // The '&' at row[0] starts a reference that has to end at a ';' inside this
 // text node.
-xml_ent(int[] row, int hi, word a) {
+xml_entry(int[] row, int hi, word address_word) {
   int at = xml_semi(row[0], hi);
   if(at < 0) {
     xml_stop(row, "unterminated entity reference");
   } else {
-    xml_ent2(row, at, a);
+    xml_entity_code(row, at, address_word);
   }
 } return void;
-given xml_doc_buf_fixture ("&#65;") ([1, 0], 5, (import xml_buf)):([5, 0])
-given xml_doc_buf_fixture ("&#65;") ([1, 0], 3, (import xml_buf)):([5, 0])
+given xml_doc_buffer_fixture ("&#65;") ([1, 0], 5, (import xml_buffer)):([5, 0])
+given xml_doc_buffer_fixture ("&#65;") ([1, 0], 3, (import xml_buffer)):([5, 0])
 
 // The ';' that closes the reference, or -1. A ';' past the end of this text
 // node belongs to some later part of the document and does not count.
-xml_semi(int i, int hi) {
-  int at = xml_scan(i, hi, 59);
+xml_semi(int item_position, int hi) {
+  int at = xml_scan(item_position, hi, 59);
   if(at == hi) {
     at = -1;
   }
@@ -25,10 +25,10 @@ given xml_open ("&#65;") (0, 5):(4)
 given xml_open ("&#65;") (0, 3):(-1)
 
 // The name between '&' and ';', resolved to the character it stands for.
-xml_ent2(int[] row, int at, word a) {
-  string t = xml_cut(row[0] + 1, at - row[0] - 1);
-  int v = xml_cp(t);
-  xml_ent3(row, at, a, v);
+xml_entity_code(int[] row, int at, word address_word) {
+  string edited_text = xml_cut(row[0] + 1, at - row[0] - 1);
+  int input_value = xml_code_point(edited_text);
+  xml_entity_emit(row, at, address_word, input_value);
 } return void;
-given xml_doc_buf_fixture ("&#65;") ([1, 0], 4, (import xml_buf)):([5, 0])
-given xml_doc_buf_fixture ("&#65;") ([0, 0], 3, (import xml_buf)):([4, 1])
+given xml_doc_buffer_fixture ("&#65;") ([1, 0], 4, (import xml_buffer)):([5, 0])
+given xml_doc_buffer_fixture ("&#65;") ([0, 0], 3, (import xml_buffer)):([4, 1])

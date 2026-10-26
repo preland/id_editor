@@ -4,34 +4,34 @@
 // reasons: what it draws is keyboard state rather than document content, and
 // every directory under app/view/draw already holds its three entries.
 
-ed_bar() {
-  int k = (import ed_cur)[0];
-  int n = len((import lay_g));
-  ed_bar2(k, n);
+editor_bar() {
+  int offset_index = (import editor_cursor)[0];
+  int item_count = len((import lay_glyphs));
+  editor_bar_next(offset_index, item_count);
 } return void;
-given ed_bar_fixture ():() then calls ed_bar2:(0, 0)
-given ed_bar_fixture given lset((import ed_cur), 0, 3) ():() then calls ed_bar2:(3, 0)
+given editor_bar_fixture ():() then calls editor_bar_next:(0, 0)
+given editor_bar_fixture given lset((import editor_cursor), 0, 3) ():() then calls editor_bar_next:(3, 0)
 
 // Before glyph k, or past the last glyph when the caret is at the end of the
 // document. An empty document has no glyph to measure a caret against, so it
 // gets none.
-ed_bar2(int k, int n) {
-  if(n > 0 && k < n) {
-    ed_bar3((import lay_x)[k] / 64, (import lay_y)[k], (import lay_px)[k]);
-  } else if(n > 0) {
-    ed_tail(n);
+editor_bar_next(int offset_index, int item_count) {
+  if(item_count > 0 && offset_index < item_count) {
+    editor_bar_bounds((import lay_x)[offset_index] / 64, (import lay_y)[offset_index], (import lay_pixel)[offset_index]);
+  } else if(item_count > 0) {
+    editor_tail(item_count);
   }
 } return void;
-given ed_bar_row_fixture (0, 1):() then calls ed_bar3:(2, 5, 4)
-given ed_tail_fixture (2, 2):() then calls ed_tail:(2)
-(0, 0):() then calls ed_bar3:[0] then calls ed_tail:[0]
+given editor_bar_row_fixture (0, 1):() then calls editor_bar_bounds:(2, 5, 4)
+given editor_tail_fixture (2, 2):() then calls editor_tail:(2)
+(0, 0):() then calls editor_bar_bounds:[0] then calls editor_tail:[0]
 
 // The bar runs from one em above the baseline to a quarter of one below it,
 // which is roughly the ascender and the descender of the size it stands in.
-ed_bar3(int x, int y, int px) {
-  int lo = y - px;
-  int hi = y + px / 4;
-  ed_bar4(x, lo, hi);
+editor_bar_bounds(int horizontal, int vertical, int pixel_size) {
+  int low = vertical - pixel_size;
+  int hi = vertical + pixel_size / 4;
+  editor_bar_column(horizontal, low, hi);
 } return void;
-given setup_page(10, 20) (3, 10, 8):() then calls ed_bar4:(3, 2, 12)
-given setup_page(10, 20) (2, 5, 4):() then calls ed_bar4:(2, 1, 6)
+given setup_page(10, 20) (3, 10, 8):() then calls editor_bar_column:(3, 2, 12)
+given setup_page(10, 20) (2, 5, 4):() then calls editor_bar_column:(2, 1, 6)

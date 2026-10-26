@@ -1,17 +1,17 @@
 // One character. A space is where a line may break, so it is remembered
 // rather than placed; everything else is placed and advances the pen.
-lay_char(int w, int r, string s, int at) {
-  int c = utf8_code_point(s, at);
-  lay_put(w, r, c);
-  int ret_i = lay_char_out(s, at);
-} return int ret_i;
+lay_char(int pixel_width, int run_index, string source_text, int at) {
+  int character_code = utf8_code_point(source_text, at);
+  lay_put(pixel_width, run_index, character_code);
+  int integer_result = lay_char_out(source_text, at);
+} return int integer_result;
 given lay_row_fixture (100, 0, "hi", 0):(1)
 given lay_row_fixture (100, 0, "hi", 1):(2)
 
-lay_put(int w, int r, int c) {
-  int g = ttf_glyph((import ed_tb), (import ed_tf), c);
-  int lay_pt_v = lay_pt(r);
-  lay_put_out(w, g, r, c, lay_pt_v);
+lay_put(int pixel_width, int run_index, int character_code) {
+  int glyph_index = ttf_glyph((import editor_test_bytes), (import editor_test_face), character_code);
+  int lay_point_result = lay_point(run_index);
+  lay_put_out(pixel_width, glyph_index, run_index, character_code, lay_point_result);
 } return void;
 given lay_row_fixture (100, 0, 104):() then calls lay_put_out:(100, 75, 0, 104, 12)
 given lay_row_fixture (100, 0, 105):() then calls lay_put_out:(100, 76, 0, 105, 12)
@@ -21,8 +21,8 @@ given lay_row_fixture (100, 0, 1114111):() then calls lay_put_out:(100, 0, 0, 11
 // The pen, in 64ths of a pixel: font units times the size, times 64, over the
 // units per em. The multiplication comes before the division so that a glyph
 // narrower than a pixel is not rounded to nothing.
-lay_adv(int g, int n) {
-  int ret_i = ttf_advance((import ed_tb), (import ed_tf), g) * n * 64 / tt_upem();
-} return int ret_i;
+lay_advance(int glyph_index, int item_count) {
+  int integer_result = ttf_advance((import editor_test_bytes), (import editor_test_face), glyph_index) * item_count * 64 / face_unit_scale();
+} return int integer_result;
 given lay_row_fixture (36, 12):(525)
 given lay_row_fixture (3, 12):(244)

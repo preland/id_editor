@@ -13,15 +13,15 @@ and one compile error to everybody else.
 
 | name | type | means |
 | --- | --- | --- |
-| `i` `j` `n` `r` `at` `lo` `hi` `v` `b` `c` `x` `y` `w` `h` `k` `m` `px` | `int` | counters, indices, byte values, coordinates; `px` is a size in pixels per em |
-| `g` | `int` | a glyph id -- the font module's central noun, so it gets a row of its own rather than being spelled differently in every file that touches one |
+| `item_position` `end_position` `item_count` `run_index` `at` `low` `hi` `input_value` `digit_base` `character_code` `horizontal` `vertical` `pixel_width` `file_handle` `offset_index` `motion` `pixel_size` | `int` | counters, indices, byte values, coordinates; `pixel_size` is a size in pixels per em |
+| `glyph_index` | `int` | a glyph id -- the font module's central noun, so it gets a row of its own rather than being spelled differently in every file that touches one |
 | `ok` `sign` `count` `total` | `int` | flags and tallies |
-| `a` `p` `addr` `end` | `word` | addresses in the flat store |
-| `s` `t` `name` `out` `path` `key` `val` `msg` | `string` | text; `msg` is a diagnostic |
+| `address_word` `prefixed_font` `addr` `end` | `word` | addresses in the flat store |
+| `source_text` `edited_text` `name` `out` `path` `key` `val` `message_text` | `string` | text; `message_text` is a diagnostic |
 | `raw` | `int` | a flag saying text is not to be decoded (CDATA) |
-| `xs` `buf` `src` `dst` `tab` `row` | `int[]` | byte buffers and integer tables |
+| `byte_values` `buffer` `src` `dst` `tab` `row` | `int[]` | byte buffers and integer tables |
 | `rows` `grid` | `int[][]` | tables of tables |
-| `names` `parts` `strs` | `string[]` | text tables |
+| `names` `parts` `search_directories` | `string[]` | text tables |
 
 **Bytes live in `int[]`, one byte per cell.** Not in a `string`: a ZIP and a
 TrueType file both contain NUL, and `docs/SPEC.md` §4 says a string cannot. Not

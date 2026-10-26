@@ -1,27 +1,27 @@
 // Lay the document out against the page width, draw it, and either write the
 // image a test reads or list what was laid out.
-ed_render(int argc, string[] argv) {
-  ed_out_init();
+editor_render(int argc, string[] argv) {
+  editor_out_initial();
   lay_doc(600);
-  ed_page_out(argc, argv);
+  editor_page_out(argc, argv);
 } return void;
-given ed_page_fixture given ed_render_argv_fixture (5, (import ed_render_deja_argv)):() then calls ed_page_out:(5, (import ed_render_deja_argv)) then ed_render_ppm_clean:("ed_render_ppm_clean 0")
-given ed_page_fixture given ed_render_argv_fixture (5, (import ed_render_deja_argv)):() then calls ed_save:(5, (import ed_render_deja_argv)) then ed_render_ppm_clean:("ed_render_ppm_clean 0")
+given editor_page_fixture given editor_render_argv_fixture (5, (import editor_render_sans_argv)):() then calls editor_page_out:(5, (import editor_render_sans_argv)) then editor_render_image_clean:("ed_render_ppm_clean 0")
+given editor_page_fixture given editor_render_argv_fixture (5, (import editor_render_sans_argv)):() then calls editor_save:(5, (import editor_render_sans_argv)) then editor_render_image_clean:("ed_render_ppm_clean 0")
 
-ed_page_out(int argc, string[] argv) {
-  ed_draw(640, 480);
-  ed_show();
-  ed_save(argc, argv);
+editor_page_out(int argc, string[] argv) {
+  editor_draw(640, 480);
+  editor_show();
+  editor_save(argc, argv);
 } return void;
-given ed_page_fixture given ed_render_argv_fixture (5, (import ed_render_deja_argv)):() then calls ed_save:(5, (import ed_render_deja_argv)) then ed_render_ppm_clean:("ed_render_ppm_clean 0")
-given ed_page_fixture given ed_render_argv_fixture (5, (import ed_render_deja_argv)):() then calls ed_write:((import ed_render_ppm_path)) then ed_render_ppm_clean:("ed_render_ppm_clean 0")
+given editor_page_fixture given editor_render_argv_fixture (5, (import editor_render_sans_argv)):() then calls editor_save:(5, (import editor_render_sans_argv)) then editor_render_image_clean:("ed_render_ppm_clean 0")
+given editor_page_fixture given editor_render_argv_fixture (5, (import editor_render_sans_argv)):() then calls editor_write:((import editor_render_image_path)) then editor_render_image_clean:("ed_render_ppm_clean 0")
 
 // The font, read and loaded, before the page that needs its metrics is laid
 // out.
-ed_go_font(int argc, string[] argv, string font_path) {
+editor_go_font(int argc, string[] argv, string font_path) {
   int[] font_bytes = zip_bytes(font_path);
-  tt_load(font_bytes);
-  ed_render(argc, argv);
+  face_load(font_bytes);
+  editor_render(argc, argv);
 } return void;
-given ed_step_fixture given ed_render_argv_fixture (5, (import ed_render_deja_argv), "test_assets/DejaVuSans.ttf"):() then calls ed_render:(5, (import ed_render_deja_argv)) then ed_render_ppm_clean:("ed_render_ppm_clean 0")
-given ed_step_fixture given ed_render_argv_fixture (5, (import ed_render_lib_argv), "test_assets/LiberationSans-Regular.ttf"):() then calls ed_save:(5, (import ed_render_lib_argv)) then ed_render_ppm_clean:("ed_render_ppm_clean 0")
+given editor_step_fixture given editor_render_argv_fixture (5, (import editor_render_sans_argv), "test_assets/DejaVuSans.ttf"):() then calls editor_render:(5, (import editor_render_sans_argv)) then editor_render_image_clean:("ed_render_ppm_clean 0")
+given editor_step_fixture given editor_render_argv_fixture (5, (import editor_render_liberation_argv), "test_assets/LiberationSans-Regular.ttf"):() then calls editor_save:(5, (import editor_render_liberation_argv)) then editor_render_image_clean:("ed_render_ppm_clean 0")

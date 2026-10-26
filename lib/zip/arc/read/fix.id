@@ -2,26 +2,26 @@
 // Initialize zip exports with values needed for test cases.
 
 zip_read_setup() {
-  zip_init();
+  zip_initial();
   push((import zip_off), 0);
   push((import zip_meth), 0);
 } chain () {
-  push((import zip_csz), 5);
+  push((import zip_compressed_size), 5);
 } return void;
-():() then (import zip_csz)[0]:(5)
-given zip_hit_fixture ():() then calls zip_init:[1] then (import zip_names):([])
+():() then (import zip_compressed_size)[0]:(5)
+given zip_hit_fixture ():() then calls zip_initial:[1] then (import zip_names):([])
 
 zip_data_setup() {
-  zip_init();
+  zip_initial();
   push((import zip_meth), 0);
-  push((import zip_csz), 5);
+  push((import zip_compressed_size), 5);
 } return void;
-():() then (import zip_csz)[0]:(5)
-given zip_hit_fixture ():() then calls zip_init:[1] then (import zip_names):([]) then (import zip_meth):([0])
+():() then (import zip_compressed_size)[0]:(5)
+given zip_hit_fixture ():() then calls zip_initial:[1] then (import zip_names):([]) then (import zip_meth):([0])
 
-zip_infl_setup() {
-  zip_init();
+zip_inflate_setup() {
+  zip_initial();
   push((import zip_meth), 8);
 } return void;
 ():() then (import zip_meth)[0]:(8)
-given zip_hit_fixture ():() then calls zip_init:[1] then (import zip_names):([]) then (import zip_meth):([8])
+given zip_hit_fixture ():() then calls zip_initial:[1] then (import zip_names):([]) then (import zip_meth):([8])

@@ -9,21 +9,21 @@
 // choice as reading only "bold" and "italic" from a document that is generated
 // rather than hand-written.
 
-odt_wt() {
-  int v = 0;
-  if(xml_attr("fo:font-weight") == "bold") {
-    v = 1;
+odt_weight() {
+  int input_value = 0;
+  if(xml_attribute("fo:font-weight") == "bold") {
+    input_value = 1;
   }
-  int ret_i = v + odt_it();
-} return int ret_i;
-given odt_init_fixture ():(0)
-given odt_init_fixture ():(0) then calls odt_it:[1]
+  int integer_result = input_value + odt_it();
+} return int integer_result;
+given odt_initial_fixture ():(0)
+given odt_initial_fixture ():(0) then calls odt_it:[1]
 
 odt_it() {
-  int v = 0;
-  if(xml_attr("fo:font-style") == "italic") {
-    v = 2;
+  int input_value = 0;
+  if(xml_attribute("fo:font-style") == "italic") {
+    input_value = 2;
   }
-} return int v;
-given odt_init_fixture ():(0)
-given odt_init_fixture ():(0) then calls xml_attr:("fo:font-style")
+} return int input_value;
+given odt_initial_fixture ():(0)
+given odt_initial_fixture ():(0) then calls xml_attribute:("fo:font-style")

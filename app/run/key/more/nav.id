@@ -1,32 +1,32 @@
 // The rest of the chain: delete, and the two arrows.
 
-ed_key3(int v) {
-  if(v == 265) {
-    ed_erase();
+editor_key_erase(int input_value) {
+  if(input_value == 265) {
+    editor_erase();
   } else {
-    ed_key4(v);
+    editor_key_left(input_value);
   }
 } return void;
-given ed_step_fixture (256):() then calls ed_key4:[1] then calls ed_key4:(256)
-given ed_step_fixture2 (265):() then calls ed_erase:[1] then calls ed_set:(0, "h")
+given editor_step_fixture (256):() then calls editor_key_left:[1] then calls editor_key_left:(256)
+given editor_step_seek_fixture (265):() then calls editor_erase:[1] then calls editor_set:(0, "h")
 
-ed_key4(int v) {
-  if(v == 256) {
-    ed_step(0 - 1);
-  } else if(v == 257) {
-    ed_step(1);
+editor_key_left(int input_value) {
+  if(input_value == 256) {
+    editor_step(0 - 1);
+  } else if(input_value == 257) {
+    editor_step(1);
   }
 } return void;
-given ed_step_fixture (256):() then calls ed_step:(-1)
-given ed_step_fixture (257):() then calls ed_step:(1)
+given editor_step_fixture (256):() then calls editor_step:(-1)
+given editor_step_fixture (257):() then calls editor_step:(1)
 
 // The caret moved by one and clamped to the document. ed_left and ed_right
 // clamp against a string; the caret runs over the whole document, which is a
 // count rather than a string, so it needs its own bound.
-ed_step(int m) {
-  int k = (import ed_cur)[0];
-  int n = ed_total();
-  ed_step2(k + m, n);
+editor_step(int motion) {
+  int offset_index = (import editor_cursor)[0];
+  int item_count = editor_total();
+  editor_step_clamp(offset_index + motion, item_count);
 } return void;
-given ed_step_fixture (1):() then calls ed_step2:[1] then calls ed_step2:(1, 0)
-given ed_step_fixture (-1):() then calls ed_step2:[1] then calls ed_step2:(-1, 0)
+given editor_step_fixture (1):() then calls editor_step_clamp:[1] then calls editor_step_clamp:(1, 0)
+given editor_step_fixture (-1):() then calls editor_step_clamp:[1] then calls editor_step_clamp:(-1, 0)

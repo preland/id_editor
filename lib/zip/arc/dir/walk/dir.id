@@ -2,20 +2,20 @@
 
 // One read of the whole file. The buffer is sized first and passed in, so the
 // caller owns it -- fs_read clamps to len(xs) and never grows a list.
-zip_load(string path, int[] xs) {
-  int h = fs_open(path, "r");
-  int len_v = len(xs);
-  zip_load2(h, xs, len_v);
+zip_load(string path, int[] byte_values) {
+  int file_handle = fs_open(path, "r");
+  int length_result = len(byte_values);
+  zip_load_read(file_handle, byte_values, length_result);
 } return void;
-given zip_io_fixture ((import zip_io_path), [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]):((import zip_io_path), [80, 75, 5, 6, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]) then zip_io_size:("zip_io_size 22")
+given zip_input_output_fixture ((import zip_input_output_path), [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]):((import zip_input_output_path), [80, 75, 5, 6, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]) then zip_input_output_size:("zip_io_size 22")
 ("test_assets/empty.zip", [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]):() then traps:("id: pop from empty list")
 
 // A short read is not recoverable here: every offset in the archive is
 // relative to the start of the file, so a truncated buffer gives a directory
 // that points into nothing.
-zip_grab(int h, int n, int k) {
-  fs_close(h);
-  if (n != k) {
+zip_grab(int file_handle, int item_count, int offset_index) {
+  fs_close(file_handle);
+  if (item_count != offset_index) {
     zip_fail("zip: short read");
   }
 } return void;
@@ -28,11 +28,11 @@ zip_grab(int h, int n, int k) {
 // entry. Nothing at the front of the file is trusted, which is what lets a
 // ZIP be appended to another file -- and what makes a self-extracting archive
 // and a .odt the same format.
-zip_dir(int[] xs) {
-  int at = zip_eocd(xs);
-  zip_init();
-  zip_dir2(xs, at);
+zip_directory(int[] byte_values) {
+  int at = zip_end_of_directory(byte_values);
+  zip_initial();
+  zip_directory_fields(byte_values, at);
 } return void;
 ([80, 75, 1, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 65, 80, 75, 5, 6, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]):() then len((import zip_names)):(1)
-given zip_hit_fixture ([80, 75, 5, 6, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]):() then calls zip_init:[1] then len((import zip_names)):(0)
-([80, 75, 5, 6, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 0, 0, 0]):() then calls zip_init:[1]
+given zip_hit_fixture ([80, 75, 5, 6, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]):() then calls zip_initial:[1] then len((import zip_names)):(0)
+([80, 75, 5, 6, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 0, 0, 0]):() then calls zip_initial:[1]

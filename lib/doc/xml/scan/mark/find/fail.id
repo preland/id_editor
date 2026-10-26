@@ -6,11 +6,11 @@
 // one text node: an '&' or a ';' belonging to a later part of the document is
 // not an answer, and an unbounded search that then rejects its answer has
 // already walked the rest of the file to find it.
-xml_scan(int i, int hi, int c) {
-  while(i < hi && xml_ch(i) != c) {
-    i = i + 1;
+xml_scan(int item_position, int hi, int character_code) {
+  while(item_position < hi && xml_character(item_position) != character_code) {
+    item_position = item_position + 1;
   }
-} return int i;
+} return int item_position;
 given xml_open ("<a>hi</a>") (0, 9, 60):(0)
 given xml_open ("<a>hi</a>") (1, 9, 62):(2)
 
@@ -21,21 +21,21 @@ given xml_open ("<a>hi</a>") (1, 9, 62):(2)
 // its own -- `id` has no break and no exception. Only the first fault is
 // recorded: everything after one is a guess about a document we have already
 // lost track of.
-xml_fail(string msg, int i) {
-  if((import xml_strs)[1] == "") {
-    sset((import xml_strs), 1, msg);
-    lset((import xml_st), 5, i);
+xml_fail(string message_text, int item_position) {
+  if((import xml_strings)[1] == "") {
+    sset((import xml_strings), 1, message_text);
+    lset((import xml_state), 5, item_position);
   }
-  int xml_len_v = (import xml_st)[6];
-  lset((import xml_st), 0, xml_len_v);
+  int xml_length_result = (import xml_state)[6];
+  lset((import xml_state), 0, xml_length_result);
 } return int 5;
 given xml_open ("") ("error", 0):(5)
 given xml_open ("<a>hi</a>") ("error2", 1):(5)
 
 // Step over the byte at i and answer kind k. The counterpart of xml_need's
 // success branch, and separate from it because the branch is a whole block.
-xml_pass(int i, int k) {
-  lset((import xml_st), 0, i + 1);
-} return int k;
+xml_pass(int item_position, int offset_index) {
+  lset((import xml_state), 0, item_position + 1);
+} return int offset_index;
 given xml_open ("<a>hi</a>") (0, 1):(1)
 given xml_open ("<a>hi</a>") (1, 4):(4)

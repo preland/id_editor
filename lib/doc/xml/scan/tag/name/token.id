@@ -1,25 +1,25 @@
 // Names, and the '>' that ends a tag.
 
 // The end of the name token starting at i.
-xml_ntok(int i) {
-  while(xml_isname_at(i) == 1) {
-    i = i + 1;
+xml_name_token(int item_position) {
+  while(xml_is_name_at(item_position) == 1) {
+    item_position = item_position + 1;
   }
-} return int i;
+} return int item_position;
 given xml_open ("<a>hi</a>") (1):(2)
 given xml_open ("<a>hi</a>") (3):(5)
 given xml_open ("<a>hi</a>") (2):(2)
 
 // After the attributes: '/>' is an empty element, '>' a start element, and
 // anything else is a tag that never closed.
-xml_endtag(int j) {
-  int k = 5;
-  if(xml_ch(j) == 47) {
-    k = xml_need(j + 1, 62, 3, "expected '>' after '/' in an empty element");
+xml_end_tag(int end_position) {
+  int offset_index = 5;
+  if(xml_character(end_position) == 47) {
+    offset_index = xml_need(end_position + 1, 62, 3, "expected '>' after '/' in an empty element");
   } else {
-    int xml_need_v = xml_need(j, 62, 1, "expected '>' or an attribute");
-    k = xml_push(xml_need_v);
+    int xml_need_result = xml_need(end_position, 62, 1, "expected '>' or an attribute");
+    offset_index = xml_push(xml_need_result);
   }
-} return int k;
+} return int offset_index;
 given xml_open ("<a>hi</a>") (2):(1)
 given xml_open ("<a>hi</a>") (1):(5)

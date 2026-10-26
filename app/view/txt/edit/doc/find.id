@@ -5,37 +5,37 @@
 // and the alternative is a running total kept correct through every edit --
 // a second representation of the same fact, and the one that goes wrong.
 
-ed_rcp(int r) {
-  string s = (import odt_txts)[r];
-  int ret_i = ed_cps(s);
-} return int ret_i;
+editor_run_code_points(int run_index) {
+  string source_text = (import odt_texts)[run_index];
+  int integer_result = editor_code_points(source_text);
+} return int integer_result;
 given odt_doc_fixture (0):(2)
-given ed_step_fixture2 (0):(2)
+given editor_step_seek_fixture (0):(2)
 
 // Which run holds code point k. The last run is the answer for anything at or
 // past the end of the document, so that typing with the caret at the very end
 // appends to the last run rather than indexing past it.
-ed_run_of(int k) {
-  int r = 0;
-  while(r < len((import odt_txts)) - 1 && k >= ed_rcp(r)) {
-    k = k - ed_rcp(r);
-    r = r + 1;
+editor_run_of(int offset_index) {
+  int run_index = 0;
+  while(run_index < len((import odt_texts)) - 1 && offset_index >= editor_run_code_points(run_index)) {
+    offset_index = offset_index - editor_run_code_points(run_index);
+    run_index = run_index + 1;
   }
-} return int r;
-given odt_parse("<office:document-content><office:automatic-styles><style:style style:name=\"T1\" style:family=\"text\"><style:text-properties style:font-name=\"DejaVu Sans\" fo:font-size=\"12pt\" fo:font-weight=\"bold\"/></style:style></office:automatic-styles><office:body><office:text><text:p text:style-name=\"P1\"><text:span text:style-name=\"T1\">hi</text:span><text:span text:style-name=\"T1\">yo</text:span></text:p></office:text></office:body></office:document-content>") (3):(1) then calls ed_rcp:(0)
-given odt_parse("<office:document-content><office:automatic-styles><style:style style:name=\"T1\" style:family=\"text\"><style:text-properties style:font-name=\"DejaVu Sans\" fo:font-size=\"12pt\" fo:font-weight=\"bold\"/></style:style></office:automatic-styles><office:body><office:text><text:p text:style-name=\"P1\"><text:span text:style-name=\"T1\">hi</text:span><text:span text:style-name=\"T1\">yo</text:span></text:p></office:text></office:body></office:document-content>") (1):(0) then calls ed_rcp:(0)
-given ed_step_fixture (0):(0) then calls ed_rcp:[0]
-given ed_step_fixture (999999):(0) then calls ed_rcp:[0]
+} return int run_index;
+given odt_parse("<office:document-content><office:automatic-styles><style:style style:name=\"T1\" style:family=\"text\"><style:text-properties style:font-name=\"DejaVu Sans\" fo:font-size=\"12pt\" fo:font-weight=\"bold\"/></style:style></office:automatic-styles><office:body><office:text><text:p text:style-name=\"P1\"><text:span text:style-name=\"T1\">hi</text:span><text:span text:style-name=\"T1\">yo</text:span></text:p></office:text></office:body></office:document-content>") (3):(1) then calls editor_run_code_points:(0)
+given odt_parse("<office:document-content><office:automatic-styles><style:style style:name=\"T1\" style:family=\"text\"><style:text-properties style:font-name=\"DejaVu Sans\" fo:font-size=\"12pt\" fo:font-weight=\"bold\"/></style:style></office:automatic-styles><office:body><office:text><text:p text:style-name=\"P1\"><text:span text:style-name=\"T1\">hi</text:span><text:span text:style-name=\"T1\">yo</text:span></text:p></office:text></office:body></office:document-content>") (1):(0) then calls editor_run_code_points:(0)
+given editor_step_fixture (0):(0) then calls editor_run_code_points:[0]
+given editor_step_fixture (999999):(0) then calls editor_run_code_points:[0]
 
 // How many code points precede run r.
-ed_pre(int r) {
-  int n = 0;
-  int i = 0;
-  while(i < r) {
-    n = n + ed_rcp(i);
-    i = i + 1;
+editor_preceding(int run_index) {
+  int item_count = 0;
+  int item_position = 0;
+  while(item_position < run_index) {
+    item_count = item_count + editor_run_code_points(item_position);
+    item_position = item_position + 1;
   }
-} return int n;
-given odt_parse("<office:document-content><office:automatic-styles><style:style style:name=\"T1\" style:family=\"text\"><style:text-properties style:font-name=\"DejaVu Sans\" fo:font-size=\"12pt\" fo:font-weight=\"bold\"/></style:style></office:automatic-styles><office:body><office:text><text:p text:style-name=\"P1\"><text:span text:style-name=\"T1\">hi</text:span><text:span text:style-name=\"T1\">yo</text:span></text:p></office:text></office:body></office:document-content>") (2):(4) then calls ed_rcp:(1)
-given odt_doc_fixture (1):(2) then calls ed_rcp:(0)
-given ed_step_fixture (0):(0) then calls ed_rcp:[0]
+} return int item_count;
+given odt_parse("<office:document-content><office:automatic-styles><style:style style:name=\"T1\" style:family=\"text\"><style:text-properties style:font-name=\"DejaVu Sans\" fo:font-size=\"12pt\" fo:font-weight=\"bold\"/></style:style></office:automatic-styles><office:body><office:text><text:p text:style-name=\"P1\"><text:span text:style-name=\"T1\">hi</text:span><text:span text:style-name=\"T1\">yo</text:span></text:p></office:text></office:body></office:document-content>") (2):(4) then calls editor_run_code_points:(1)
+given odt_doc_fixture (1):(2) then calls editor_run_code_points:(0)
+given editor_step_fixture (0):(0) then calls editor_run_code_points:[0]

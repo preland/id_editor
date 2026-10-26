@@ -1,30 +1,30 @@
 // The rest of a glyph's row: its vertical position, its size, and its
 // style flags, each into the table that carries it. Split out of lay_row
 // so that function's own actions stay under the limit.
-lay_row2(int g, int r) {
+lay_row_push_vertical(int glyph_index, int run_index) {
   push((import lay_y), (import lay_pen)[1]);
-  int lay_pt_v = lay_pt(r);
-  lay_row3(r, lay_pt_v);
+  int lay_point_result = lay_point(run_index);
+  lay_row_push_pixel(run_index, lay_point_result);
 } return void;
 given lay_row_fixture (36, 0):() then (import lay_y):([0])
-given lay_row_fixture (36, 0):() then (import lay_y):([0]) then (import lay_px):([12]) then (import lay_st):([1])
+given lay_row_fixture (36, 0):() then (import lay_y):([0]) then (import lay_pixel):([12]) then (import lay_state):([1])
 
-lay_row3(int r, int row_size_pt) {
-  push((import lay_px), row_size_pt);
-  int lay_flag_v = lay_flag(r);
-  push((import lay_st), lay_flag_v);
+lay_row_push_pixel(int run_index, int row_size_point) {
+  push((import lay_pixel), row_size_point);
+  int lay_flag_result = lay_flag(run_index);
+  push((import lay_state), lay_flag_result);
 } return void;
-given lay_row_fixture (0, 12):() then (import lay_px):([12]) then (import lay_st):([1])
-given lay_row_fixture (0, 24):() then (import lay_px):([24]) then (import lay_st):([1])
+given lay_row_fixture (0, 12):() then (import lay_pixel):([12]) then (import lay_state):([1])
+given lay_row_fixture (0, 24):() then (import lay_pixel):([24]) then (import lay_state):([1])
 
 // Layout state for a case that reads it: lay_init declares lay_g and calls
 // lay_init2/lay_init3, which declare the rest. odt_init_fixture comes with it
 // so the document readers a layout case reaches are live too.
 lay_fixture() {
-  lay_init();
-  odt_init_fixture();
+  lay_initial();
+  odt_initial_fixture();
 } return void;
 ():() then (import lay_pen):([0, 0])
-():() then len((import lay_g)):(0)
-():() then calls odt_init_fixture:[1]
-():() then calls lay_init:[1]
+():() then len((import lay_glyphs)):(0)
+():() then calls odt_initial_fixture:[1]
+():() then calls lay_initial:[1]

@@ -2,18 +2,18 @@
 // print it ends in takes more values than a block may compute at once.
 // Split out of ed_run, in two stages, so each function's own actions stay
 // under the limit.
-ed_run_out(string key, int r, string run_face) {
-  int ed_pt_v = ed_pt(key);
-  string odt_font_v = odt_font(key);
-  ed_run_out2(r, run_face, ed_pt_v, odt_font_v);
+editor_run_out(string key, int run_index, string run_face) {
+  int editor_point_result = editor_point(key);
+  string odt_font_result = odt_font(key);
+  editor_run_out_text(run_index, run_face, editor_point_result, odt_font_result);
 } return void;
 given odt_doc_fixture ("T1", 0, "bold"):() then prints:("    bold 12pt DejaVu Sans: hi\n")
 given odt_doc_fixture ("", 0, "regular"):() then prints:("    regular 12pt : hi\n")
 
-ed_run_out2(int r, string run_face, int run_size_pt, string run_font_name) {
-  string odt_run_text_v = (import odt_txts)[r];
-  string ed_clip_v = ed_clip(odt_run_text_v);
-  print("    " + run_face + " " + run_size_pt + "pt " + run_font_name + ": " + ed_clip_v);
+editor_run_out_text(int run_index, string run_face, int run_size_point, string run_font_name) {
+  string odt_run_text_result = (import odt_texts)[run_index];
+  string editor_clip_result = editor_clip(odt_run_text_result);
+  print("    " + run_face + " " + run_size_point + "pt " + run_font_name + ": " + editor_clip_result);
 } return void;
 given odt_doc_fixture (0, "bold", 12, "DejaVu Sans"):() then prints:("    bold 12pt DejaVu Sans: hi\n")
 given odt_doc_fixture (0, "italic", 10, "Times"):() then prints:("    italic 10pt Times: hi\n")

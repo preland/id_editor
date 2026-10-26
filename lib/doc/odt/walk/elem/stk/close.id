@@ -8,18 +8,18 @@ odt_shut() {
   odt_close();
   odt_pop();
 } return void;
-given odt_parts_fixture given sset((import xml_strs), 0, "text:p") ():() then (import odt_txts):(["x"]) then (import odt_st):([0])
-given odt_init_fixture given odt_stack(1) ():() then len((import odt_stk)):(0) then calls odt_pop:[1]
-given odt_init_fixture ():() then calls odt_end:[0]
+given odt_parts_fixture given sset((import xml_strings), 0, "text:p") ():() then (import odt_texts):(["x"]) then (import odt_state):([0])
+given odt_initial_fixture given odt_stack(1) ():() then len((import odt_style_stack)):(0) then calls odt_pop:[1]
+given odt_initial_fixture ():() then calls odt_end:[0]
 
 odt_close() {
-  if((import xml_strs)[0] == "text:p" ||(import xml_strs)[0] == "text:h") {
+  if((import xml_strings)[0] == "text:p" ||(import xml_strings)[0] == "text:h") {
     odt_end();
   }
 } return void;
-given odt_parts_fixture given odt_flush given sset((import xml_strs), 0, "text:h") ():() then (import odt_st):([0]) then (import odt_phi):([1])
-given odt_parts_fixture given sset((import xml_strs), 0, "text:span") ():() then (import odt_st):([1]) then calls odt_end:[0]
-given odt_init_fixture ():() then calls odt_end:[0]
+given odt_parts_fixture given odt_flush given sset((import xml_strings), 0, "text:h") ():() then (import odt_state):([0]) then (import odt_phi):([1])
+given odt_parts_fixture given sset((import xml_strings), 0, "text:span") ():() then (import odt_state):([1]) then calls odt_end:[0]
+given odt_initial_fixture ():() then calls odt_end:[0]
 given xml_open ("<a>hi</a>") ():() then calls odt_end:[0]
 
 // A start element can change the style in force, so the run in progress ends
@@ -32,12 +32,12 @@ given xml_open ("<a>hi</a>") ():() then calls odt_end:[0]
 // An *empty* element does neither, and that is the point: <text:s/> and
 // <text:tab/> are part of the run they sit in, and flushing at one would split
 // "a    b" into two runs that say the same thing in the same style.
-odt_stack(int k) {
-  if(k == 1) {
+odt_stack(int offset_index) {
+  if(offset_index == 1) {
     odt_flush();
-    string odt_style_now_v = odt_style_now();
-    push((import odt_stk), odt_style_now_v);
+    string odt_style_now_result = odt_style_now();
+    push((import odt_style_stack), odt_style_now_result);
   }
 } return void;
-given odt_parts_fixture (1):() then (import odt_txts):(["x"]) then len((import odt_stk)):(1) then calls odt_style_now:[1]
-given odt_parts_fixture (2):() then (import odt_txts):([]) then len((import odt_stk)):(0) then calls odt_style_now:[0]
+given odt_parts_fixture (1):() then (import odt_texts):(["x"]) then len((import odt_style_stack)):(1) then calls odt_style_now:[1]
+given odt_parts_fixture (2):() then (import odt_texts):([]) then len((import odt_style_stack)):(0) then calls odt_style_now:[0]

@@ -4,31 +4,31 @@
 // of which are what a renderer does when the face it wants is not the face it
 // has. A document naming DejaVu Serif Bold and a program given DejaVu Sans
 // gets an honest approximation rather than the wrong weight silently.
-ed_place(int i, int x, int y, int v) {
-  int at = (import lay_x)[i] / 64 + (import ed_tx)[0] + x + ed_lean(i, y);
-  ed_place_out(i, at, y, v);
+editor_place(int item_position, int horizontal, int vertical, int input_value) {
+  int at = (import lay_x)[item_position] / 64 + (import editor_test_left)[0] + horizontal + editor_lean(item_position, vertical);
+  editor_place_out(item_position, at, vertical, input_value);
 } return void;
-given ed_ink_fixture given setup_page(10, 20) (0, 0, 0, 100):() then calls ed_place_out:[1] then calls ed_place_out:(0, 1, 0, 100)
-given ed_ink_fixture given setup_page(10, 20) (1, 2, 3, 50):() then calls ed_place_out:[1] then calls ed_place_out:(1, 10, 3, 50)
+given editor_ink_fixture given setup_page(10, 20) (0, 0, 0, 100):() then calls editor_place_out:[1] then calls editor_place_out:(0, 1, 0, 100)
+given editor_ink_fixture given setup_page(10, 20) (1, 2, 3, 50):() then calls editor_place_out:[1] then calls editor_place_out:(1, 10, 3, 50)
 
-ed_bold(int i, int at, int y, int v) {
-  if(((import lay_st)[i] & 1) == 1) {
-    int ras_by_v = (import ed_ty)[0];
-    ed_over(at + 1, (import lay_y)[i] - ras_by_v + y, v);
+editor_bold(int item_position, int at, int vertical, int input_value) {
+  if(((import lay_state)[item_position] & 1) == 1) {
+    int raster_by_result = (import editor_test_top)[0];
+    editor_over(at + 1, (import lay_y)[item_position] - raster_by_result + vertical, input_value);
   }
 } return void;
-given setup_page(10, 20) given ed_ink_fixture (0, 5, 3, 100):() then calls ed_over:[1] then calls ed_over:(6, 6, 100)
-given setup_page(10, 20) given ed_ink_fixture (0, 8, 1, 60):() then calls ed_over:(9, 4, 60)
-given lay_st_even_fixture (0, 5, 3, 100):() then calls ed_over:[0]
+given setup_page(10, 20) given editor_ink_fixture (0, 5, 3, 100):() then calls editor_over:[1] then calls editor_over:(6, 6, 100)
+given setup_page(10, 20) given editor_ink_fixture (0, 8, 1, 60):() then calls editor_over:(9, 4, 60)
+given lay_state_even_fixture (0, 5, 3, 100):() then calls editor_over:[0]
 
 // The shear: rows above the baseline move right, in proportion to how far
 // above they are. A fifth of the height is about twelve degrees, which is
 // what an italic face leans.
-ed_lean(int i, int y) {
-  int n = 0;
-  if(((import lay_st)[i] & 2) == 2) {
-    n = ((import ed_ty)[0] - y) / 5;
+editor_lean(int item_position, int vertical) {
+  int item_count = 0;
+  if(((import lay_state)[item_position] & 2) == 2) {
+    item_count = ((import editor_test_top)[0] - vertical) / 5;
   }
-} return int n;
+} return int item_count;
 given lay_real_fixture (0, 5):(0)
-given lay_st_even_fixture (0, 5):(1)
+given lay_state_even_fixture (0, 5):(1)

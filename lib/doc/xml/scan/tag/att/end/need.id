@@ -4,32 +4,32 @@
 // an attribute is short, there are a handful per element, and the caller asks
 // for one by name -- so keeping offsets would mean keeping a pair of them per
 // attribute and re-finding the name later, for no saving.
-xml_aput2(int j, int hi) {
-  string xml_dec_v = xml_dec(j, hi, 0);
-  push((import xml_ats), xml_dec_v);
-  int ret_i = xml_ws(hi + 1);
-} return int ret_i;
+xml_attribute_push(int end_position, int hi) {
+  string xml_decode_result = xml_decode(end_position, hi, 0);
+  push((import xml_attribute_names), xml_decode_result);
+  int integer_result = xml_whitespace(hi + 1);
+} return int integer_result;
 given xml_open ("name=\"value\" />") (0, 4):(5)
 given xml_open ("name=\"value\" />") (0, 5):(6)
 
 // Require byte c at i, step past it and answer kind k; or report msg.
-xml_need(int i, int c, int k, string msg) {
-  int m = 5;
-  if(xml_ch(i) == c) {
-    m = xml_pass(i, k);
+xml_need(int item_position, int character_code, int offset_index, string message_text) {
+  int motion = 5;
+  if(xml_character(item_position) == character_code) {
+    motion = xml_pass(item_position, offset_index);
   } else {
-    m = xml_fail(msg, i);
+    motion = xml_fail(message_text, item_position);
   }
-} return int m;
+} return int motion;
 given xml_open ("name=\"value\" />") (13, 34, 2, "expected '\"'"):(5)
 given xml_open ("name=\"value\" />") (15, 32, 1, "expected space"):(5)
 given xml_nested_fixture (6, 62, 2, "expected '>' to close an end tag"):(2)
 
 // An end tag. i is the first byte of the name, just past '</'.
-xml_close(int i) {
-  int j = xml_ntok(i);
-  int ret_i = xml_close2(i, j);
-} return int ret_i;
+xml_close(int item_position) {
+  int end_position = xml_name_token(item_position);
+  int integer_result = xml_close_scan(item_position, end_position);
+} return int integer_result;
 given xml_open ("<a>hi</a>") (0):(5)
 given xml_open ("") (0):(5)
 given xml_nested_fixture (5):(2)

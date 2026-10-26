@@ -1,32 +1,32 @@
-ed_step_fixture() {
-  ed_cur_init();
-  odt_init_fixture();
+editor_step_fixture() {
+  editor_cursor_initial();
+  odt_initial_fixture();
 } return void;
-():() then calls ed_cur_init:[1] then (import ed_cur)[0]:(0)
-():() then calls odt_init_fixture:[1] then len((import odt_nums)):(2)
+():() then calls editor_cursor_initial:[1] then (import editor_cursor)[0]:(0)
+():() then calls odt_initial_fixture:[1] then len((import odt_numbers)):(2)
 
 // A real (non-empty) document, with the caret past its first code point,
 // for the cases below that need len((import odt_txts)) > 0 rather than just an
 // initialised-but-empty one -- ed_key3's delete branch, ed_total, and
 // ed_back's k > 0 branch all need real run text to read or erase.
-ed_step_fixture2() {
-  ed_cur_init();
-  ed_seek(1);
+editor_step_seek_fixture() {
+  editor_cursor_initial();
+  editor_seek(1);
   odt_doc_fixture();
 } return void;
-():() then (import ed_cur)[0]:(1)
-():() then len((import odt_txts)):(1)
+():() then (import editor_cursor)[0]:(1)
+():() then len((import odt_texts)):(1)
 
 // The state ed_render and ed_page_out need before either has run: a real
 // font (so lay_lead's metrics reads don't hit an unloaded ttmet), an empty
 // but exported layout (so ed_all's read of lay_g doesn't hit an
 // undeclared export), and an initialised document.
-ed_page_fixture() {
-  ed_out_init();
-  lay_init();
-  tt_fixture();
+editor_page_fixture() {
+  editor_out_initial();
+  lay_initial();
+  face_fixture();
 } chain () {
-  odt_init_fixture();
+  odt_initial_fixture();
 } return void;
-():() then tt_upem:(2048)
-():() then calls ed_out_init:[1] then len((import ed_out)):(1)
+():() then face_unit_scale:(2048)
+():() then calls editor_out_initial:[1] then len((import editor_out)):(1)

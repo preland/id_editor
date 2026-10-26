@@ -3,26 +3,26 @@
 // The caret moves after the insert rather than before it, because the insert
 // needs the position the caret had.
 
-ed_type(int c) {
-  int k = (import ed_cur)[0];
-  ed_type1(c, k);
-  ed_seek(k + 1);
+editor_type(int character_code) {
+  int offset_index = (import editor_cursor)[0];
+  editor_type_find(character_code, offset_index);
+  editor_seek(offset_index + 1);
 } return void;
-given ed_step_fixture2 (99):() then calls ed_set:(0, "hci")
-given ed_step_fixture2 (99):() then ed_cur_text:("caret 1:2")
+given editor_step_seek_fixture (99):() then calls editor_set:(0, "hci")
+given editor_step_seek_fixture (99):() then editor_cursor_text:("caret 1:2")
 
-ed_type1(int c, int k) {
-  int r = ed_run_of(k);
-  int at = ed_off_of(r, k);
-  ed_type2(c, r, at);
+editor_type_find(int character_code, int offset_index) {
+  int run_index = editor_run_of(offset_index);
+  int at = editor_off_of(run_index, offset_index);
+  editor_type_apply(character_code, run_index, at);
 } return void;
-given ed_step_fixture2 (88, 0):() then calls ed_set:(0, "Xhi")
-given ed_step_fixture2 (88, 1):() then calls ed_set:(0, "hXi")
+given editor_step_seek_fixture (88, 0):() then calls editor_set:(0, "Xhi")
+given editor_step_seek_fixture (88, 1):() then calls editor_set:(0, "hXi")
 
-ed_type2(int c, int r, int at) {
-  string ch = chr(c);
-  string s = (import odt_txts)[r];
-  ed_ins2(r, s, at, ch);
+editor_type_apply(int character_code, int run_index, int at) {
+  string character_text = chr(character_code);
+  string source_text = (import odt_texts)[run_index];
+  editor_insert_apply(run_index, source_text, at, character_text);
 } return void;
-given ed_step_fixture2 (88, 0, 0):() then calls ed_set:(0, "Xhi")
-given ed_step_fixture2 (89, 0, 1):() then calls ed_set:(0, "hYi")
+given editor_step_seek_fixture (88, 0, 0):() then calls editor_set:(0, "Xhi")
+given editor_step_seek_fixture (89, 0, 1):() then calls editor_set:(0, "hYi")

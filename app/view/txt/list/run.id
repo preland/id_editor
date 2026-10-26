@@ -1,34 +1,34 @@
 
-ed_run(int r) {
-  string key = (import odt_stys)[r];
-  string ed_face_v = ed_face(key);
-  ed_run_out(key, r, ed_face_v);
+editor_run(int run_index) {
+  string key = (import odt_styles)[run_index];
+  string editor_face_result = editor_face(key);
+  editor_run_out(key, run_index, editor_face_result);
 } return void;
-given odt_doc_fixture (0):() then calls ed_run_out:("T1", 0, "bold")
-given ed_step_fixture2 (0):() then calls ed_run_out:("T1", 0, "bold")
+given odt_doc_fixture (0):() then calls editor_run_out:("T1", 0, "bold")
+given editor_step_seek_fixture (0):() then calls editor_run_out:("T1", 0, "bold")
 
 // Which face a style asks for, in one word, so a line of this listing is one
 // line wide.
-ed_face(string key) {
-  string s = "regular";
+editor_face(string key) {
+  string source_text = "regular";
   if(odt_bold(key) == 1) {
-    s = "bold";
+    source_text = "bold";
   } else if(odt_italic(key) == 1) {
-    s = "italic";
+    source_text = "italic";
   }
-} return string s;
-given odt_init ("unknown"):("regular") then calls odt_bold:("unknown")
-given odt_init ("unknown"):("regular") then calls odt_italic:("unknown")
+} return string source_text;
+given odt_initial ("unknown"):("regular") then calls odt_bold:("unknown")
+given odt_initial ("unknown"):("regular") then calls odt_italic:("unknown")
 
 // A run's first sixty characters. A paragraph is one run and a run is a
 // paragraph's worth of text, so printing them whole makes the listing
 // unreadable rather than informative.
-ed_clip(string s) {
-  string t = s;
-  if(len(s) > 60) {
-    t = ed_cut(s, 0, 57) + "...";
+editor_clip(string source_text) {
+  string edited_text = source_text;
+  if(len(source_text) > 60) {
+    edited_text = editor_cut(source_text, 0, 57) + "...";
   }
-} return string t;
+} return string edited_text;
 ("abcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijk"):("abcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefg...")
 ("the quick brown fox jumps over the lazy dog runs very fast home town"):("the quick brown fox jumps over the lazy dog runs very fas...")
 ("hello"):("hello")

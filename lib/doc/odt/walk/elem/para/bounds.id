@@ -8,36 +8,36 @@
 // paragraph owning no runs. That is the point: a blank line between two
 // paragraphs is not whitespace to be tidied away, it is a line the author put
 // there, and a renderer that drops it lays the page out wrongly.
-odt_para(int k) {
+odt_para(int offset_index) {
   odt_flush();
   odt_begin();
-  if(k == 3) {
+  if(offset_index == 3) {
     odt_end();
   }
 } return void;
-given odt_parts_fixture (3):() then calls odt_end:[1] then (import odt_txts):(["x"]) then (import odt_plo):([1]) then (import odt_st):([0])
-given odt_init_fixture (1):() then calls odt_end:[0] then (import odt_st):([1]) then (import odt_phi):([0])
+given odt_parts_fixture (3):() then calls odt_end:[1] then (import odt_texts):(["x"]) then (import odt_placed_offsets):([1]) then (import odt_state):([0])
+given odt_initial_fixture (1):() then calls odt_end:[0] then (import odt_state):([1]) then (import odt_phi):([0])
 
 // A paragraph starts owning no runs; its end index is corrected when it
 // closes. Storing both ends rather than only the start means a consumer can
 // ask about paragraph i without knowing whether i + 1 exists.
 odt_begin() {
-  int len_v = len((import odt_txts));
-  push((import odt_plo), len_v);
-  odt_begin2();
+  int length_result = len((import odt_texts));
+  push((import odt_placed_offsets), length_result);
+  odt_begin_placement();
 } return void;
-given odt_init_fixture ():() then len((import odt_plo)):(1)
-given odt_init_fixture ():() then calls odt_begin2:[1] then (import odt_st):([1]) then (import odt_plo):([0])
+given odt_initial_fixture ():() then len((import odt_placed_offsets)):(1)
+given odt_initial_fixture ():() then calls odt_begin_placement:[1] then (import odt_state):([1]) then (import odt_placed_offsets):([0])
 
 // The guard is for an end tag with no start: a document may be malformed in
 // ways the XML scanner cannot see, and a list write at -1 aborts the process.
 odt_end() {
   if(len((import odt_phi)) > 0) {
-    int len_v = len((import odt_phi));
-    int len_v2 = len((import odt_txts));
-    lset((import odt_phi), len_v - 1, len_v2);
+    int length_result = len((import odt_phi));
+    int texts_length_result = len((import odt_texts));
+    lset((import odt_phi), length_result - 1, texts_length_result);
   }
-  lset((import odt_st), 0, 0);
+  lset((import odt_state), 0, 0);
 } return void;
-given odt_init_fixture ():() then (import odt_st):([0])
-given odt_parts_fixture given odt_flush ():() then calls lset:[2] then (import odt_phi):([1]) then (import odt_st):([0])
+given odt_initial_fixture ():() then (import odt_state):([0])
+given odt_parts_fixture given odt_flush ():() then calls lset:[2] then (import odt_phi):([1]) then (import odt_state):([0])

@@ -7,29 +7,29 @@
 // content.xml is mostly the indentation of its own markup, and this is where
 // not copying it pays.
 odt_char() {
-  if((import odt_st)[0] == 1) {
-    string xml_text_v = xml_text();
-    push((import odt_parts), xml_text_v);
+  if((import odt_state)[0] == 1) {
+    string xml_text_result = xml_text();
+    push((import odt_parts), xml_text_result);
   }
 } return void;
-given odt_init_fixture ():() then calls xml_text:[0] then (import odt_parts):([])
+given odt_initial_fixture ():() then calls xml_text:[0] then (import odt_parts):([])
 given odt_parts_fixture ():() then calls xml_text:[1] then (import odt_parts):(["x", ""])
 
 // Text made by an element rather than by bytes -- a run of spaces, a tab. Same
 // guard, and separate from odt_char because the string is already in hand.
-odt_add(string s) {
-  if((import odt_st)[0] == 1) {
-    push((import odt_parts), s);
+odt_add(string source_text) {
+  if((import odt_state)[0] == 1) {
+    push((import odt_parts), source_text);
   }
 } return void;
-given odt_init_fixture ("x"):() then (import odt_parts):([])
+given odt_initial_fixture ("x"):() then (import odt_parts):([])
 given odt_parts_fixture ("y"):() then (import odt_parts):(["x", "y"])
 
 // A start or an empty element. The style stack moves first, because whether a
 // run ends here is the same question as whether the style in force changes.
-odt_open(int k) {
-  odt_stack(k);
-  odt_elem(k);
+odt_open(int offset_index) {
+  odt_stack(offset_index);
+  odt_element(offset_index);
 } return void;
-given odt_init_fixture (1):() then calls odt_stack:(1) then calls odt_elem:(1)
-given odt_init_fixture (2):() then calls odt_stack:(2) then calls odt_elem:(2)
+given odt_initial_fixture (1):() then calls odt_stack:(1) then calls odt_element:(1)
+given odt_initial_fixture (2):() then calls odt_stack:(2) then calls odt_element:(2)

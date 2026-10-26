@@ -1,17 +1,17 @@
 
-ed_bytes(int[] buf, string s, int i) {
-  while(i < len(s)) {
-    int charat_v = character_code_at(s, i);
-    push(buf, charat_v);
-    i = i + 1;
+editor_bytes(int[] buffer, string source_text, int item_position) {
+  while(item_position < len(source_text)) {
+    int character_at_result = character_code_at(source_text, item_position);
+    push(buffer, character_at_result);
+    item_position = item_position + 1;
   }
-  ed_bytes_out(buf);
+  editor_bytes_out(buffer);
 } return void;
-given ed_out_fixture ([], "Hi", 0): ([72, 105])
-given ed_out_fixture ([], "", 0): ([])
+given editor_out_fixture ([], "Hi", 0): ([72, 105])
+given editor_out_fixture ([], "", 0): ([])
 
-ed_fd_set(int fd) {
-  lset((import ed_out), 0, fd);
+editor_fd_set(int fd) {
+  lset((import editor_out), 0, fd);
 } return void;
-given ed_out_fixture (5):() then (import ed_out)[0]:(5)
-given ed_out_fixture (0):() then (import ed_out)[0]:(0)
+given editor_out_fixture (5):() then (import editor_out)[0]:(5)
+given editor_out_fixture (0):() then (import editor_out)[0]:(0)

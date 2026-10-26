@@ -3,20 +3,20 @@
 // ed_grow_row runs here once so every writer downstream sees a correctly
 // sized row buffer instead of tripping the bounds check lset already has on
 // an empty one.
-ed_out_fixture() {
-  ed_out_init();
-  ed_page(10, 20);
-  ed_grow_row();
+editor_out_fixture() {
+  editor_out_initial();
+  editor_page(10, 20);
+  editor_grow_row();
 } return void;
-():() then calls ed_page:(10, 20)
-():() then (import ed_dim)[0]:(10)
+():() then calls editor_page:(10, 20)
+():() then (import editor_dim)[0]:(10)
 
 // The size of the file ed_read_fixture writes, read back through fs_size
 // rather than fs_open -- zip_bytes's own cases already exercise reading the
 // bytes back, so this only has to confirm the write landed -- and then
 // removed, so every case that reaches this leaves nothing in /tmp.
-ed_read_fixture_size() {
-  int ret_i = zip_size_rm((import ed_read_path));
-} return int ret_i;
-given ed_read_fixture ():(3)
-given ed_read_fixture ():(3) then (import ed_out)[0]:(0)
+editor_read_fixture_size() {
+  int integer_result = zip_size_remove((import editor_read_path));
+} return int integer_result;
+given editor_read_fixture ():(3)
+given editor_read_fixture ():(3) then (import editor_out)[0]:(0)

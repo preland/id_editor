@@ -2,25 +2,25 @@
 // after the deleted character is now at the caret, which is what every editor
 // does and what makes holding delete down work.
 
-ed_erase() {
-  int k = (import ed_cur)[0];
-  int r = ed_run_of(k);
-  ed_erase1(k, r);
+editor_erase() {
+  int offset_index = (import editor_cursor)[0];
+  int run_index = editor_run_of(offset_index);
+  editor_erase_find(offset_index, run_index);
 } return void;
-given ed_step_fixture2 ():() then calls ed_set:(0, "h")
-given ed_step_fixture2 ():() then ed_cur_text:("caret 1:1")
+given editor_step_seek_fixture ():() then calls editor_set:(0, "h")
+given editor_step_seek_fixture ():() then editor_cursor_text:("caret 1:1")
 
-ed_erase1(int k, int r) {
-  int at = ed_off_of(r, k);
-  ed_erase2(r, at);
+editor_erase_find(int offset_index, int run_index) {
+  int at = editor_off_of(run_index, offset_index);
+  editor_erase_apply(run_index, at);
 } return void;
-given ed_step_fixture2 (0, 0):() then calls ed_set:(0, "i")
-given ed_step_fixture2 (1, 0):() then calls ed_set:(0, "h")
+given editor_step_seek_fixture (0, 0):() then calls editor_set:(0, "i")
+given editor_step_seek_fixture (1, 0):() then calls editor_set:(0, "h")
 
-ed_erase2(int r, int at) {
-  string s = (import odt_txts)[r];
-  string t = ed_del(s, at);
-  ed_set(r, t);
+editor_erase_apply(int run_index, int at) {
+  string source_text = (import odt_texts)[run_index];
+  string edited_text = editor_delete(source_text, at);
+  editor_set(run_index, edited_text);
 } return void;
-given ed_step_fixture2 (0, 0):() then calls ed_set:(0, "i")
-given ed_step_fixture2 (0, 1):() then calls ed_set:(0, "h")
+given editor_step_seek_fixture (0, 0):() then calls editor_set:(0, "i")
+given editor_step_seek_fixture (0, 1):() then calls editor_set:(0, "h")

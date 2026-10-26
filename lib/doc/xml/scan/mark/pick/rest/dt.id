@@ -3,23 +3,23 @@
 // The '>' that closes it. A DOCTYPE may carry an internal subset in brackets,
 // and that subset may contain '>' of its own, so a bracket opening before the
 // first '>' means the search has to start again after the matching ']'.
-xml_dt_end(int i) {
-  int j = xml_seek(i, ">");
-  int hi = xml_seek(i, "[");
-  if(hi >= 0 && hi < j) {
-    j = xml_dt_sub(hi + 1);
+xml_declaration_end(int item_position) {
+  int end_position = xml_seek(item_position, ">");
+  int hi = xml_seek(item_position, "[");
+  if(hi >= 0 && hi < end_position) {
+    end_position = xml_declaration_sub(hi + 1);
   }
-} return int j;
+} return int end_position;
 given xml_open ("") (0):(-1)
 given xml_open ("<a>hi</a>") (0):(2)
 
 // Past the internal subset: its ']', then the '>' after it. Answers -1 if
 // either is missing, which xml_skip turns into the unterminated report.
-xml_dt_sub(int i) {
-  int j = xml_seek(i, "]");
+xml_declaration_sub(int item_position) {
+  int end_position = xml_seek(item_position, "]");
   int hi = -1;
-  if(j >= 0) {
-    hi = xml_seek(j, ">");
+  if(end_position >= 0) {
+    hi = xml_seek(end_position, ">");
   }
 } return int hi;
 given xml_open ("") (0):(-1)

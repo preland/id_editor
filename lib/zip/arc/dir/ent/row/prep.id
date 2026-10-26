@@ -2,25 +2,25 @@
 // the signature, then the three field lengths that add up to the fixed part
 // plus the name, the extra field and the comment.
 
-zip_ent_prep(int[] xs, int at) {
-  int zip_u32_v = zip_u32(xs, at);
-  zip_sig(zip_u32_v, 33639248);
-  int ret_i = zip_entlen(xs, at);
-} return int ret_i;
+zip_entry_prep(int[] byte_values, int at) {
+  int zip_double_word_first = zip_double_word(byte_values, at);
+  zip_signature(zip_double_word_first, 33639248);
+  int integer_result = zip_entry_length(byte_values, at);
+} return int integer_result;
 ([80, 75, 1, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 2, 0, 3, 0], 0):(52)
 ([80, 75, 1, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 10, 0, 20, 0, 30, 0], 0):(106)
 
-zip_entlen(int[] xs, int at) {
-  int rd_le16_v = rd_le16(xs, at + 28);
-  int rd_le16_v2 = rd_le16(xs, at + 30);
-  int ret_i = zip_entlen2(xs, at, rd_le16_v, rd_le16_v2);
-} return int ret_i;
+zip_entry_length(int[] byte_values, int at) {
+  int read_two_bytes_first = read_two_bytes(byte_values, at + 28);
+  int read_two_bytes_second = read_two_bytes(byte_values, at + 30);
+  int integer_result = zip_entry_length_total(byte_values, at, read_two_bytes_first, read_two_bytes_second);
+} return int integer_result;
 ([0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 2, 0, 3, 0], 0):(52)
 ([0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 10, 0, 20, 0, 30, 0], 0):(106)
 
-zip_entlen2(int[] xs, int at, int ent_name_len, int ent_extra_len) {
-  int rd_le16_v3 = rd_le16(xs, at + 32);
-  int ret_i = 46 + ent_name_len + ent_extra_len + rd_le16_v3;
-} return int ret_i;
+zip_entry_length_total(int[] byte_values, int at, int entry_name_length, int entry_extra_length) {
+  int read_two_bytes_third = read_two_bytes(byte_values, at + 32);
+  int integer_result = 46 + entry_name_length + entry_extra_length + read_two_bytes_third;
+} return int integer_result;
 ([0, 0, 1, 0, 2, 0, 3, 0, 4, 0, 5, 0, 6, 0, 7, 0, 8, 0, 9, 0, 10, 0, 11, 0, 12, 0, 13, 0, 14, 0, 15, 0, 16, 0], 0, 1, 2):(65)
 ([255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255], 0, 100, 200):(65881)

@@ -1,29 +1,29 @@
 // A paragraph ends with a line break and nothing else, which is what makes an
 // empty paragraph a blank line rather than nothing at all.
-lay_runs(int w, int i, int k) {
-  while(k < odt_runs_of(i)) {
-    int odt_run_at_v = odt_run_at(i, k);
-    lay_run(w, odt_run_at_v);
-    k = k + 1;
+lay_runs(int pixel_width, int item_position, int offset_index) {
+  while(offset_index < odt_runs_of(item_position)) {
+    int odt_run_at_result = odt_run_at(item_position, offset_index);
+    lay_run(pixel_width, odt_run_at_result);
+    offset_index = offset_index + 1;
   }
-  lay_runs_out(i);
+  lay_runs_out(item_position);
 } return void;
 given lay_row_fixture (1000, 0, 0):() then calls lay_run:(1000, 0) then calls lay_runs_out:[1]
 given lay_row_fixture (1000, 0, 1):() then calls lay_run:[0] then calls lay_runs_out:[1] then calls lay_runs_out:(0)
 
 // One run, character by character. The text is UTF-8, so a character is one to
 // four bytes and the loop advances by however many it read.
-lay_run(int w, int r) {
-  string s = (import odt_txts)[r];
+lay_run(int pixel_width, int run_index) {
+  string source_text = (import odt_texts)[run_index];
   int at = 0;
-  lay_chars(w, r, s, at);
+  lay_chars(pixel_width, run_index, source_text, at);
 } return void;
 given lay_row_fixture (1000, 0):() then calls lay_chars:(1000, 0, "hi", 0)
 given lay_row_fixture (2000, 0):() then calls lay_chars:(2000, 0, "hi", 0)
 
-lay_chars(int w, int r, string s, int at) {
-  while(at < len(s)) {
-    at = lay_char(w, r, s, at);
+lay_chars(int pixel_width, int run_index, string source_text, int at) {
+  while(at < len(source_text)) {
+    at = lay_char(pixel_width, run_index, source_text, at);
   }
 } return void;
 given lay_row_fixture (1000, 0, "hi", 0):() then calls lay_char:[2] then calls lay_char:(1000, 0, "hi", 0) then calls lay_char:(1000, 0, "hi", 1)

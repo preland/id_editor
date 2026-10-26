@@ -1,19 +1,19 @@
 // The loop xml_val drives: j starts at i and runs while t still has digits.
-xml_val_run(string t, int i, int b, int[] row) {
-  int j = i;
-  while(character_code_at(t, j) >= 0) {
-    xml_val_step(t, j, b, row);
-    j = j + 1;
+xml_value_run(string edited_text, int item_position, int digit_base, int[] row) {
+  int end_position = item_position;
+  while(character_code_at(edited_text, end_position) >= 0) {
+    xml_value_step(edited_text, end_position, digit_base, row);
+    end_position = end_position + 1;
   }
-} return int j;
+} return int end_position;
 ("", 0, 10, [0, 1]):(0)
 ("a", 0, 10, [0, 1]):(1)
 
 // One digit of the loop above: read, valued in base b, folded into row.
-xml_val_step(string t, int j, int b, int[] row) {
-  int charat_v = character_code_at(t, j);
-  int xml_dv_v = xml_dv(charat_v, b);
-  xml_digit(row, xml_dv_v, b);
+xml_value_step(string edited_text, int end_position, int digit_base, int[] row) {
+  int character_at_result = character_code_at(edited_text, end_position);
+  int xml_digit_value_result = xml_digit_value(character_at_result, digit_base);
+  xml_digit(row, xml_digit_value_result, digit_base);
 } return void;
 ("7", 0, 10, [3, 1]):("7", 0, 10, [37, 1])
 ("g", 0, 16, [2, 1]):("g", 0, 16, [2, 0])

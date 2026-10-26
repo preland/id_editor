@@ -2,30 +2,30 @@
 
 // This element's own text:style-name, or the one it inherits.
 odt_style_now() {
-  string t = xml_attr("text:style-name");
-  if(t == "") {
-    t = odt_top();
+  string edited_text = xml_attribute("text:style-name");
+  if(edited_text == "") {
+    edited_text = odt_top();
   }
-} return string t;
-given odt_init_fixture ():("")
-given odt_init_fixture ():("") then calls odt_top:[1]
+} return string edited_text;
+given odt_initial_fixture ():("")
+given odt_initial_fixture ():("") then calls odt_top:[1]
 
 // The innermost style name, or "" outside every element that named one.
 odt_top() {
-  string t = "";
-  if(len((import odt_stk)) > 0) {
-    t = (import odt_stk)[len((import odt_stk)) - 1];
+  string edited_text = "";
+  if(len((import odt_style_stack)) > 0) {
+    edited_text = (import odt_style_stack)[len((import odt_style_stack)) - 1];
   }
-} return string t;
-given odt_init ():("")
-given odt_init_fixture ():("")
+} return string edited_text;
+given odt_initial ():("")
+given odt_initial_fixture ():("")
 
 // The guard is for an end tag with no matching start, which the XML scanner
 // does not check: popping an empty list aborts the process.
 odt_pop() {
-  if(len((import odt_stk)) > 0) {
-    pop((import odt_stk));
+  if(len((import odt_style_stack)) > 0) {
+    pop((import odt_style_stack));
   }
 } return void;
-given odt_init ():() then odt_top:("")
-given odt_init_fixture ():() then odt_top:("")
+given odt_initial ():() then odt_top:("")
+given odt_initial_fixture ():() then odt_top:("")

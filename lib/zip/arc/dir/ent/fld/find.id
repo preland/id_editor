@@ -6,23 +6,23 @@
 //
 // xs is the archive the caller means. Only one archive is open at a time, so
 // nothing reads it; taking it keeps the call site honest about which one.
-zip_find(int[] xs, string name) {
-  int[] buf = [0, -1];
-  while (buf[0] < len((import zip_names)) && buf[1] < 0) {
-    zip_hit(buf, name);
+zip_find(int[] byte_values, string name) {
+  int[] buffer = [0, -1];
+  while (buffer[0] < len((import zip_names)) && buffer[1] < 0) {
+    zip_hit(buffer, name);
   }
-  int ret_i = buf[1];
-} return int ret_i;
-given zip_init ([], "test"):(-1)
-given zip_init ([], ""):(-1)
+  int integer_result = buffer[1];
+} return int integer_result;
+given zip_initial ([], "test"):(-1)
+given zip_initial ([], ""):(-1)
 
 // buf is [where to look, what was found], the same pair zip_eocd uses, and
 // for the same reason: the loop condition has to stop on a hit.
-zip_hit(int[] buf, string name) {
-  if ((import zip_names)[buf[0]] == name) {
-    lset(buf, 1, buf[0]);
+zip_hit(int[] buffer, string name) {
+  if ((import zip_names)[buffer[0]] == name) {
+    lset(buffer, 1, buffer[0]);
   }
-  lset(buf, 0, buf[0] + 1);
+  lset(buffer, 0, buffer[0] + 1);
 } return void;
 given zip_hit_fixture ([0, -1], "alpha"):([1, 0])
 given zip_hit_fixture ([0, -1], "beta"):([1, -1])
@@ -30,8 +30,8 @@ given zip_hit_fixture ([0, -1], "beta"):([1, -1])
 // One name in the directory, so zip_hit has something at index 0 to compare
 // against.
 zip_hit_fixture() {
-  zip_init();
+  zip_initial();
   push((import zip_names), "alpha");
 } return void;
-given zip_hit_fixture ():() then calls zip_init:[1] then (import zip_names):(["alpha"])
-given zip_init2_dirty ():() then calls zip_init2:[1] then (import zip_csz):([])
+given zip_hit_fixture ():() then calls zip_initial:[1] then (import zip_names):(["alpha"])
+given zip_initial_sizes_dirty ():() then calls zip_initial_sizes:[1] then (import zip_compressed_size):([])

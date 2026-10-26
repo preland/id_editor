@@ -1,10 +1,10 @@
 // Insert and delete characters in a string.
 // Pure functions: no state, all arguments and return values explicit.
 
-ed_ins(string s, int at, string ch) {
-  int n = len(s) - at;
-  string ret_s = str_sub(s, 0, at) + ch + str_sub(s, at, n);
-} return string ret_s;
+editor_ins(string source_text, int at, string character_text) {
+  int item_count = len(source_text) - at;
+  string text_result = str_sub(source_text, 0, at) + character_text + str_sub(source_text, at, item_count);
+} return string text_result;
 ("ab", 0, "X"):("Xab")
 ("ab", 2, "X"):("abX")
 ("ab", 1, "X"):("aXb")
@@ -13,13 +13,13 @@ ed_ins(string s, int at, string ch) {
 // Deleting at the end of the string is not an error, it is what happens every
 // time someone presses delete with the cursor at the end of a line. Without
 // the guard the slice length goes negative and the program aborts.
-ed_del(string s, int at) {
-  int n = len(s) - at - 1;
-  string ret_s = s;
-  if(n >= 0) {
-    ret_s = str_sub(s, 0, at) + str_sub(s, at + 1, n);
+editor_delete(string source_text, int at) {
+  int item_count = len(source_text) - at - 1;
+  string text_result = source_text;
+  if(item_count >= 0) {
+    text_result = str_sub(source_text, 0, at) + str_sub(source_text, at + 1, item_count);
   }
-} return string ret_s;
+} return string text_result;
 ("abc", 0):("bc")
 ("abc", 2):("ab")
 ("abc", 1):("ac")

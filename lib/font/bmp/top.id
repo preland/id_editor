@@ -1,9 +1,9 @@
 // Glyph 79 -- the letter l, a plain rectangle whose coverage at 12 pixels is
 // whole-number arithmetic -- rendered, for the cases above to read. 28 and 6 are
 // its top row, 224 and 52 every row below it.
-ras_fixture() {
-  tt_fixture();
-  int ok = ras_scale(79, 12);
+raster_fixture() {
+  face_fixture();
+  int ok = raster_scale(79, 12);
 } return void;
-():() then calls ras_scale:(79, 12)
-():() then calls tt_fixture:[1] then ras_cov(0, 0):(28)
+():() then calls raster_scale:(79, 12)
+():() then calls face_fixture:[1] then raster_coverage(0, 0):(28)

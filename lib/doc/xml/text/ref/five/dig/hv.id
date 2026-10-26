@@ -2,12 +2,12 @@
 // Written as its own function only because xml_hv's `if` and `else` and the
 // local they assign to are already three actions.
 
-xml_hv2(int c) {
-  int v = -1;
-  if(c >= 97 && c <= 102) {
-    v = c - 87;
+xml_hex_letter(int character_code) {
+  int input_value = -1;
+  if(character_code >= 97 && character_code <= 102) {
+    input_value = character_code - 87;
   }
-} return int v;
+} return int input_value;
 (97):(10)
 (102):(15)
 (50):(-1)

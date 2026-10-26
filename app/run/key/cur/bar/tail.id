@@ -1,30 +1,30 @@
 // Drawing the bar, and finding where it goes when it is past the last glyph.
 
-ed_bar4(int x, int lo, int hi) {
-  while(lo < hi) {
-    ed_px(x, lo, 255);
-    lo = lo + 1;
+editor_bar_column(int horizontal, int low, int hi) {
+  while(low < hi) {
+    editor_pixel(horizontal, low, 255);
+    low = low + 1;
   }
 } return void;
-given setup_page(10, 20) (3, 1, 3):() then calls ed_px:(3, 1, 255) then calls ed_px:(3, 2, 255)
-given setup_page(10, 20) (2, 1, 6):() then calls ed_px:[5] then calls ed_px:(2, 5, 255)
-given setup_page(10, 20) (0, 5, 5):() then calls ed_px:[0]
+given setup_page(10, 20) (3, 1, 3):() then calls editor_pixel:(3, 1, 255) then calls editor_pixel:(3, 2, 255)
+given setup_page(10, 20) (2, 1, 6):() then calls editor_pixel:[5] then calls editor_pixel:(2, 5, 255)
+given setup_page(10, 20) (0, 5, 5):() then calls editor_pixel:[0]
 
 // The caret at the end of the document: the last glyph's pen position plus
 // that glyph's own advance. The advance is recomputed rather than stored
 // because this is the only place in the program that wants it after the fact.
-ed_tail(int n) {
-  int g = (import lay_g)[n - 1];
-  int px = (import lay_px)[n - 1];
-  ed_tail2(g, px, n);
+editor_tail(int item_count) {
+  int glyph_index = (import lay_glyphs)[item_count - 1];
+  int pixel_size = (import lay_pixel)[item_count - 1];
+  editor_tail_end(glyph_index, pixel_size, item_count);
 } return void;
-given ed_tail_fixture (1):() then calls ed_tail2:(0, 4, 1)
-given ed_tail_fixture (2):() then calls ed_tail2:(5, 6, 2)
+given editor_tail_fixture (1):() then calls editor_tail_end:(0, 4, 1)
+given editor_tail_fixture (2):() then calls editor_tail_end:(5, 6, 2)
 
-ed_tail2(int g, int px, int n) {
-  int lay_adv_v = lay_adv(g, px);
-  int x = ((import lay_x)[n - 1] + lay_adv_v) / 64;
-  ed_bar3(x, (import lay_y)[n - 1], px);
+editor_tail_end(int glyph_index, int pixel_size, int item_count) {
+  int lay_advance_result = lay_advance(glyph_index, pixel_size);
+  int horizontal = ((import lay_x)[item_count - 1] + lay_advance_result) / 64;
+  editor_bar_bounds(horizontal, (import lay_y)[item_count - 1], pixel_size);
 } return void;
-given ed_tail_fixture (0, 4, 1):() then calls lay_adv:(0, 4) then calls ed_bar3:[1]
-given ed_tail_fixture (5, 6, 2):() then calls lay_adv:(5, 6) then calls ed_bar3:[1]
+given editor_tail_fixture (0, 4, 1):() then calls lay_advance:(0, 4) then calls editor_bar_bounds:[1]
+given editor_tail_fixture (5, 6, 2):() then calls lay_advance:(5, 6) then calls editor_bar_bounds:[1]

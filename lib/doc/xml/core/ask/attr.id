@@ -3,11 +3,11 @@
 // The value of an attribute by name, or "" when the element does not have it.
 // An absent attribute and an empty one are not distinguished, because no ODT
 // attribute this reads means anything by being present and empty.
-xml_attr(string name) {
-  int i = xml_find(name);
+xml_attribute(string name) {
+  int item_position = xml_find(name);
   string out = "";
-  if(i >= 0) {
-    out = (import xml_ats)[i];
+  if(item_position >= 0) {
+    out = (import xml_attribute_names)[item_position];
   }
 } return string out;
 given xml_open ("") ("foo"):("")
@@ -20,11 +20,11 @@ given xml_open ("<a>hi</a>") ("bar"):("")
 // The bound is i + 1 rather than i because a fault can leave a name in the
 // list with no value behind it, and a list read past its end aborts.
 xml_find(string name) {
-  int i = 0;
+  int item_position = 0;
   int at = -1;
-  while(i + 1 < len((import xml_ats))) {
-    at = xml_pick2((import xml_ats)[i], i + 1, name, at);
-    i = i + 2;
+  while(item_position + 1 < len((import xml_attribute_names))) {
+    at = xml_pick_match((import xml_attribute_names)[item_position], item_position + 1, name, at);
+    item_position = item_position + 2;
   }
 } return int at;
 given xml_open ("") ("notfound"):(-1)

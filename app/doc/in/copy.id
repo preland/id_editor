@@ -1,21 +1,21 @@
 
-ed_poke(int[] xs, word a, int i) {
-  while(i < len(xs)) {
-    poke8(a + i, xs[i]);
-    i = i + 1;
+editor_poke(int[] byte_values, word address_word, int item_position) {
+  while(item_position < len(byte_values)) {
+    poke8(address_word + item_position, byte_values[item_position]);
+    item_position = item_position + 1;
   }
 } return void;
-given xml_buf_fixture ([200], (import xml_buf), 0):() then xml_buf_first:("xml_buf_first 200")
-given xml_buf_fixture ([], (import xml_buf), 0):() then xml_buf_first:("xml_buf_first 65")
+given xml_buffer_fixture ([200], (import xml_buffer), 0):() then xml_buffer_first:("xml_buf_first 200")
+given xml_buffer_fixture ([], (import xml_buffer), 0):() then xml_buffer_first:("xml_buf_first 65")
 
 // What a run should be drawn in: its style's point size, or twelve when the
 // style says nothing. A document that names no size is not a document with a
 // zero-point one.
-ed_pt(string key) {
-  int n = odt_size(key);
-  if(n <= 0) {
-    n = 12;
+editor_point(string key) {
+  int item_count = odt_size(key);
+  if(item_count <= 0) {
+    item_count = 12;
   }
-} return int n;
-given odt_init ("unknown"): (12)
-given odt_init ("notfound"): (12)
+} return int item_count;
+given odt_initial ("unknown"): (12)
+given odt_initial ("notfound"): (12)

@@ -2,27 +2,27 @@
 // anything else -- it has an advance and no ink, and the rasteriser will find
 // no contours in it -- because dropping it here would lose the place a line
 // may break.
-lay_emit(int g, int r, int c) {
-  lay_row(g, r);
-  lay_emit_out(g, r);
+lay_emit(int glyph_index, int run_index, int character_code) {
+  lay_row(glyph_index, run_index);
+  lay_emit_out(glyph_index, run_index);
 } return void;
-given lay_row_fixture (36, 0, 104):() then (import lay_g):([36]) then (import lay_pen):([525, 0])
-given lay_row_fixture (3, 0, 104):() then (import lay_g):([3]) then (import lay_pen):([244, 0])
+given lay_row_fixture (36, 0, 104):() then (import lay_glyphs):([36]) then (import lay_pen):([525, 0])
+given lay_row_fixture (3, 0, 104):() then (import lay_glyphs):([3]) then (import lay_pen):([244, 0])
 
 // The advance ed_place needs found, and the pen moved past it. Split out of
 // lay_emit so that function's own actions stay under the limit.
-lay_emit_out(int g, int r) {
-  int lay_pt_v = lay_pt(r);
-  int lay_adv_v = lay_adv(g, lay_pt_v);
-  lset((import lay_pen), 0, (import lay_pen)[0] + lay_adv_v);
+lay_emit_out(int glyph_index, int run_index) {
+  int lay_point_result = lay_point(run_index);
+  int lay_advance_result = lay_advance(glyph_index, lay_point_result);
+  lset((import lay_pen), 0, (import lay_pen)[0] + lay_advance_result);
 } return void;
-given lay_row_fixture (36, 0):() then (import lay_pen):([525, 0]) then (import lay_g):([])
-given lay_row_fixture (3, 0):() then (import lay_pen):([244, 0]) then (import lay_g):([])
+given lay_row_fixture (36, 0):() then (import lay_pen):([525, 0]) then (import lay_glyphs):([])
+given lay_row_fixture (3, 0):() then (import lay_pen):([244, 0]) then (import lay_glyphs):([])
 
-lay_row(int g, int r) {
-  push((import lay_g), g);
+lay_row(int glyph_index, int run_index) {
+  push((import lay_glyphs), glyph_index);
   push((import lay_x), (import lay_pen)[0]);
-  lay_row2(g, r);
+  lay_row_push_vertical(glyph_index, run_index);
 } return void;
-given lay_row_fixture (36, 0):() then (import lay_g):([36]) then (import lay_x):([0]) then (import lay_px):([12]) then (import lay_st):([1])
-given lay_row_fixture (3, 0):() then (import lay_g):([3]) then (import lay_x):([0]) then (import lay_px):([12]) then (import lay_st):([1])
+given lay_row_fixture (36, 0):() then (import lay_glyphs):([36]) then (import lay_x):([0]) then (import lay_pixel):([12]) then (import lay_state):([1])
+given lay_row_fixture (3, 0):() then (import lay_glyphs):([3]) then (import lay_x):([0]) then (import lay_pixel):([12]) then (import lay_state):([1])

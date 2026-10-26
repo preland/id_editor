@@ -5,33 +5,33 @@
 // only view that says what the *model* holds, and a wrong font size is far
 // easier to see here than in an anti-aliased glyph.
 
-ed_show() {
-  int i = 0;
-  while(i < len((import odt_plo))) {
-    ed_para(i);
-    i = i + 1;
+editor_show() {
+  int item_position = 0;
+  while(item_position < len((import odt_placed_offsets))) {
+    editor_para(item_position);
+    item_position = item_position + 1;
   }
 } return void;
 given odt_doc_fixture ():() then prints:("[0] 1 run(s)\n    bold 12pt DejaVu Sans: hi\n")
 given odt_parse("<office:document-content><office:automatic-styles><style:style style:name=\"T1\" style:family=\"text\"><style:text-properties style:font-name=\"DejaVu Sans\" fo:font-size=\"12pt\" fo:font-weight=\"bold\"/></style:style></office:automatic-styles><office:body><office:text><text:p text:style-name=\"P1\"><text:span text:style-name=\"T1\">hi</text:span><text:span text:style-name=\"T1\">yo</text:span></text:p></office:text></office:body></office:document-content>") ():() then prints:("[0] 2 run(s)\n    bold 12pt DejaVu Sans: hi\n    bold 12pt DejaVu Sans: yo\n")
-given ed_step_fixture ():() then calls ed_para:[0]
-given ed_step_fixture ():() then prints:("")
+given editor_step_fixture ():() then calls editor_para:[0]
+given editor_step_fixture ():() then prints:("")
 
-ed_para(int i) {
-  int odt_runs_of_v = odt_runs_of(i);
-  print("[" + i + "] " + odt_runs_of_v + " run(s)");
-  ed_runs(i, 0);
+editor_para(int item_position) {
+  int odt_runs_of_result = odt_runs_of(item_position);
+  print("[" + item_position + "] " + odt_runs_of_result + " run(s)");
+  editor_runs(item_position, 0);
 } return void;
 given odt_doc_fixture (0):() then prints:("[0] 1 run(s)\n    bold 12pt DejaVu Sans: hi\n")
-given ed_step_fixture2 (0):() then calls ed_runs:(0, 0)
+given editor_step_seek_fixture (0):() then calls editor_runs:(0, 0)
 
-ed_runs(int i, int k) {
-  while(k < odt_runs_of(i)) {
-    int odt_run_at_v = odt_run_at(i, k);
-    ed_run(odt_run_at_v);
-    k = k + 1;
+editor_runs(int item_position, int offset_index) {
+  while(offset_index < odt_runs_of(item_position)) {
+    int odt_run_at_result = odt_run_at(item_position, offset_index);
+    editor_run(odt_run_at_result);
+    offset_index = offset_index + 1;
   }
 } return void;
-given odt_doc_fixture (0, 0):() then calls ed_run:[1] then calls ed_run:(0)
-given odt_parse("<office:document-content><office:automatic-styles><style:style style:name=\"T1\" style:family=\"text\"><style:text-properties style:font-name=\"DejaVu Sans\" fo:font-size=\"12pt\" fo:font-weight=\"bold\"/></style:style></office:automatic-styles><office:body><office:text><text:p text:style-name=\"P1\"><text:span text:style-name=\"T1\">hi</text:span><text:span text:style-name=\"T1\">yo</text:span></text:p></office:text></office:body></office:document-content>") (0, 1):() then calls ed_run:(1)
-given odt_doc_fixture (0, 1):() then calls ed_run:[0]
+given odt_doc_fixture (0, 0):() then calls editor_run:[1] then calls editor_run:(0)
+given odt_parse("<office:document-content><office:automatic-styles><style:style style:name=\"T1\" style:family=\"text\"><style:text-properties style:font-name=\"DejaVu Sans\" fo:font-size=\"12pt\" fo:font-weight=\"bold\"/></style:style></office:automatic-styles><office:body><office:text><text:p text:style-name=\"P1\"><text:span text:style-name=\"T1\">hi</text:span><text:span text:style-name=\"T1\">yo</text:span></text:p></office:text></office:body></office:document-content>") (0, 1):() then calls editor_run:(1)
+given odt_doc_fixture (0, 1):() then calls editor_run:[0]

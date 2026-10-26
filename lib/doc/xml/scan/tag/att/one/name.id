@@ -1,19 +1,19 @@
 // The name half of xml_attr1: the token, sliced and pushed, before the value
 // is even looked at.
-xml_attr_name(int i) {
-  int j = xml_ntok(i);
-  string xml_cut_v = xml_cut(i, j - i);
-  push((import xml_ats), xml_cut_v);
-} return int j;
+xml_attribute_name(int item_position) {
+  int end_position = xml_name_token(item_position);
+  string xml_cut_result = xml_cut(item_position, end_position - item_position);
+  push((import xml_attribute_names), xml_cut_result);
+} return int end_position;
 given xml_open ("name=\"value\" />") (0):(4)
-given xml_open ("name=\"value\" />") (1):(4) then len((import xml_ats)):(1)
+given xml_open ("name=\"value\" />") (1):(4) then len((import xml_attribute_names)):(1)
 given xml_open ("name=\"value\" />") (4):(4)
 
 // The value half: past the whitespace the name left behind, then whatever
 // xml_aval makes of what follows.
-xml_attr2(int j, int i) {
-  int xml_ws_v = xml_ws(j);
-  int ret_i = xml_aval(xml_ws_v, i);
-} return int ret_i;
+xml_attribute_after_name(int end_position, int item_position) {
+  int xml_whitespace_result = xml_whitespace(end_position);
+  int integer_result = xml_attribute_value(xml_whitespace_result, item_position);
+} return int integer_result;
 given xml_open ("name=\"value\" />") (4, 0):(13)
 given xml_open ("name=\"value\" />") (5, 0):(15)

@@ -3,39 +3,39 @@
 // ed_bar's own boundary, one placed glyph on a real page for ed_bar2's true
 // branch, and a real font besides for ed_tail/ed_tail2, which ask it for an
 // advance.
-ed_bar_fixture() {
-  ed_cur_init();
-  lay_init();
+editor_bar_fixture() {
+  editor_cursor_initial();
+  lay_initial();
 } return void;
-():() then calls ed_cur_init:[1] then (import ed_cur)[0]:(0)
-():() then calls lay_init:[1] then len((import lay_g)):(0)
+():() then calls editor_cursor_initial:[1] then (import editor_cursor)[0]:(0)
+():() then calls lay_initial:[1] then len((import lay_glyphs)):(0)
 
-ed_bar_row_fixture() {
-  lay_init();
-  ed_page(10, 20);
+editor_bar_row_fixture() {
+  lay_initial();
+  editor_page(10, 20);
   push((import lay_x), 128);
 } chain () {
   push((import lay_y), 5);
-  push((import lay_px), 4);
+  push((import lay_pixel), 4);
 } return void;
 ():() then (import lay_x):([128])
 ():() then (import lay_y):([5])
 
-ed_tail_fixture() {
-  lay_init();
-  tt_fixture();
-  ed_page(10, 20);
+editor_tail_fixture() {
+  lay_initial();
+  face_fixture();
+  editor_page(10, 20);
 } chain () {
-  push((import lay_g), 0);
-  push((import lay_g), 5);
+  push((import lay_glyphs), 0);
+  push((import lay_glyphs), 5);
   push((import lay_x), 0);
 } chain () {
   push((import lay_x), 10);
   push((import lay_y), 5);
   push((import lay_y), 7);
 } chain () {
-  push((import lay_px), 4);
-  push((import lay_px), 6);
+  push((import lay_pixel), 4);
+  push((import lay_pixel), 6);
 } return void;
-():() then (import lay_g):([0, 5])
-():() then tt_upem:(2048)
+():() then (import lay_glyphs):([0, 5])
+():() then face_unit_scale:(2048)

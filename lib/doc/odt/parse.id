@@ -19,39 +19,39 @@
 // blank line in a document is content.
 
 // Parse a content.xml. Everything from a previous call is discarded.
-odt_parse(string s) {
-  odt_init();
-  xml_open(s);
+odt_parse(string source_text) {
+  odt_initial();
+  xml_open(source_text);
   odt_walk();
 } return void;
-(""):() then calls odt_init:() then calls xml_open:("") then calls odt_walk:()
-("<root>x</root>"):() then calls odt_init:() then calls xml_open:("<root>x</root>") then calls odt_walk:()
+(""):() then calls odt_initial:() then calls xml_open:("") then calls odt_walk:()
+("<root>x</root>"):() then calls odt_initial:() then calls xml_open:("<root>x</root>") then calls odt_walk:()
 
 // One pass over the document. There is no second pass and no tree: every
 // question this model answers is answered by the time the input ends.
 odt_walk() {
-  int k = xml_next();
-  while(k != 0) {
-    odt_ev(k);
-    k = xml_next();
+  int offset_index = xml_next();
+  while(offset_index != 0) {
+    odt_event(offset_index);
+    offset_index = xml_next();
   }
 } return void;
-given odt_init given xml_open ("<text:p>hi</text:p>") ():() then (import odt_txts):(["hi"])
-given odt_init given xml_open ("<text:p>a</text:p><text:p>b</text:p>") ():() then (import odt_plo):([0, 1]) then (import odt_txts):(["a", "b"])
-given odt_init_fixture ():() then calls odt_ev:[0]
-given odt_init_fixture ():() then calls xml_next:[1]
+given odt_initial given xml_open ("<text:p>hi</text:p>") ():() then (import odt_texts):(["hi"])
+given odt_initial given xml_open ("<text:p>a</text:p><text:p>b</text:p>") ():() then (import odt_placed_offsets):([0, 1]) then (import odt_texts):(["a", "b"])
+given odt_initial_fixture ():() then calls odt_event:[0]
+given odt_initial_fixture ():() then calls xml_next:[1]
 
 // One event. Kind 5 is a fault, which needs nothing done here: the parser has
 // already recorded it and driven the input to its end, so the loop stops on
 // its own and (import xml_strs)[1] reports it.
-odt_ev(int k) {
-  if(k == 1 || k == 3) {
-    odt_open(k);
-  } else if(k == 2) {
+odt_event(int offset_index) {
+  if(offset_index == 1 || offset_index == 3) {
+    odt_open(offset_index);
+  } else if(offset_index == 2) {
     odt_shut();
-  } else if(k == 4) {
+  } else if(offset_index == 4) {
     odt_char();
   }
 } return void;
-given odt_init_fixture (1):() then calls odt_open:(1)
-given odt_init_fixture (2):() then calls odt_shut:()
+given odt_initial_fixture (1):() then calls odt_open:(1)
+given odt_initial_fixture (2):() then calls odt_shut:()

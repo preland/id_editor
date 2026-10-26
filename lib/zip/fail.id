@@ -10,10 +10,10 @@
 // and showed an empty document would be worse than one that stopped. The pop
 // of an empty list is what does the aborting: it is `id`'s trap, so this
 // exits 1 with a line on stderr as well as the line above on stdout.
-zip_fail(string s) {
-  int[] xs = [];
-  print("id: " + s);
-  pop(xs);
+zip_fail(string source_text) {
+  int[] byte_values = [];
+  print("id: " + source_text);
+  pop(byte_values);
 } return void;
 ("zip: bad record signature"):() then traps:("id: pop from empty list")
 ("zip: no end-of-central-directory record"):() then traps:("id: pop from empty list")
@@ -22,9 +22,9 @@ zip_fail(string s) {
 // app's ed_read_fixture_size and ed_doc_zip_size each do to the file their
 // fixture wrote, so that a case that reaches one leaves nothing in /tmp. Filed
 // here because lib/zip is the lowest library all three can reach.
-zip_size_rm(string zsr_path) {
-  int ret_i = fs_size(zsr_path);
-  int zsr_c = fs_remove(zsr_path);
-} return int ret_i;
-given zip_io_fixture ((import zip_io_path)):(22)
-given zip_io_fixture ((import zip_io_path)):(22) then (import zip_h):(0)
+zip_size_remove(string size_remove_path) {
+  int integer_result = fs_size(size_remove_path);
+  int size_remove_status = fs_remove(size_remove_path);
+} return int integer_result;
+given zip_input_output_fixture ((import zip_input_output_path)):(22)
+given zip_input_output_fixture ((import zip_input_output_path)):(22) then (import zip_handle):(0)

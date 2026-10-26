@@ -18,26 +18,26 @@
 // lay_g: Layout state read back whole, for cases elsewhere in this tree that need
 // to see what lay_init and its callers left in the exported tables rather
 // than just their return value.
-lay_init() {
-  export int[] lay_g = [];
+lay_initial() {
+  export int[] lay_glyphs = [];
   export int[] lay_x = [];
-  lay_init2();
-} return void export lay_g;
-():() then (import lay_g):([])
-():() then len((import lay_g)):(0)
+  lay_initial_rows();
+} return void export lay_glyphs;
+():() then (import lay_glyphs):([])
+():() then len((import lay_glyphs)):(0)
 
 // lay_px: The rest of the layout tables, read back whole -- split from state.id so
 // that file stays under the limit.
-lay_init2() {
+lay_initial_rows() {
   export int[] lay_y = [];
-  export int[] lay_px = [];
-  lay_init3();
+  export int[] lay_pixel = [];
+  lay_initial_pen();
 } return void export lay_y;
 ():() then (import lay_y):([])
 ():() then len((import lay_y)):(0)
 
-lay_init3() {
-  export int[] lay_st = [];
+lay_initial_pen() {
+  export int[] lay_state = [];
   export int[] lay_pen = [0, 0];
 } return void export lay_pen;
 ():() then len((import lay_pen)):(2)

@@ -1,23 +1,23 @@
 // The three columns zip_row2 fills, one field each so that each stays its
 // own action.
 
-zip_row_csz(int[] xs, int at) {
-  int zip_u32_v = zip_u32(xs, at + 20);
-  push((import zip_csz), zip_u32_v);
+zip_row_compressed_size(int[] byte_values, int at) {
+  int zip_double_word_first = zip_double_word(byte_values, at + 20);
+  push((import zip_compressed_size), zip_double_word_first);
 } return void;
-given zip_init2 ([0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 2, 0], 0):() then (import zip_csz)[0]:(131073)
-given zip_init2 ([1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 255, 255, 255, 255], 0):() then (import zip_csz)[0]:(-1)
+given zip_initial_sizes ([0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 2, 0], 0):() then (import zip_compressed_size)[0]:(131073)
+given zip_initial_sizes ([1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 255, 255, 255, 255], 0):() then (import zip_compressed_size)[0]:(-1)
 
-zip_row_usz(int[] xs, int at) {
-  int zip_u32_v2 = zip_u32(xs, at + 24);
-  push((import zip_usz), zip_u32_v2);
+zip_row_uncompressed_size(int[] byte_values, int at) {
+  int zip_double_word_second = zip_double_word(byte_values, at + 24);
+  push((import zip_uncompressed_size), zip_double_word_second);
 } return void;
-given zip_init2 ([0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 2, 0], 0):() then (import zip_usz)[0]:(131073)
-given zip_init2 ([0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 255, 255, 255, 255], 0):() then (import zip_usz)[0]:(-1)
+given zip_initial_sizes ([0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 2, 0], 0):() then (import zip_uncompressed_size)[0]:(131073)
+given zip_initial_sizes ([0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 255, 255, 255, 255], 0):() then (import zip_uncompressed_size)[0]:(-1)
 
-zip_row_off(int[] xs, int at) {
-  int zip_u32_v3 = zip_u32(xs, at + 42);
-  push((import zip_off), zip_u32_v3);
+zip_row_off(int[] byte_values, int at) {
+  int zip_double_word_third = zip_double_word(byte_values, at + 42);
+  push((import zip_off), zip_double_word_third);
 } return void;
-given zip_init2 ([0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 2, 0], 0):() then (import zip_off)[0]:(131073)
-given zip_init2 ([0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 255, 255, 255, 255], 0):() then (import zip_off)[0]:(-1)
+given zip_initial_sizes ([0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 2, 0], 0):() then (import zip_off)[0]:(131073)
+given zip_initial_sizes ([0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 255, 255, 255, 255], 0):() then (import zip_off)[0]:(-1)

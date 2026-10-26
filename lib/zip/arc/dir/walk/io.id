@@ -5,25 +5,25 @@
 // live handle to call with. Each run's file is unique (fs_mktemp); zip_io_size
 // below removes it once read, so a case that reads back through zip_io_size
 // leaves nothing behind.
-zip_io_fixture() {
-  export string zip_io_path = fs_mktemp("zip_io_case_", 0);
-  int h = fs_open(zip_io_path, "w");
-  fs_write(h, [80, 75, 5, 6, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], 22);
+zip_input_output_fixture() {
+  export string zip_input_output_path = fs_mktemp("zip_io_case_", 0);
+  int file_handle = fs_open(zip_input_output_path, "w");
+  fs_write(file_handle, [80, 75, 5, 6, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], 22);
 } chain () {
-  int c = fs_close(h);
-  export int zip_h = fs_open(zip_io_path, "r");
-  fs_drop_exit(zip_io_path);
-} return void export zip_h;
-():() then zip_io_size:("zip_io_size 22")
-():() then (import zip_h):(0) then zip_io_size:("zip_io_size 22")
+  int character_code = fs_close(file_handle);
+  export int zip_handle = fs_open(zip_input_output_path, "r");
+  fs_drop_exit(zip_input_output_path);
+} return void export zip_handle;
+():() then zip_input_output_size:("zip_io_size 22")
+():() then (import zip_handle):(0) then zip_input_output_size:("zip_io_size 22")
 
 // The file's size, read once and then removed -- every case that reaches
 // this leaves nothing in /tmp behind it.
-zip_io_size() {
-  string ret_i_t = "zip_io_size " + (zip_size_rm((import zip_io_path)));
-} return string ret_i_t;
-given zip_io_fixture ():("zip_io_size 22")
-given zip_io_fixture ():("zip_io_size 22") then (import zip_h):(0)
+zip_input_output_size() {
+  string size_label = "zip_io_size " + (zip_size_remove((import zip_input_output_path)));
+} return string size_label;
+given zip_input_output_fixture ():("zip_io_size 22")
+given zip_input_output_fixture ():("zip_io_size 22") then (import zip_handle):(0)
 
 
 // A three-byte file that is not an archive, for zip_bytes's own read of one:
@@ -31,14 +31,14 @@ given zip_io_fixture ():("zip_io_size 22") then (import zip_h):(0)
 // written rather than the 22-byte record above. fs_drop_exit removes it when
 // the case's process ends. Kept here, with the other fixture, so lib/zip's
 // cases name nothing outside lib/zip.
-zip_io3_fixture() {
-  export string zip_io3_path = fs_mktemp("zip_io3_case_", 0);
-  int h = fs_open(zip_io3_path, "w");
-  fs_write(h, [97, 98, 99], 3);
+zip_input_output_write_fixture() {
+  export string zip_write_path = fs_mktemp("zip_io3_case_", 0);
+  int file_handle = fs_open(zip_write_path, "w");
+  fs_write(file_handle, [97, 98, 99], 3);
 } chain () {
-  int c = fs_close(h);
-  export int zip_h3 = fs_open(zip_io3_path, "r");
-  fs_drop_exit(zip_io3_path);
-} return void export zip_h3;
+  int character_code = fs_close(file_handle);
+  export int zip_write_handle = fs_open(zip_write_path, "r");
+  fs_drop_exit(zip_write_path);
+} return void export zip_write_handle;
 ():() then calls fs_mktemp:("zip_io3_case_", 0)
-():() then (import zip_h3):(0)
+():() then (import zip_write_handle):(0)

@@ -1,28 +1,28 @@
 // Paragraphs and the runs they own.
 
 // How many runs paragraph i owns. Zero for an empty paragraph.
-odt_runs_of(int i) {
-  int ret_i = (import odt_phi)[i] - (import odt_plo)[i];
-} return int ret_i;
+odt_runs_of(int item_position) {
+  int integer_result = (import odt_phi)[item_position] - (import odt_placed_offsets)[item_position];
+} return int integer_result;
 given odt_doc_fixture (0):(1)
-given odt_doc_fixture (0):(1) then len((import odt_txts)):(1)
+given odt_doc_fixture (0):(1) then len((import odt_texts)):(1)
 
 // The document-wide index of paragraph i's run number k, which is what
 // odt_run_style and the run index take. Runs are numbered across the whole
 // document rather than within a paragraph so that a renderer laying out a page
 // can hold one cursor instead of two.
-odt_run_at(int i, int k) {
-  int ret_i = (import odt_plo)[i] + k;
-} return int ret_i;
+odt_run_at(int item_position, int offset_index) {
+  int integer_result = (import odt_placed_offsets)[item_position] + offset_index;
+} return int integer_result;
 given odt_doc_fixture (0, 0):(0)
 given odt_doc_fixture (0, 5):(5)
 
 // Test check: every run's text, joined by "|", after how many there are -- so
 // a case states the whole text table. (import odt_txts)[r] reads one entry of it, so a
 // check of the table's length alone would repeat part of its own read.
-odt_txts_text() {
-  string odt_txts_j = str_join((import odt_txts), "|");
-  string odt_txts_s = "runs " + len((import odt_txts)) + ":" + odt_txts_j;
-} return string odt_txts_s;
+odt_texts_text() {
+  string odt_texts_joined = str_join((import odt_texts), "|");
+  string odt_texts_summary = "runs " + len((import odt_texts)) + ":" + odt_texts_joined;
+} return string odt_texts_summary;
 given odt_doc_fixture ():("runs 1:hi")
-given odt_init ():("runs 0:")
+given odt_initial ():("runs 0:")

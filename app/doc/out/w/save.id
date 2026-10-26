@@ -1,30 +1,30 @@
 // Where the page goes. With --ppm it is an image and the program exits, which
 // is how it is tested; without, the listing is all there is to see until there
 // is a window. --ppm can be at argv[2] (no font) or argv[3] (with font).
-ed_save(int argc, string[] argv) {
+editor_save(int argc, string[] argv) {
   if(argc > 3 && argv[2] == "--ppm") {
-    ed_write(argv[3]);
+    editor_write(argv[3]);
   } else if(argc > 4 && argv[3] == "--ppm") {
-    ed_write(argv[4]);
+    editor_write(argv[4]);
   } else {
-    ed_win();
+    editor_win();
   }
 } return void;
-given ed_out_fixture given ed_render_argv_fixture (4, (import ed_save_ppm_argv)):() then calls ed_write:((import ed_render_ppm_path)) then ed_render_ppm_clean:("ed_render_ppm_clean 0")
-given ed_out_fixture given ed_render_argv_fixture (5, (import ed_render_deja_argv)):() then calls ed_write:((import ed_render_ppm_path)) then ed_render_ppm_clean:("ed_render_ppm_clean 0")
+given editor_out_fixture given editor_render_argv_fixture (4, (import editor_save_image_argv)):() then calls editor_write:((import editor_render_image_path)) then editor_render_image_clean:("ed_render_ppm_clean 0")
+given editor_out_fixture given editor_render_argv_fixture (5, (import editor_render_sans_argv)):() then calls editor_write:((import editor_render_image_path)) then editor_render_image_clean:("ed_render_ppm_clean 0")
 
-ed_write(string path) {
-  int fs_open_v = fs_open(path, "w");
-  ed_fd_set(fs_open_v);
-  ed_write_out();
+editor_write(string path) {
+  int fs_open_result = fs_open(path, "w");
+  editor_fd_set(fs_open_result);
+  editor_write_out();
 } return void;
-given ed_out_fixture given ed_render_argv_fixture ((import ed_render_ppm_path)):() then calls ed_fd_set:(0) then ed_render_ppm_clean:("ed_render_ppm_clean 0")
-given ed_out_fixture given ed_render_argv_fixture ((import ed_render_ppm_path)):() then calls ed_write_out:[1] then ed_render_ppm_clean:("ed_render_ppm_clean 0")
+given editor_out_fixture given editor_render_argv_fixture ((import editor_render_image_path)):() then calls editor_fd_set:(0) then editor_render_image_clean:("ed_render_ppm_clean 0")
+given editor_out_fixture given editor_render_argv_fixture ((import editor_render_image_path)):() then calls editor_write_out:[1] then editor_render_image_clean:("ed_render_ppm_clean 0")
 
-ed_write_out() {
-  int ed_fd_v = (import ed_out)[0];
-  ed_head(ed_fd_v);
-  ed_body(ed_fd_v, 0);
+editor_write_out() {
+  int editor_fd_result = (import editor_out)[0];
+  editor_head(editor_fd_result);
+  editor_body(editor_fd_result, 0);
 } return void;
-given ed_out_fixture ():() then calls ed_head:(0)
-given ed_out_fixture ():() then calls ed_body:(0, 0)
+given editor_out_fixture ():() then calls editor_head:(0)
+given editor_out_fixture ():() then calls editor_body:(0, 0)

@@ -9,29 +9,29 @@
 // The dispatch is a chain of two-way branches rather than one table because a
 // block performs three actions and an if/else pair costs two of them.
 
-ed_poll() {
-  int v = gfx_poll();
-  ed_key(v);
-} return int v;
-given ed_step_fixture ():(-1)
-given ed_step_fixture ():(-1) then calls ed_key:(-1)
+editor_poll() {
+  int input_value = gfx_poll();
+  editor_key(input_value);
+} return int input_value;
+given editor_step_fixture ():(-1)
+given editor_step_fixture ():(-1) then calls editor_key:(-1)
 
-ed_key(int v) {
-  if(v >= 32 && v < 127) {
-    ed_type(v);
+editor_key(int input_value) {
+  if(input_value >= 32 && input_value < 127) {
+    editor_type(input_value);
   } else {
-    ed_key2(v);
+    editor_key_backspace(input_value);
   }
 } return void;
-given ed_step_fixture (8):() then calls ed_key2:(8)
-given ed_step_fixture (200):() then calls ed_key2:(200)
+given editor_step_fixture (8):() then calls editor_key_backspace:(8)
+given editor_step_fixture (200):() then calls editor_key_backspace:(200)
 
-ed_key2(int v) {
-  if(v == 8 || v == 127) {
-    ed_back();
+editor_key_backspace(int input_value) {
+  if(input_value == 8 || input_value == 127) {
+    editor_back();
   } else {
-    ed_key3(v);
+    editor_key_erase(input_value);
   }
 } return void;
-given ed_step_fixture (8):() then calls ed_back:()
-given ed_step_fixture (200):() then calls ed_key3:(200)
+given editor_step_fixture (8):() then calls editor_back:()
+given editor_step_fixture (200):() then calls editor_key_erase:(200)

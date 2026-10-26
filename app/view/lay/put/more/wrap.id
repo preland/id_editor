@@ -5,20 +5,20 @@
 // it is visibly wrong on a narrow page; doing it properly means remembering
 // the last space and moving everything after it, which needs the placed
 // glyphs to be mutable after the fact.
-lay_wrap(int w, int n) {
-  if((import lay_pen)[0] + n > w * 64) {
-    int len_v = len((import lay_px));
-    int lay_lead_v = lay_lead((import lay_px)[len_v - 1]);
-    lay_break(lay_lead_v);
+lay_wrap(int pixel_width, int item_count) {
+  if((import lay_pen)[0] + item_count > pixel_width * 64) {
+    int length_result = len((import lay_pixel));
+    int lay_lead_result = lay_lead((import lay_pixel)[length_result - 1]);
+    lay_break(lay_lead_result);
   }
 } return void;
 given lay_row_fixture (1, 0):() then lay_pen_text:("pen 2:0,0")
-given lay_row_fixture given lay_row3(0, 12) (1, 100):() then calls lay_break:(13)
+given lay_row_fixture given lay_row_push_pixel(0, 12) (1, 100):() then calls lay_break:(13)
 given lay_row_fixture (1, 0):() then calls lay_break:[0]
 
-lay_break(int n) {
+lay_break(int item_count) {
   lset((import lay_pen), 0, 0);
-  lset((import lay_pen), 1, (import lay_pen)[1] + n);
+  lset((import lay_pen), 1, (import lay_pen)[1] + item_count);
 } return void;
 given lay_fixture (5):() then (import lay_pen):([0, 5])
 given lay_fixture (0):() then (import lay_pen):([0, 0])
@@ -26,8 +26,8 @@ given lay_fixture (0):() then (import lay_pen):([0, 0])
 // The distance from one baseline to the next, from the font's own vertical
 // metrics rather than a guess: ascender above, descender below, and the gap
 // the designer asked for between.
-lay_lead(int n) {
-  int ret_i = tt_line() * n / tt_upem();
-} return int ret_i;
+lay_lead(int item_count) {
+  int integer_result = face_line() * item_count / face_unit_scale();
+} return int integer_result;
 given lay_doc_fixture (12):(13)
 given lay_doc_fixture (24):(27)

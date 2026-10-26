@@ -13,21 +13,21 @@
 // The bytes of any file, directory or not. inflate needs this too, for a raw
 // DEFLATE stream that never went through a ZIP.
 zip_bytes(string path) {
-  int[] xs = [];
-  zip_size(path, xs);
-  zip_load(path, xs);
-} return int[] xs;
-given zip_io_fixture ((import zip_io_path)):([80, 75, 5, 6, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]) then zip_io_size:("zip_io_size 22")
+  int[] byte_values = [];
+  zip_size(path, byte_values);
+  zip_load(path, byte_values);
+} return int[] byte_values;
+given zip_input_output_fixture ((import zip_input_output_path)):([80, 75, 5, 6, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]) then zip_input_output_size:("zip_io_size 22")
 ("/tmp/zip_absolutely_missing_9f3k.bin"):() then traps:("id: pop from empty list")
-given zip_io3_fixture ((import zip_io3_path)):([97, 98, 99])
+given zip_input_output_write_fixture ((import zip_write_path)):([97, 98, 99])
 ("/dev/null"): ([])
 
 // The archive, ready for zip_find and zip_read.
 zip_open(string path) {
-  int[] xs = zip_bytes(path);
-  zip_dir(xs);
-} return int[] xs;
-given zip_io_fixture ((import zip_io_path)):([80, 75, 5, 6, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]) then calls zip_dir:[1] then zip_io_size:("zip_io_size 22")
+  int[] byte_values = zip_bytes(path);
+  zip_directory(byte_values);
+} return int[] byte_values;
+given zip_input_output_fixture ((import zip_input_output_path)):([80, 75, 5, 6, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]) then calls zip_directory:[1] then zip_input_output_size:("zip_io_size 22")
 ("/tmp/zip_absolutely_missing_9f3k.bin"):() then traps:("id: pop from empty list")
 
 // fs_size returns -1 for a file that is not there, and list_fill of -1 cells
@@ -35,12 +35,12 @@ given zip_io_fixture ((import zip_io_path)):([80, 75, 5, 6, 0, 0, 0, 0, 0, 0, 0,
 // discovered later as an index trap with nothing naming the file. Nothing is
 // said here about how big an *archive* has to be: a raw DEFLATE stream is
 // four bytes, and this is also the way one is read.
-zip_size(string path, int[] xs) {
-  int n = fs_size(path);
-  if (n < 0) {
+zip_size(string path, int[] byte_values) {
+  int item_count = fs_size(path);
+  if (item_count < 0) {
     zip_fail("zip: cannot read " + path);
   }
-  list_fill(xs, n, 0);
+  list_fill(byte_values, item_count, 0);
 } return void;
-given zip_io_fixture ((import zip_io_path), []):((import zip_io_path), [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]) then zip_io_size:("zip_io_size 22")
+given zip_input_output_fixture ((import zip_input_output_path), []):((import zip_input_output_path), [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]) then zip_input_output_size:("zip_io_size 22")
 ("/tmp/zip_absolutely_missing_9f3k.bin", []):() then traps:("id: pop from empty list")

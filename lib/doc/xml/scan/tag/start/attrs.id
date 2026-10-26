@@ -1,8 +1,8 @@
 // The rest of xml_tag3, once the name is already cut and stored: the
 // attribute list is emptied before it is read into, in that order.
-xml_tag4(int j) {
+xml_tag_attributes(int end_position) {
   xml_clear();
-  int ret_i = xml_attrs(j);
-} return int ret_i;
+  int integer_result = xml_attributes(end_position);
+} return int integer_result;
 given xml_open ("name=\"value\" />") (0):(3)
 given xml_open ("name=\"value\" />") (15):(5)

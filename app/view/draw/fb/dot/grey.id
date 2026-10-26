@@ -1,29 +1,29 @@
 // Coverage to colour. Black text on white paper, so full coverage is 0 and
 // none is white; the three channels are equal because nothing here is
 // subpixel-positioned.
-ed_grey(int v) {
-  int n = 255 - v;
-  int ret_i = n * 65536 + n * 256 + n;
-} return int ret_i;
+editor_gray(int input_value) {
+  int item_count = 255 - input_value;
+  int integer_result = item_count * 65536 + item_count * 256 + item_count;
+} return int integer_result;
 (0):(16777215)
 (255):(0)
 
 // The colour already there, so a glyph drawn over another darkens rather than
 // replacing -- which is what bold needs, being the same glyph drawn twice a
 // pixel apart.
-ed_at(int x, int y) {
-  int v = 16777215;
-  if(x >= 0 && x < (import ed_dim)[0] && y >= 0 && y < (import ed_dim)[1]) {
-    v = (import ed_fb)[y * (import ed_dim)[0] + x];
+editor_at(int horizontal, int vertical) {
+  int input_value = 16777215;
+  if(horizontal >= 0 && horizontal < (import editor_dim)[0] && vertical >= 0 && vertical < (import editor_dim)[1]) {
+    input_value = (import editor_screen)[vertical * (import editor_dim)[0] + horizontal];
   }
-} return int v;
+} return int input_value;
 given setup_page(10, 20) (9, 19):(16777215)
 given setup_page(10, 20) (10, 19):(16777215)
 
 // The darker of what is there and what is being drawn, as coverage.
-ed_over(int x, int y, int v) {
-  int n = 255 - (ed_at(x, y) & 255);
-  ed_dark(x, y, n, v);
+editor_over(int horizontal, int vertical, int input_value) {
+  int item_count = 255 - (editor_at(horizontal, vertical) & 255);
+  editor_dark(horizontal, vertical, item_count, input_value);
 } return void;
-given setup_page(10, 20) (5, 5, 100):() then calls ed_dark:(5, 5, 0, 100)
-given setup_page(10, 20) (50, 50, 100):() then calls ed_dark:(50, 50, 0, 100)
+given setup_page(10, 20) (5, 5, 100):() then calls editor_dark:(5, 5, 0, 100)
+given setup_page(10, 20) (50, 50, 100):() then calls editor_dark:(50, 50, 0, 100)

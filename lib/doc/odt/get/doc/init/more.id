@@ -1,19 +1,19 @@
 // The rest of the state.
 
-odt_init3() {
+odt_initial_fonts() {
   export string[] odt_keys = [];
   export string[] odt_fonts = [];
-  odt_init4();
+  odt_initial_numbers();
 } return void;
-():() then calls odt_init4:()
+():() then calls odt_initial_numbers:()
 ():() then calls odt_clear:()
 
-odt_init4() {
-  export int[] odt_nums = [];
+odt_initial_numbers() {
+  export int[] odt_numbers = [];
   export int[] odt_flags = [];
-  odt_init5();
+  odt_initial_stack();
 } return void;
-():() then calls odt_init5:()
+():() then calls odt_initial_stack:()
 ():() then calls odt_clear:()
 
 // odt_st holds one flag: whether a paragraph is open, which is what decides
@@ -21,10 +21,10 @@ odt_init4() {
 // style stack, and odt_clear declares the pending-pieces list.
 // odt_st: odt_st read back whole, for cases elsewhere that need to see what
 // odt_init5 leaves it holding rather than just a caller's return value.
-odt_init5() {
-  export string[] odt_stk = [];
-  export int[] odt_st = [0];
+odt_initial_stack() {
+  export string[] odt_style_stack = [];
+  export int[] odt_state = [0];
   odt_clear();
-} return void export odt_st;
-():() then (import odt_st):([0])
+} return void export odt_state;
+():() then (import odt_state):([0])
 ():() then calls odt_clear:()

@@ -7,8 +7,8 @@ odt_flush() {
     odt_emit();
   }
 } return void;
-given odt_init_fixture ():() then calls odt_emit:[0] then len((import odt_txts)):(0)
-given odt_parts_fixture ():() then calls odt_emit:[1] then (import odt_txts):(["x"]) then (import odt_stys):([""])
+given odt_initial_fixture ():() then calls odt_emit:[0] then len((import odt_texts)):(0)
+given odt_parts_fixture ():() then calls odt_emit:[1] then (import odt_texts):(["x"]) then (import odt_styles):([""])
 
 // The pieces are joined once.
 //
@@ -18,20 +18,20 @@ given odt_parts_fixture ():() then calls odt_emit:[1] then (import odt_txts):(["
 // then writes the whole answer into one allocation, so a run costs one copy of
 // itself however many pieces it arrived in.
 odt_emit() {
-  string str_join_v = str_join((import odt_parts), "");
-  push((import odt_txts), str_join_v);
-  odt_emit2();
+  string string_join_result = str_join((import odt_parts), "");
+  push((import odt_texts), string_join_result);
+  odt_emit_style();
 } return void;
-given odt_init_fixture ():() then len((import odt_txts)):(1)
-given odt_parts_fixture ():() then len((import odt_txts)):(1)
+given odt_initial_fixture ():() then len((import odt_texts)):(1)
+given odt_parts_fixture ():() then len((import odt_texts)):(1)
 
 // The style the run was written in is recorded before the piece list that
 // held it is cleared.
-odt_emit2() {
-  string odt_top_v = odt_top();
-  push((import odt_stys), odt_top_v);
+odt_emit_style() {
+  string odt_top_result = odt_top();
+  push((import odt_styles), odt_top_result);
   odt_clear();
 } return void;
-given odt_init_fixture given odt_stack(1) given sset((import odt_stk), 0, "b") ():() then (import odt_stys):(["b"]) then calls odt_clear:[1]
-given odt_parts_fixture ():() then (import odt_parts):([]) then len((import odt_stys)):(1)
-given odt_init ():() then calls odt_clear:[1]
+given odt_initial_fixture given odt_stack(1) given sset((import odt_style_stack), 0, "b") ():() then (import odt_styles):(["b"]) then calls odt_clear:[1]
+given odt_parts_fixture ():() then (import odt_parts):([]) then len((import odt_styles)):(1)
+given odt_initial ():() then calls odt_clear:[1]
