@@ -32,7 +32,7 @@ given editor_step_fixture ():(-1) then calls editor_poll:[1]
 // The window opened, and the frame loop started. Split out of ed_win so
 // that function's own actions stay under the limit.
 editor_win_out(int pixel_width, int file_handle) {
-  int ok = gfx_open(pixel_width, file_handle, "id editor");
+  int ok = graphics_open(pixel_width, file_handle, "id editor");
   editor_cursor_initial();
   editor_frames(ok, 0);
 } return void;

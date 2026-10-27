@@ -10,7 +10,7 @@
 // block performs three actions and an if/else pair costs two of them.
 
 editor_poll() {
-  int input_value = gfx_poll();
+  int input_value = graphics_poll();
   editor_key(input_value);
 } return int input_value;
 given editor_step_fixture ():(-1)

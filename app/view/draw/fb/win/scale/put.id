@@ -12,7 +12,7 @@
 
 editor_present_if_clean(int pixel_width, int file_handle, int page_width, int page_height) {
   if(pixel_width == page_width && file_handle == page_height && (import editor_dirty)[0] == 0) {
-    gfx_present((import editor_screen));
+    graphics_present((import editor_screen));
   } else {
     editor_render_again(pixel_width, file_handle);
   }

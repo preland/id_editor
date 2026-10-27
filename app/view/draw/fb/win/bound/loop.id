@@ -22,7 +22,7 @@ editor_frames(int ok, int input_value) {
   while(ok == 1 && editor_live(input_value) == 1) {
     input_value = editor_frame();
   }
-  gfx_close();
+  graphics_close();
 } return void;
 (1, -2):() then calls editor_live:(-2)
 (1, 27):() then calls editor_live:(27)

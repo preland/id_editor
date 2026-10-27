@@ -5,8 +5,8 @@
 // is presented directly without resampling.
 
 editor_present_frame() {
-  int pixel_width = gfx_width();
-  int file_handle = gfx_height();
+  int pixel_width = graphics_width();
+  int file_handle = graphics_height();
   editor_present_sized(pixel_width, file_handle);
 } return void;
 given setup_page(10, 20) given editor_cursor_initial given editor_flush given lay_real_fixture ():() then calls editor_present_sized:[1] then calls editor_present_sized:(0, 0)
