@@ -27,7 +27,7 @@ given lay_fixture (0):() then (import lay_pen):([0, 0])
 // metrics rather than a guess: ascender above, descender below, and the gap
 // the designer asked for between.
 lay_lead(int item_count) {
-  int integer_result = face_line() * item_count / face_unit_scale();
+  int integer_result = face_line() * item_count / ttf_info((import editor_test_face), 1);
 } return int integer_result;
 given lay_doc_fixture (12):(13)
 given lay_doc_fixture (24):(27)

@@ -10,13 +10,3 @@ editor_out_fixture() {
 } return void;
 ():() then calls editor_page:(10, 20)
 ():() then (import editor_dim)[0]:(10)
-
-// The size of the file ed_read_fixture writes, read back through fs_size
-// rather than fs_open -- zip_bytes's own cases already exercise reading the
-// bytes back, so this only has to confirm the write landed -- and then
-// removed, so every case that reaches this leaves nothing in /tmp.
-editor_read_fixture_size() {
-  int integer_result = zip_size_remove((import editor_read_path));
-} return int integer_result;
-given editor_read_fixture ():(3)
-given editor_read_fixture ():(3) then (import editor_out)[0]:(0)

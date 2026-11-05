@@ -8,7 +8,7 @@ face_fixture() {
   int ok = face_load(byte_values);
   export int[] editor_font_bytes = byte_values;
 } return void;
-():() then face_unit_scale:(2048)
+():() then ttf_info((import editor_test_face), 1):(2048)
 ():() then face_line:(2384)
 
 // The second: Liberation Sans, with a format 4 cmap and different vertical
@@ -17,5 +17,5 @@ face_fixture_liberation() {
   int[] byte_values = zip_bytes("test_assets/LiberationSans-Regular.ttf");
   int ok = face_load(byte_values);
 } return void;
-():() then face_unit_scale:(2048)
+():() then ttf_info((import editor_test_face), 1):(2048)
 ():() then face_line:(2355)

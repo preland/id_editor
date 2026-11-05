@@ -1,10 +1,3 @@
-// The em square, in font units: what every scaling divides by.
-face_unit_scale() {
-  int input_value = ttf_info((import editor_test_face), 1);
-} return int input_value;
-given face_fixture ():(2048)
-given face_fixture_liberation ():(2048)
-
 // The distance from one baseline to the next in font units, from the font's own
 // vertical metrics: the ascender above, the descender below and the gap the
 // designer asked for between.

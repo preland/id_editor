@@ -17,13 +17,13 @@ editor_at(int horizontal, int vertical) {
     input_value = (import editor_screen)[vertical * (import editor_dim)[0] + horizontal];
   }
 } return int input_value;
-given setup_page(10, 20) (9, 19):(16777215)
-given setup_page(10, 20) (10, 19):(16777215)
+given editor_page(10, 20) (9, 19):(16777215)
+given editor_page(10, 20) (10, 19):(16777215)
 
 // The darker of what is there and what is being drawn, as coverage.
 editor_over(int horizontal, int vertical, int input_value) {
   int item_count = 255 - (editor_at(horizontal, vertical) & 255);
   editor_dark(horizontal, vertical, item_count, input_value);
 } return void;
-given setup_page(10, 20) (5, 5, 100):() then calls editor_dark:(5, 5, 0, 100)
-given setup_page(10, 20) (50, 50, 100):() then calls editor_dark:(50, 50, 0, 100)
+given editor_page(10, 20) (5, 5, 100):() then calls editor_dark:(5, 5, 0, 100)
+given editor_page(10, 20) (50, 50, 100):() then calls editor_dark:(50, 50, 0, 100)

@@ -8,8 +8,8 @@ editor_place(int item_position, int horizontal, int vertical, int input_value) {
   int at = (import lay_x)[item_position] / 64 + (import editor_test_left)[0] + horizontal + editor_lean(item_position, vertical);
   editor_place_out(item_position, at, vertical, input_value);
 } return void;
-given editor_ink_fixture given setup_page(10, 20) (0, 0, 0, 100):() then calls editor_place_out:[1] then calls editor_place_out:(0, 1, 0, 100)
-given editor_ink_fixture given setup_page(10, 20) (1, 2, 3, 50):() then calls editor_place_out:[1] then calls editor_place_out:(1, 10, 3, 50)
+given editor_ink_fixture given editor_page(10, 20) (0, 0, 0, 100):() then calls editor_place_out:[1] then calls editor_place_out:(0, 1, 0, 100)
+given editor_ink_fixture given editor_page(10, 20) (1, 2, 3, 50):() then calls editor_place_out:[1] then calls editor_place_out:(1, 10, 3, 50)
 
 editor_bold(int item_position, int at, int vertical, int input_value) {
   if(((import lay_state)[item_position] & 1) == 1) {
@@ -17,8 +17,8 @@ editor_bold(int item_position, int at, int vertical, int input_value) {
     editor_over(at + 1, (import lay_y)[item_position] - raster_by_result + vertical, input_value);
   }
 } return void;
-given setup_page(10, 20) given editor_ink_fixture (0, 5, 3, 100):() then calls editor_over:[1] then calls editor_over:(6, 6, 100)
-given setup_page(10, 20) given editor_ink_fixture (0, 8, 1, 60):() then calls editor_over:(9, 4, 60)
+given editor_page(10, 20) given editor_ink_fixture (0, 5, 3, 100):() then calls editor_over:[1] then calls editor_over:(6, 6, 100)
+given editor_page(10, 20) given editor_ink_fixture (0, 8, 1, 60):() then calls editor_over:(9, 4, 60)
 given lay_state_even_fixture (0, 5, 3, 100):() then calls editor_over:[0]
 
 // The shear: rows above the baseline move right, in proportion to how far

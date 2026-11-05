@@ -33,5 +33,5 @@ editor_bar_bounds(int horizontal, int vertical, int pixel_size) {
   int hi = vertical + pixel_size / 4;
   editor_bar_column(horizontal, low, hi);
 } return void;
-given setup_page(10, 20) (3, 10, 8):() then calls editor_bar_column:(3, 2, 12)
-given setup_page(10, 20) (2, 5, 4):() then calls editor_bar_column:(2, 1, 6)
+given editor_page(10, 20) (3, 10, 8):() then calls editor_bar_column:(3, 2, 12)
+given editor_page(10, 20) (2, 5, 4):() then calls editor_bar_column:(2, 1, 6)

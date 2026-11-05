@@ -19,20 +19,20 @@ editor_doc_zip_fixture() {
   fs_drop_exit(editor_doc_zip_path);
   fs_drop_exit(editor_image_path);
 } return void;
-():() then editor_doc_zip_size:("ed_doc_zip_size 122") then editor_image_clean:(0)
-():() then editor_doc_zip_size:("ed_doc_zip_size 122") then editor_doc_zip_size:("ed_doc_zip_size -1") then editor_image_clean:(0)
+():() then editor_doc_zip_size:("ed_doc_zip_size 122") then fs_remove((import editor_image_path)):(0)
+():() then editor_doc_zip_size:("ed_doc_zip_size 122") then editor_doc_zip_size:("ed_doc_zip_size -1") then fs_remove((import editor_image_path)):(0)
 
 editor_doc_zip_absent() {
   string editor_doc_zip_path_result = (import editor_doc_zip_path);
   int run_index = fs_remove(editor_doc_zip_path_result);
 } return void;
-given editor_doc_zip_fixture ():() then editor_doc_zip_size:("ed_doc_zip_size -1") then editor_image_clean:(0)
-given editor_doc_zip_fixture ():() then editor_image_clean:(0) then editor_doc_zip_size:("ed_doc_zip_size -1")
+given editor_doc_zip_fixture ():() then editor_doc_zip_size:("ed_doc_zip_size -1") then fs_remove((import editor_image_path)):(0)
+given editor_doc_zip_fixture ():() then fs_remove((import editor_image_path)):(0) then editor_doc_zip_size:("ed_doc_zip_size -1")
 
 // Read once and then removed, so every case that reaches this leaves
 // nothing in /tmp.
 editor_doc_zip_size() {
   string size_label = "ed_doc_zip_size " + (zip_size_remove((import editor_doc_zip_path)));
 } return string size_label;
-given editor_doc_zip_fixture ():("ed_doc_zip_size 122") then editor_image_clean:(0)
-given editor_doc_zip_fixture given editor_doc_zip_absent ():("ed_doc_zip_size -1") then editor_image_clean:(0)
+given editor_doc_zip_fixture ():("ed_doc_zip_size 122") then fs_remove((import editor_image_path)):(0)
+given editor_doc_zip_fixture given editor_doc_zip_absent ():("ed_doc_zip_size -1") then fs_remove((import editor_image_path)):(0)

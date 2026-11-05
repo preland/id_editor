@@ -22,7 +22,7 @@ given lay_row_fixture (100, 0, 1114111):() then calls lay_put_out:(100, 0, 0, 11
 // units per em. The multiplication comes before the division so that a glyph
 // narrower than a pixel is not rounded to nothing.
 lay_advance(int glyph_index, int item_count) {
-  int integer_result = ttf_advance((import editor_test_bytes), (import editor_test_face), glyph_index) * item_count * 64 / face_unit_scale();
+  int integer_result = ttf_advance((import editor_test_bytes), (import editor_test_face), glyph_index) * item_count * 64 / ttf_info((import editor_test_face), 1);
 } return int integer_result;
 given lay_row_fixture (36, 12):(525)
 given lay_row_fixture (3, 12):(244)

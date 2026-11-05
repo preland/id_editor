@@ -17,23 +17,23 @@ editor_present_if_clean(int pixel_width, int file_handle, int page_width, int pa
     editor_render_again(pixel_width, file_handle);
   }
 } return void;
-given setup_page(10, 20) given editor_cursor_initial given editor_flush given lay_real_fixture (5, 5, 10, 20):() then calls editor_render_again:(5, 5)
-given setup_page(10, 20) given editor_cursor_initial given lay_real_fixture (10, 20, 10, 20):() then calls editor_render_again:(10, 20)
-given setup_page(10, 20) given editor_cursor_initial given editor_flush given lay_real_fixture (10, 20, 10, 20):() then calls editor_render_again:[0]
+given editor_page(10, 20) given editor_cursor_initial given editor_flush given lay_real_fixture (5, 5, 10, 20):() then calls editor_render_again:(5, 5)
+given editor_page(10, 20) given editor_cursor_initial given lay_real_fixture (10, 20, 10, 20):() then calls editor_render_again:(10, 20)
+given editor_page(10, 20) given editor_cursor_initial given editor_flush given lay_real_fixture (10, 20, 10, 20):() then calls editor_render_again:[0]
 
 editor_render_again(int pixel_width, int file_handle) {
   int line_width = editor_clamp_sub(pixel_width, 40, 40);
   lay_doc(line_width);
   editor_redraw(pixel_width, file_handle);
 } return void;
-given setup_page(10, 20) given editor_cursor_initial given lay_real_fixture (10, 20):() then calls editor_redraw:(10, 20)
-given setup_page(10, 20) given editor_cursor_initial given lay_real_fixture (640, 480):() then calls editor_redraw:(640, 480)
+given editor_page(10, 20) given editor_cursor_initial given lay_real_fixture (10, 20):() then calls editor_redraw:(10, 20)
+given editor_page(10, 20) given editor_cursor_initial given lay_real_fixture (640, 480):() then calls editor_redraw:(640, 480)
 
 editor_redraw(int pixel_width, int file_handle) {
   editor_draw(pixel_width, file_handle);
   editor_bar();
   editor_flush();
 } return void;
-given setup_page(10, 20) given editor_cursor_initial given lay_real_fixture (10, 20):() then calls editor_draw:(10, 20)
-given setup_page(10, 20) given editor_cursor_initial given lay_real_fixture (640, 480):() then calls editor_draw:(640, 480)
+given editor_page(10, 20) given editor_cursor_initial given lay_real_fixture (10, 20):() then calls editor_draw:(10, 20)
+given editor_page(10, 20) given editor_cursor_initial given lay_real_fixture (640, 480):() then calls editor_draw:(640, 480)
 

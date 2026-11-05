@@ -12,8 +12,8 @@ editor_all(int item_position) {
     item_position = item_position + 1;
   }
 } return void;
-given setup_page(10, 20) given lay_real_fixture (0):() then calls editor_glyph:[2] then calls editor_glyph:(0) then calls editor_glyph:(1)
-given setup_page(10, 20) given lay_real_fixture (1):() then calls editor_glyph:[1] then calls editor_glyph:(1)
+given editor_page(10, 20) given lay_real_fixture (0):() then calls editor_glyph:[2] then calls editor_glyph:(0) then calls editor_glyph:(1)
+given editor_page(10, 20) given lay_real_fixture (1):() then calls editor_glyph:[1] then calls editor_glyph:(1)
 given setup_with_layout (0):() then calls editor_glyph:[0]
 
 setup_with_layout() {

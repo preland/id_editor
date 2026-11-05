@@ -6,9 +6,9 @@ editor_bar_column(int horizontal, int low, int hi) {
     low = low + 1;
   }
 } return void;
-given setup_page(10, 20) (3, 1, 3):() then calls editor_pixel:(3, 1, 255) then calls editor_pixel:(3, 2, 255)
-given setup_page(10, 20) (2, 1, 6):() then calls editor_pixel:[5] then calls editor_pixel:(2, 5, 255)
-given setup_page(10, 20) (0, 5, 5):() then calls editor_pixel:[0]
+given editor_page(10, 20) (3, 1, 3):() then calls editor_pixel:(3, 1, 255) then calls editor_pixel:(3, 2, 255)
+given editor_page(10, 20) (2, 1, 6):() then calls editor_pixel:[5] then calls editor_pixel:(2, 5, 255)
+given editor_page(10, 20) (0, 5, 5):() then calls editor_pixel:[0]
 
 // The caret at the end of the document: the last glyph's pen position plus
 // that glyph's own advance. The advance is recomputed rather than stored

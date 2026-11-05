@@ -9,13 +9,13 @@ editor_present_frame() {
   int file_handle = graphics_height();
   editor_present_sized(pixel_width, file_handle);
 } return void;
-given setup_page(10, 20) given editor_cursor_initial given editor_flush given lay_real_fixture ():() then calls editor_present_sized:[1] then calls editor_present_sized:(0, 0)
-given setup_page(10, 20) given editor_cursor_initial given lay_real_fixture ():() then calls editor_present_sized:[1] then calls editor_present_sized:(0, 0)
+given editor_page(10, 20) given editor_cursor_initial given editor_flush given lay_real_fixture ():() then calls editor_present_sized:[1] then calls editor_present_sized:(0, 0)
+given editor_page(10, 20) given editor_cursor_initial given lay_real_fixture ():() then calls editor_present_sized:[1] then calls editor_present_sized:(0, 0)
 
 editor_present_sized(int pixel_width, int file_handle) {
   int page_width = (import editor_dim)[0];
   int page_height = (import editor_dim)[1];
   editor_present_if_clean(pixel_width, file_handle, page_width, page_height);
 } return void;
-given setup_page(10, 20) given editor_cursor_initial given editor_flush given lay_real_fixture (10, 20):() then calls editor_present_if_clean:(10, 20, 10, 20)
-given setup_page(10, 20) given editor_cursor_initial given lay_real_fixture (5, 5):() then calls editor_present_if_clean:(5, 5, 10, 20)
+given editor_page(10, 20) given editor_cursor_initial given editor_flush given lay_real_fixture (10, 20):() then calls editor_present_if_clean:(10, 20, 10, 20)
+given editor_page(10, 20) given editor_cursor_initial given lay_real_fixture (5, 5):() then calls editor_present_if_clean:(5, 5, 10, 20)

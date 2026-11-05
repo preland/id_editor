@@ -4,9 +4,9 @@ editor_dark(int horizontal, int vertical, int item_count, int input_value) {
     editor_pixel(horizontal, vertical, input_value);
   }
 } return void;
-given setup_page(10, 20) (1, 2, 2, 3):() then calls editor_pixel:(1, 2, 3)
-given setup_page(10, 20) (4, 5, 0, 9):() then calls editor_pixel:(4, 5, 9)
-given setup_page(10, 20) (1, 2, 2, 2):() then calls editor_pixel:[0]
+given editor_page(10, 20) (1, 2, 2, 3):() then calls editor_pixel:(1, 2, 3)
+given editor_page(10, 20) (4, 5, 0, 9):() then calls editor_pixel:(4, 5, 9)
+given editor_page(10, 20) (1, 2, 2, 2):() then calls editor_pixel:[0]
 
 // One glyph of the laid-out page.
 //
@@ -19,14 +19,14 @@ editor_glyph(int item_position) {
   int ok = raster_scale((import lay_glyphs)[item_position], pixel_size);
   editor_ink(item_position, ok);
 } return void;
-given setup_page(10, 20) given lay_real_fixture (0):() then calls editor_ink:[1] then calls editor_ink:(0, 1)
-given setup_page(10, 20) given lay_real_fixture (1):() then calls editor_ink:[1] then calls editor_ink:(1, 1)
+given editor_page(10, 20) given lay_real_fixture (0):() then calls editor_ink:[1] then calls editor_ink:(0, 1)
+given editor_page(10, 20) given lay_real_fixture (1):() then calls editor_ink:[1] then calls editor_ink:(1, 1)
 
 editor_ink(int item_position, int ok) {
   if(ok == 1) {
     editor_rows(item_position, 0);
   }
 } return void;
-given editor_ink_fixture given setup_page(10, 20) (0, 1):() then calls editor_rows:(0, 0)
-given editor_ink_fixture given setup_page(10, 20) (1, 1):() then calls editor_rows:(1, 0)
+given editor_ink_fixture given editor_page(10, 20) (0, 1):() then calls editor_rows:(0, 0)
+given editor_ink_fixture given editor_page(10, 20) (1, 1):() then calls editor_rows:(1, 0)
 (0, 0):() then calls editor_rows:[0]

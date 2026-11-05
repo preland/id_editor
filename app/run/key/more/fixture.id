@@ -28,5 +28,5 @@ editor_page_fixture() {
 } chain () {
   odt_initial_fixture();
 } return void;
-():() then face_unit_scale:(2048)
+():() then ttf_info((import editor_test_face), 1):(2048)
 ():() then calls editor_out_initial:[1] then len((import editor_out)):(1)

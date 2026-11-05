@@ -6,7 +6,7 @@ lay_doc_fixture() {
   face_fixture();
   odt_initial_fixture();
 } return void;
-():() then face_unit_scale:(2048)
+():() then ttf_info((import editor_test_face), 1):(2048)
 ():() then len((import odt_texts)):(0)
 ():() then calls face_fixture:[1]
 
@@ -16,7 +16,7 @@ lay_full_fixture() {
   face_fixture();
   odt_doc_fixture();
 } return void;
-():() then face_unit_scale:(2048)
+():() then ttf_info((import editor_test_face), 1):(2048)
 ():() then len((import odt_texts)):(1)
 
 // lay_full_fixture plus the layout tables lay_doc normally declares itself
@@ -27,5 +27,5 @@ lay_row_fixture() {
   face_fixture();
   odt_doc_fixture();
 } return void;
-():() then face_unit_scale:(2048)
+():() then ttf_info((import editor_test_face), 1):(2048)
 ():() then len((import odt_texts)):(1)

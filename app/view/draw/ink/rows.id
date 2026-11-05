@@ -8,8 +8,8 @@ editor_rows(int item_position, int vertical) {
     vertical = vertical + 1;
   }
 } return void;
-given editor_ink_fixture given setup_page(10, 20) (0, 0):() then calls editor_row:[10] then calls editor_row:(0, 9, 0)
-given editor_ink_fixture given setup_page(10, 20) (0, 5):() then calls editor_row:[5] then calls editor_row:(0, 5, 0)
+given editor_ink_fixture given editor_page(10, 20) (0, 0):() then calls editor_row:[10] then calls editor_row:(0, 9, 0)
+given editor_ink_fixture given editor_page(10, 20) (0, 5):() then calls editor_row:[5] then calls editor_row:(0, 5, 0)
 
 editor_row(int item_position, int vertical, int horizontal) {
   while(horizontal < (import editor_test_width)[0]) {
@@ -17,12 +17,12 @@ editor_row(int item_position, int vertical, int horizontal) {
     horizontal = horizontal + 1;
   }
 } return void;
-given editor_ink_fixture given setup_page(10, 20) (0, 0, 0):() then calls editor_dot:[6] then calls editor_dot:(0, 5, 0)
-given editor_ink_fixture given setup_page(10, 20) (0, 0, 3):() then calls editor_dot:[3] then calls editor_dot:(0, 3, 0)
+given editor_ink_fixture given editor_page(10, 20) (0, 0, 0):() then calls editor_dot:[6] then calls editor_dot:(0, 5, 0)
+given editor_ink_fixture given editor_page(10, 20) (0, 0, 3):() then calls editor_dot:[3] then calls editor_dot:(0, 3, 0)
 
 editor_dot(int item_position, int horizontal, int vertical) {
   int input_value = raster_coverage(horizontal, vertical);
   editor_place(item_position, horizontal, vertical, input_value);
 } return void;
-given editor_ink_fixture given setup_page(10, 20) (0, 0, 0):() then calls editor_place:[1] then calls editor_place:(0, 0, 0, 29)
-given editor_ink_fixture given setup_page(10, 20) (1, 3, 4):() then calls editor_place:[1] then calls editor_place:(1, 3, 4, 77)
+given editor_ink_fixture given editor_page(10, 20) (0, 0, 0):() then calls editor_place:[1] then calls editor_place:(0, 0, 0, 29)
+given editor_ink_fixture given editor_page(10, 20) (1, 3, 4):() then calls editor_place:[1] then calls editor_place:(1, 3, 4, 77)

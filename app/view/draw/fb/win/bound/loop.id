@@ -14,9 +14,9 @@ editor_win() {
   int editor_handle_result = (import editor_dim)[1];
   editor_win_out(editor_width_result, editor_handle_result);
 } return void;
-given setup_page(0, 99) ():() then calls editor_win_out:(0, 99)
-given setup_page(0, 7) ():() then calls editor_win_out:(0, 7)
-given setup_page(0, 99) ():() then calls editor_cursor_initial:[1]
+given editor_page(0, 99) ():() then calls editor_win_out:(0, 99)
+given editor_page(0, 7) ():() then calls editor_win_out:(0, 7)
+given editor_page(0, 99) ():() then calls editor_cursor_initial:[1]
 
 editor_frames(int ok, int input_value) {
   while(ok == 1 && editor_live(input_value) == 1) {

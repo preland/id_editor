@@ -38,4 +38,4 @@ editor_tail_fixture() {
   push((import lay_pixel), 6);
 } return void;
 ():() then (import lay_glyphs):([0, 5])
-():() then face_unit_scale:(2048)
+():() then ttf_info((import editor_test_face), 1):(2048)

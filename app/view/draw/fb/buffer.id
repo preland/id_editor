@@ -12,17 +12,17 @@ editor_page(int pixel_width, int file_handle) {
   export int[] editor_screen = [];
   export int[] editor_dim = [];
   editor_dims(pixel_width, file_handle);
-} return int 0;
-(10, 20):(0)
-(0, 0):(0)
+} return void;
+(10, 20):() then (import editor_dim)[0]:(10) then (import editor_dim)[1]:(20)
+(0, 99):() then (import editor_dim)[0]:(0) then (import editor_dim)[1]:(99)
 
 editor_dims(int pixel_width, int file_handle) {
   push((import editor_dim), pixel_width);
   push((import editor_dim), file_handle);
   editor_white(pixel_width * file_handle, 0);
 } return void;
-given setup_page(10, 20) (5, 3):() then len((import editor_screen)):(215)
-given setup_page(10, 20) (1, 1):() then len((import editor_dim)):(4)
+given editor_page(10, 20) (5, 3):() then len((import editor_screen)):(215)
+given editor_page(10, 20) (1, 1):() then len((import editor_dim)):(4)
 
 // Paper. A page that starts black and is written on in black is a page that
 // looks like it failed.
@@ -32,5 +32,5 @@ editor_white(int item_count, int item_position) {
     item_position = item_position + 1;
   }
 } return void;
-given setup_page(10, 20) (3, 0):() then len((import editor_screen)):(203)
-given setup_page(10, 20) (0, 0):() then len((import editor_screen)):(200)
+given editor_page(10, 20) (3, 0):() then len((import editor_screen)):(203)
+given editor_page(10, 20) (0, 0):() then len((import editor_screen)):(200)

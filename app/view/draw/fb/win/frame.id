@@ -5,8 +5,8 @@ editor_frame() {
   sleep_ms(16);
   int integer_result = editor_drain();
 } return int integer_result;
-given setup_page(10, 20) given editor_cursor_initial given editor_flush given lay_real_fixture ():(-1) then calls editor_present_frame:[1]
-given setup_page(10, 20) given editor_cursor_initial given lay_real_fixture ():(-1) then calls editor_present_frame:[1]
+given editor_page(10, 20) given editor_cursor_initial given editor_flush given lay_real_fixture ():(-1) then calls editor_present_frame:[1]
+given editor_page(10, 20) given editor_cursor_initial given lay_real_fixture ():(-1) then calls editor_present_frame:[1]
 
 // Every key that arrived, not one of them.
 //

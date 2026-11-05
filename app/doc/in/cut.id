@@ -39,5 +39,5 @@ editor_read_fixture() {
 } chain () {
   int character_code = fs_close(file_handle);
 } return void;
-():() then editor_read_fixture_size:(3) then calls fs_mktemp:("ed_read_fixture_", 0)
-():() then len((import editor_line)):(30) then editor_read_fixture_size:(3)
+():() then zip_size_remove((import editor_read_path)):(3) then calls fs_mktemp:("ed_read_fixture_", 0)
+():() then len((import editor_line)):(30) then zip_size_remove((import editor_read_path)):(3)
