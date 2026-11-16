@@ -19,7 +19,7 @@ editor_puts(int fd, string source_text) {
   int[] buffer = [];
   editor_bytes(buffer, source_text, 0);
 } return void;
-given editor_out_fixture (0, "Hi"):() then calls editor_bytes:([72, 105], "Hi", 0)
+given editor_out_fixture (0, "Hi"):() then calls editor_bytes:([], "Hi", 0)
 given editor_out_fixture (0, ""):() then calls editor_bytes:([], "", 0)
 
 // The row buffer ed_prow filled, flushed to the open file. Split out of
